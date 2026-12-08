@@ -2850,6 +2850,19 @@ TMl.customProgramCacheKey=()=>'leaf';
 TMt.onBeforeCompile=sh=>{sh.vertexShader='varying vec3 vP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;');
  sh.fragmentShader='varying vec3 vP;\n'+LH3+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float dp=gl_FragCoord.z/gl_FragCoord.w,nr=1.-smoothstep(10.,60.,dp);float h=lh(floor(vec3(vP.x*14.,vP.y*2.2,vP.z*14.)));diffuseColor.rgb*=1.+nr*(h-.5)*.6;}')};
 TMt.customProgramCacheKey=()=>'bark';
+/* ===== v69: tree species ===== */
+const vcol=(g,f)=>{const A=g.attributes.position.array,col=new Float32Array(A.length);for(let i=0;i<A.length;i+=3){const c=f(A[i],A[i+1],A[i+2]);col[i]=c;col[i+1]=c*1.02;col[i+2]=c*.96}g.setAttribute('color',new THREE.BufferAttribute(col,3));return g},
+ FRG=(()=>{const g=new THREE.PlaneGeometry(1,1,2,6).rotateX(-Math.PI/2).translate(0,0,.5),P=g.attributes.position.array;for(let i=0;i<P.length;i+=3){const zz=P[i+2];P[i]*=1-zz*.85;P[i+1]=-zz*zz*.5+Math.abs(P[i])*.15}g.computeVertexNormals();return vcol(g,(x,y,z)=>.6+.5*z)})(),
+ STG=(()=>{const g=new THREE.PlaneGeometry(1,1,1,4).translate(0,-.5,0),P=g.attributes.position.array;for(let i=0;i<P.length;i+=3)P[i+2]=Math.sin(-P[i+1]*Math.PI)*.2;g.computeVertexNormals();return vcol(g,(x,y)=>.65+.35*(y+1))})(),
+ TMlD=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true,side:THREE.DoubleSide}),TMw=new THREE.MeshLambertMaterial({color:0xffffff});
+TMlD.onBeforeCompile=TMl.onBeforeCompile;TMlD.customProgramCacheKey=()=>'leaf2';
+const TRG=(()=>{const g=new THREE.CylinderGeometry(.13,.3,1,10,8).translate(0,.5,0),P=g.attributes.position.array;for(let i=0;i<P.length;i+=3){const x=P[i],y=P[i+1],z=P[i+2],a=Math.atan2(z,x),fl=1+1.1*Math.exp(-y*10),rb=1+.12*Math.sin(a*6+y*3)+.07*Math.sin(a*11+y*7);P[i]=x*fl*rb+Math.sin(y*3.1)*.05;P[i+2]=z*fl*rb+Math.cos(y*2.3)*.04}g.computeVertexNormals();return g})();TG.t=TRG;
+const SPG={sph:[TG.d1,TMl],cone:[TG.c,TMl],frond:[FRG,TMlD],strand:[STG,TMlD],cylw:[TRG,TMw],brw:[TG.br,TMw]};
+function v69Pick(t,lat,seas,arid){const al=Math.abs(lat);let W;
+ if(t.con)W=[['pine',30],['fir',25],[0,10]];
+ else if(arid)W=[['acacia',22],['palm',16],['olive',10],['baobab',al<22?5:0],['dead',1],[0,10]];
+ else W=[['oak',16],['poplar',6],['willow',4],['birch',al>38?14:3],['cypress',al<46?5:0],['umbrella',al<46?(al<30?8:6):0],['palm',al<30?28:al<36?3:0],['acacia',al<30?8:0],['olive',al>25&&al<44?6:0],['cherry',seas==='spring'?10:0],['maple',seas==='autumn'?18:0],['dead',seas==='winter'?1.5:.4],[0,6]];
+ let sm=0;for(const w of W)sm+=w[1];let r=Math.random()*sm;for(const w of W){r-=w[1];if(r<=0)return w[0]}return 0}
 function season(lat){const m=(new Date().getMonth()+(lat<0?6:0))%12;return m===11||m<2?'winter':m<5?'spring':m<8?'summer':'autumn'}
 function buildTrees(c,Ls,H,nearRd,nearB){
  const lay=[],add=(L,fn)=>{if(L)for(const F of L.feats){if(F.type!==3)continue;const m=fn(F.tags.class);if(m)lay.push([L,F,m])}};
@@ -2882,10 +2895,36 @@ function buildTrees(c,Ls,H,nearRd,nearB){
  let iT=0,iD=0,iC=0,iB=0;
  const set=(m,i,x,y,z,sx2,sy,sz,ry,co)=>{o.position.set(x,y,z);o.rotation.set(0,ry,0);o.scale.set(sx2/k,sy,sz/k);o.updateMatrix();m.setMatrixAt(i,o.matrix);if(co&&m.setColorAt){cl.set(co).convertSRGBToLinear();m.setColorAt(i,cl)}};
  c.tr=new Map();
+ const RN=Math.random,pk=a=>a[RN()*a.length|0],jit=h=>new THREE.Color(h).offsetHSL((RN()-.5)*.04,(RN()-.5)*.1,(RN()-.5)*.1),acc=new Map(),
+  put=(key,x,y,z,sx,sy,sz,ry,co,rx)=>{let a=acc.get(key);if(!a)acc.set(key,a=[]);o.position.set(x,y,z);o.rotation.set(rx||0,ry,0,'YXZ');o.scale.set(sx/k,sy,sz/k);o.updateMatrix();a.push([o.matrix.clone(),co])},
+  fol=a=>seas==='autumn'?pk(PAL4.autumn):pk(a),
+  SPEC=t=>{const H=t.Ht,x=t.x,z=t.z,y=t.h,q=seas==='winter'?.55:1,BK='#5b4330',ns=DETAIL()>=2?1:.55,
+   tr=(tw,hh,co)=>put('cylw',x,y-.25,z,tw,hh,tw,RN()*6.28,co),
+   bl=(dx,dy,dz,w,h,co)=>put('sph',x+dx/k,y+dy,z+dz/k,w,h,w,RN()*6.28,jit(co).offsetHSL(0,0,Math.max(-.2,Math.min(.2,(dy/H-.6)*.3)))),
+   br=(fy,tx,ty,tz,th,co)=>{const d=Math.hypot(tx,tz),dy=ty-fy;put('brw',x,y+fy,z,th,Math.hypot(d,dy),th,Math.atan2(tx,tz),co,Math.atan2(d,dy))},
+   crown=(cy,rx,ry,pal,n,lo,ev)=>{const F=ev?pk:fol,qq=ev?1:q;bl(0,cy,0,rx*.85*qq,ry*.85*qq,F(pal));n=Math.max(3,Math.round(n*ns));
+    for(let i=0;i<n;i++){const u=RN()*6.28,v=Math.acos(2*RN()-1),r=.5+.5*RN(),px=Math.sin(v)*Math.cos(u)*rx*r,pz=Math.sin(v)*Math.sin(u)*rx*r,py=Math.cos(v)*ry*r,w=rx*(.3+.22*RN())*qq;
+     bl(px,cy+py,pz,w,w*(ry/rx)*.9+.2,F(pal));if(lo&&i<3)br(H*lo,px*.6,cy+py*.5-ry*.2,pz*.6,.9,BK)}};
+   switch(t.sp){
+   case'palm':{const hh=H*.95;tr(.5+H*.02,hh,pk(['#7a6040','#8a7048','#6e5a40']));for(let i=0;i<12;i++)put('frond',x,y+hh,z,H*.11,H*.4,H*.4,i*.52+RN()*.3,jit(pk(['#4f8a2e','#5b9a34','#477a2a'])),-.35-RN()*.4);for(let i=0;i<4;i++)put('frond',x,y+hh,z,H*.06,H*.22,H*.22,i*1.6,jit('#7ab048'),-1.15);break}
+   case'birch':tr(.5,H*.8,'#e6e2d6');crown(H*.78,H*.19,H*.3,['#8fb04a','#a5c05a','#bccb5c'],8,.45);break;
+   case'poplar':tr(.5,H*.5,BK);crown(H*.62,H*.12,H*.38,['#4d7a2f','#5a8a34'],7,0);break;
+   case'cypress':tr(.4,H*.3,'#4a3a30');crown(H*.55,H*.1,H*.45,CON,7,0,1);break;
+   case'willow':{tr(.9+H*.04,H*.6,BK);crown(H*.64,H*.3,H*.16,['#8aa84a','#9ab858'],8,.45);for(let i=0;i<18;i++){const a=i/18*6.28,rr=H*.27*q;put('strand',x+Math.cos(a)*rr/k,y+H*.58,z+Math.sin(a)*rr/k,H*.07,H*(.4+RN()*.15),1,a,jit(pk(['#8aa84a','#9ab858','#7f9c44'])),0)}break}
+   case'oak':tr(1.2+H*.05,H*.55,BK);crown(H*.66,H*.3,H*.22,['#355c24','#42682b','#4c7430'],11,.4);break;
+   case'cherry':case'maple':tr(.8+H*.03,H*.55,'#4a3a30');crown(H*.66,H*.26,H*.2,t.sp==='cherry'?['#f3b6cf','#f7c9da','#e99ab8']:['#c1272d','#d9541e','#e08a1e'],9,.4,1);break;
+   case'umbrella':tr(.8,H*.84,'#6b5038');crown(H*.86,H*.3,H*.08,['#3c5e2f','#4a6e36'],7,0,1);break;
+   case'acacia':tr(.5,H*.66,'#6b5038');crown(H*.7,H*.36,H*.07,['#8a9a3c','#9aa84a'],7,.55,1);break;
+   case'olive':tr(.8,H*.3,'#6b6254');crown(H*.38,H*.2,H*.15,['#8a9a6a','#a0ad7e'],7,.2,1);break;
+   case'baobab':tr(2.4+H*.08,H*.62,'#8a7a68');crown(H*.7,H*.25,H*.1,['#6b8a3a'],5,.55,1);break;
+   case'dead':tr(.4,H*.62,'#6d655b');for(let i=0;i<6;i++)put('brw',x,y+H*(.3+RN()*.3),z,1.3,H*(.15+RN()*.12),1.3,RN()*6.28,'#6d655b',.9);break;
+   case'pine':tr(.5,H*.85,'#5b4330');for(let i=0;i<5;i++)put('cone',x,y+H*(.34+.13*i),z,H*(.3-.05*i),H*.22,H*(.3-.05*i),RN()*6.28,jit(pk(CON)));break;
+   case'fir':tr(.4,H*.25,'#4a3a30');for(let i=0;i<6;i++)put('cone',x,y+H*(.08+.15*i),z,H*(.22-.03*i),H*.3,H*(.22-.03*i),RN()*6.28,jit(pk(CON)));break}};
  for(const t of T){
-  const tw=.8+.05*t.Ht;
-  set(mT,iT++,t.x,t.h-.2,t.z,tw,t.con?t.Ht*.32:t.Ht*.62,tw,0);
-  if(t.con&&dt3){const w=t.Ht*.46,cc=new THREE.Color(t.col).offsetHSL((Math.random()-.5)*.03,0,(Math.random()-.5)*.08);for(let q=0;q<5;q++){const f=q/4;set(mC,iC++,t.x,t.h+t.Ht*(.08+.15*q),t.z,w*(1-.74*f),t.Ht*(.44-.05*f),w*(1-.74*f),t.r+q*1.3,cc)}}
+  t.sp=v69Pick(t,lat,seas,ARID.has(country));
+  const tw=.8+.05*t.Ht,tq=t.sp?.001:1;
+  set(mT,iT++,t.x,t.h-.2,t.z,tw*tq,t.con?t.Ht*.32:t.Ht*.62,tw*tq,0);
+  if(t.sp){SPEC(t)}else if(t.con&&dt3){const w=t.Ht*.46,cc=new THREE.Color(t.col).offsetHSL((Math.random()-.5)*.03,0,(Math.random()-.5)*.08);for(let q=0;q<5;q++){const f=q/4;set(mC,iC++,t.x,t.h+t.Ht*(.08+.15*q),t.z,w*(1-.74*f),t.Ht*(.44-.05*f),w*(1-.74*f),t.r+q*1.3,cc)}}
   else if(t.con){const w=t.Ht*.46,y=t.h+t.Ht*.1;const cc=new THREE.Color(t.col).offsetHSL((Math.random()-.5)*.03,0,(Math.random()-.5)*.08);set(mC,iC++,t.x,y,t.z,w,t.Ht*.42,w,t.r,cc);set(mC,iC++,t.x,y+t.Ht*.2,t.z,w*.82,t.Ht*.4,w*.82,t.r+1.1,cc);set(mC,iC++,t.x,y+t.Ht*.38,t.z,w*.62,t.Ht*.38,w*.62,t.r+2.3,cc);set(mC,iC++,t.x,y+t.Ht*.56,t.z,w*.4,t.Ht*.36,w*.4,t.r+3.4,cc)}
   else{const cr=t.Ht*.32,w=seas==='winter'?.62:1,jt=v=>new THREE.Color(t.col).offsetHSL((Math.random()-.5)*.04,(Math.random()-.5)*.12,(Math.random()-.5)*.1).multiplyScalar(v),hh=t.h+t.Ht*.42;set(mD,iD++,t.x,hh+cr*.7,t.z,cr*w,cr*.8*w,cr*w,t.r,jt(1));set(mD,iD++,t.x+cr*.55/k,hh+cr*.35,t.z-cr*.25/k,cr*.7*w,cr*.6*w,cr*.7*w,t.r+1,jt(.85));set(mD,iD++,t.x-cr*.5/k,hh+cr*.5,t.z+cr*.3/k,cr*.65*w,cr*.55*w,cr*.65*w,t.r+2,jt(1.12));set(mD,iD++,t.x-cr*.12/k,hh+cr*1.2,t.z+cr*.1/k,cr*.55*w,cr*.45*w,cr*.55*w,t.r+3,jt(1.18));
    if(dt3){set(mD,iD++,t.x+cr*.2/k,hh+cr*1.55,t.z+cr*.35/k,cr*.4*w,cr*.34*w,cr*.4*w,t.r+4,jt(1.22));set(mD,iD++,t.x-cr*.65/k,hh+cr*.2,t.z-cr*.45/k,cr*.55*w,cr*.45*w,cr*.55*w,t.r+6,jt(.8));
@@ -2900,6 +2939,7 @@ function buildTrees(c,Ls,H,nearRd,nearB){
    if(dt3){const nl=2+(Math.random()*2|0);for(let l=0;l<nl;l++){const ox=(Math.random()-.5)*br*1.1/k,oz=(Math.random()-.5)*br*1.1/k,rr=br*(.62+Math.random()*.4),h2=bc.clone().offsetHSL((Math.random()-.5)*.03,0,(Math.random()-.5)*.09);set(mB,iB++,bx+ox,bh+rr*.38+Math.random()*br*.12,bz+oz,rr*1.3,rr*.8,rr*1.3,Math.random()*6.28,h2)}
     if((seas==='spring'||seas==='summer')&&!ARID.has(country)&&Math.random()<.35){const FC=['#f2e9f5','#ff6f91','#ffd23f','#c77dff','#ffffff'],fc=FC[Math.random()*5|0];for(let f=0;f<4&&iF<T.length*4;f++){const fa=Math.random()*6.28,fd=Math.random()*br*.7;set(mF,iF++,bx+Math.cos(fa)*fd/k,bh+br*(.5+Math.random()*.3),bz+Math.sin(fa)*fd/k,.09/1,.09,.09/1,0,fc)}}}
    else set(mB,iB++,bx,bh+br*.45,bz,br*1.25,br*.85,br*1.25,Math.random()*6.28,bc)}}
+ for(const[key,a]of acc){const d=key==='sph'?[DETAIL()>=2?TG.d1:TG.d,TMl]:SPG[key],m=new THREE.InstancedMesh(d[0],d[1],a.length);for(let i=0;i<a.length;i++){m.setMatrixAt(i,a[i][0]);cl.set(a[i][1]||'#ffffff').convertSRGBToLinear();m.setColorAt(i,cl)}m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;m.frustumCulled=false;m.userData.sh=1;m.castShadow=m.receiveShadow=true;scene.add(m);c.meshes.push(m)}
  mT.count=iT;mD.count=iD;mC.count=iC;mB.count=iB;mBr.count=iBr;mF.count=iF;
  for(const m of[mT,mD,mC,mB,mBr,mF]){if(!m.count)continue;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.frustumCulled=false;m.userData.sh=1;m.castShadow=m.receiveShadow=true;scene.add(m);c.meshes.push(m)}}
 
