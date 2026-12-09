@@ -353,7 +353,7 @@ html.touch #etp{bottom:calc(62px + var(--sab));font-size:13px;padding:7px 14px}
 <input id="mpn" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="off" style="border:1px solid rgba(16,28,40,.25);border-radius:10px;padding:10px 12px;font:inherit;background:rgba(255,255,255,.6);color:#14202e">
 <div id="mpsv" style="display:none;flex-direction:column;gap:6px"><div id="mpsl" style="display:flex;flex-direction:column;gap:6px"></div><button id="mprf" type="button" style="align-self:flex-end;padding:4px 10px;border:1px solid rgba(16,28,40,.25);border-radius:8px;background:transparent;color:inherit;font:600 12px system-ui,sans-serif;cursor:pointer">Refresh player counts</button></div>
 <input id="mpr" maxlength="24" placeholder="Room code (make one up, e.g. pizza42)" aria-label="Room code" autocomplete="off" style="display:none;border:1px solid rgba(16,28,40,.25);border-radius:10px;padding:10px 12px;font:inherit;background:rgba(255,255,255,.6);color:#14202e">
-<label id="mpipl" style="display:none"><span>I understand other players who join my private online session can see my IP address by looking into the game code.</span><input type="checkbox" id="mpip"></label>
+<label id="mpipl" style="display:none"><span>I understand other players who join my private online session can see my IP address by looking into the game code</span><input type="checkbox" id="mpip"></label>
 <button id="mpgo" type="button" style="padding:12px;border:0;border-radius:12px;background:#ffd166;color:#14202e;font:700 14px system-ui,sans-serif;cursor:pointer">Connect</button>
 <small id="mpipn" style="display:block;line-height:1.35"></small>
 <small id="mps" style="display:block;opacity:.75;line-height:1.35"></small>
@@ -5137,14 +5137,16 @@ window.v69Tick=function(dt,t){
 })();
 
 
+/* Multiplayer
    Public: 3 servers (Server 1 holds 50 players, Servers 2 and 3 hold 5). Settings are locked to defaults. Goes through the relay.
    Private: room code, up to 8 players, connects DIRECTLY (no relay, so players see each other's IP). The host controls the world settings, guests follow the host.
    In both, everybody can still change graphics, transmission, sound and volume.
+*/
 
 
 const MP_RELAY_URL='https://plain-silence-11a8.towtikmail.workers.dev/';
 const MP_DEF={sh:'r',tod:'c',pol:false,inf:false,npc:true,nn:30,ped:true,pn:40,trm:true}; /* the "everything default" world */
-const MP_PUB=Object.assign({},MP_DEF,{npc:false,ped:false,trm:false}); /* public servers: no NPC cars, people or trams */
+const MP_PUB=Object.assign({},MP_DEF,{npc:false,ped:false,trm:true}); /* public servers: no NPC cars or people, trams allowed */
 const MP_ID='earthdrive-v4-'; /* new id so older copies cannot join */
 const MP_LOCKED=Object.keys(MP_DEF);
 const mpLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){}};
@@ -5212,7 +5214,7 @@ function mpLockOn(mode){ /* 'p' = fixed defaults, 'g' = follow the room host */
  MP.lock=mode;if(mode==='p')mpCfgApply(MP_PUB);
  for(const id of MP_LOCKED){const e=$(id);e.disabled=true;const l=e.closest&&e.closest('label,.row');if(l)l.style.opacity='.45'}
  const n=$('mplock');n.style.display='block';
- n.textContent=mode==='p'?'🔒 Public servers: no NPC cars, pedestrians or trams, no police or infinite fuel, and time settings are fixed. You can still change graphics, transmission, sound and volume.':'🔒 The room host controls the world settings. You can still change graphics, transmission, sound and volume.'}
+ n.textContent=mode==='p'?'🔒 Public servers: no NPC cars or pedestrians (trams are on), no police or infinite fuel, and time settings are fixed. You can still change graphics, transmission, sound and volume.':'🔒 The room host controls the world settings. You can still change graphics, transmission, sound and volume.'}
 function mpLockOff(){
  if(MP.lock){for(const id of MP_LOCKED){const e=$(id);e.disabled=false;const l=e.closest&&e.closest('label,.row');if(l)l.style.opacity=''}}
  MP.lock=0;$('mplock').style.display='none';
@@ -5247,7 +5249,7 @@ function mpSync(){
  /* private host: pass settings changes on to the guests */
  let cst=0;const cs=()=>{if(!MP.on||!MP.isHost||MP.kind!=='r')return;clearTimeout(cst);cst=setTimeout(()=>{const m={t:'cfg',c:mpCfgRead()};for(const c of MP.conns.values())if(c.open)c.send(m)},250)};
  $('side').addEventListener('change',cs);$('side').addEventListener('input',cs);
- mpSetMode(mpLS('ed_mpm')==='m'?'m':'s')})();
+ mpSetMode('s')})(); /* always open on Singleplayer, the Multiplayer tab is only used when you tap it */
 function mpConnect(){
  const k=$('mpt').value;
  if(!mpMayShowIp(k)){mpStatus(k==='p'?'Public servers show your IP address to other players. Tick the box above to accept, or set up IP protection.':'Private rooms connect directly, so players can see your IP address. Tick the box above to accept.');return}
