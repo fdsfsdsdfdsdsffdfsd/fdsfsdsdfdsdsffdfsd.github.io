@@ -5136,13 +5136,15 @@ window.v69Tick=function(dt,t){
   O.geometry.attributes.position.needsUpdate=true}};
 })();
 
-
+/* ================= MULTIPLAYER (free: PeerJS / WebRTC, no server of your own) =================
    Public: 3 servers (Server 1 holds 50 players, Servers 2 and 3 hold 5). Settings are locked to defaults. Goes through the relay.
    Private: room code, up to 8 players, connects DIRECTLY (no relay, so players see each other's IP). The host controls the world settings, guests follow the host.
    In both, everybody can still change graphics, transmission, sound and volume.
 
-
-const MP_RELAY_URL='https://plain-silence-11a8.towtikmail.workers.dev/';
+   >>> IP PROTECTION <<<  Direct connections show IP addresses to other players. To hide them, deploy
+   relay-worker.js (your secret relay key stays on Cloudflare, never in this file) and paste its web address
+   below. All traffic is then forced through the relay. Empty = public servers ask for consent first. */
+const MP_RELAY_URL='https://plain-silence-11a8.towtikmail.workers.dev/'; 
 const MP_DEF={sh:'r',tod:'c',pol:false,inf:false,npc:true,nn:30,ped:true,pn:40,trm:true}; /* the "everything default" world */
 const MP_PUB=Object.assign({},MP_DEF,{npc:false,ped:false,trm:false}); /* public servers: no NPC cars, people or trams */
 const MP_ID='earthdrive-v4-'; /* new id so older copies cannot join */
