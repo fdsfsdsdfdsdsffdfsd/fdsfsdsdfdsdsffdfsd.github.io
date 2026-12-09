@@ -5146,7 +5146,7 @@ window.v69Tick=function(dt,t){
 
 const MP_RELAY_URL='https://plain-silence-11a8.towtikmail.workers.dev/';
 const MP_DEF={sh:'r',tod:'c',pol:false,inf:false,npc:true,nn:30,ped:true,pn:40,trm:true}; /* the "everything default" world */
-const MP_PUB=Object.assign({},MP_DEF,{npc:false,ped:false,trm:false}); /* public servers: no NPC cars, people or trams */
+const MP_PUB=Object.assign({},MP_DEF,{npc:false,ped:false,trm:true}); /* public servers: no NPC cars or people, trams allowed */
 const MP_ID='earthdrive-v4-'; /* new id so older copies cannot join */
 const MP_LOCKED=Object.keys(MP_DEF);
 const mpLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){}};
@@ -5214,7 +5214,7 @@ function mpLockOn(mode){ /* 'p' = fixed defaults, 'g' = follow the room host */
  MP.lock=mode;if(mode==='p')mpCfgApply(MP_PUB);
  for(const id of MP_LOCKED){const e=$(id);e.disabled=true;const l=e.closest&&e.closest('label,.row');if(l)l.style.opacity='.45'}
  const n=$('mplock');n.style.display='block';
- n.textContent=mode==='p'?'🔒 Public servers: no NPC cars, pedestrians or trams, no police or infinite fuel, and time settings are fixed. You can still change graphics, transmission, sound and volume.':'🔒 The room host controls the world settings. You can still change graphics, transmission, sound and volume.'}
+ n.textContent=mode==='p'?'🔒 Public servers: no NPC cars or pedestrians (trams are on), no police or infinite fuel, and time settings are fixed. You can still change graphics, transmission, sound and volume.':'🔒 The room host controls the world settings. You can still change graphics, transmission, sound and volume.'}
 function mpLockOff(){
  if(MP.lock){for(const id of MP_LOCKED){const e=$(id);e.disabled=false;const l=e.closest&&e.closest('label,.row');if(l)l.style.opacity=''}}
  MP.lock=0;$('mplock').style.display='none';
@@ -5249,7 +5249,7 @@ function mpSync(){
  /* private host: pass settings changes on to the guests */
  let cst=0;const cs=()=>{if(!MP.on||!MP.isHost||MP.kind!=='r')return;clearTimeout(cst);cst=setTimeout(()=>{const m={t:'cfg',c:mpCfgRead()};for(const c of MP.conns.values())if(c.open)c.send(m)},250)};
  $('side').addEventListener('change',cs);$('side').addEventListener('input',cs);
- mpSetMode(mpLS('ed_mpm')==='m'?'m':'s')})();
+ mpSetMode('s')})(); /* always open on Singleplayer, the Multiplayer tab is only used when you tap it */
 function mpConnect(){
  const k=$('mpt').value;
  if(!mpMayShowIp(k)){mpStatus(k==='p'?'Public servers show your IP address to other players. Tick the box above to accept, or set up IP protection.':'Private rooms connect directly, so players can see your IP address. Tick the box above to accept.');return}
