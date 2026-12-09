@@ -335,12 +335,30 @@ html.touch #etp{bottom:calc(62px + var(--sab));font-size:13px;padding:7px 14px}
 <div id="mini" class="p"><div class="arr">▲</div></div><div id="warn" class="p"></div><div id="polb" class="p" style="top:70px;left:50%;transform:translateX(-50%);display:none;font-weight:600;z-index:7;text-align:center"></div>
 <div id="bigmap"><div id="bm"></div><div id="bmbar" class="p"><span>Click the map, then drive there</span><button id="bmgo" disabled>Drive here</button><button id="bmx">Close (N)</button></div></div>
 <div id="dlg" class="p" style="left:50%;bottom:130px;transform:translateX(-50%);width:min(560px,90vw);display:none;font-size:14px;cursor:pointer;z-index:6"></div><div id="cn" class="p" style="left:50%;top:110px;transform:translateX(-50%);display:none;font-size:20px;pointer-events:none;z-index:6;white-space:nowrap"></div>
+<div id="mpl" class="p" style="left:16px;top:70px;display:none;font-size:12px;max-width:240px;line-height:1.5"></div>
+<div id="mpc" style="display:none"><div id="mpcl"></div><div id="mpcr"><input id="mpci" maxlength="120" placeholder="💬 Click here to chat…" autocomplete="off" aria-label="Chat message"><button id="mpcb" type="button">Send</button></div></div>
 <div id="msg" class="p">Loading terrain…</div>
 <div id="att">Terrain: AWS Terrain Tiles (SRTM, USGS, others) · Imagery: Esri · Maps, roads &amp; buildings: OpenFreeMap © OpenMapTiles, data © OpenStreetMap · Search: Nominatim</div>
 
 <div id="menu"><div id="side">
 <div id="scr">
 <div class="brand"><h1 aria-label="Earth Drive"><svg class="logo" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><defs><radialGradient id="lgG" cx="34%" cy="28%" r="85%"><stop offset="0" stop-color="#c4f0ff"/><stop offset=".42" stop-color="#4aa3f0"/><stop offset="1" stop-color="#1b4fb8"/></radialGradient><linearGradient id="lgL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ae79f"/><stop offset="1" stop-color="#2fae6a"/></linearGradient><radialGradient id="lgH" cx="30%" cy="20%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="lgR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46505e"/><stop offset="1" stop-color="#1d242e"/></linearGradient><clipPath id="lgC"><circle cx="32" cy="32" r="21"/></clipPath></defs><g transform="translate(32 33) rotate(-22)"><path d="M-30 0A30 10 0 0 1 30 0" fill="none" stroke="url(#lgR)" stroke-width="6" stroke-linecap="round"/><path d="M-30 0A30 10 0 0 1 30 0" fill="none" stroke="#ffd166" stroke-width="1" stroke-dasharray="2.6 2.6" opacity=".9"/></g><circle cx="32" cy="32" r="21" fill="url(#lgG)"/><g clip-path="url(#lgC)"><path d="M17 25c3-5 9-6 12-3s1 7-2 9-4 6-8 5-5-7-2-11z" fill="url(#lgL)"/><path d="M35 37c4-2 9-1 11 3s-1 8-5 9-7-3-7-6 0-4 1-6z" fill="url(#lgL)"/><path d="M38 15c3-1 6 0 7 2s-2 4-5 4-4-4-2-6z" fill="url(#lgL)"/><ellipse cx="32" cy="32" rx="9" ry="21" fill="none" stroke="#fff" stroke-opacity=".28"/><path d="M11 32h42M14 22h36M14 42h36" stroke="#fff" stroke-opacity=".22" fill="none"/><ellipse cx="25" cy="20" rx="17" ry="12" fill="url(#lgH)"/></g><circle cx="32" cy="32" r="20.6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/><g transform="translate(32 33) rotate(-22)"><path d="M-30 0A30 10 0 0 0 30 0" fill="none" stroke="url(#lgR)" stroke-width="6" stroke-linecap="round"/><path d="M-30 0A30 10 0 0 0 30 0" fill="none" stroke="#ffd166" stroke-width="1" stroke-dasharray="2.6 2.6" opacity=".9"/><g transform="translate(3 10.6)"><rect x="-5.8" y="-4.4" width="11.6" height="3.8" rx="1.5" fill="#ff4d43"/><path d="M-3.2-4.3l1.5-2.5h4.4l1.7 2.5z" fill="#ff6f65"/><path d="M-2.2-4.5l1-1.8h1.9v1.8zM.9-4.5v-1.8h1.5l1 1.8z" fill="#d6efff"/><circle cx="-3.2" cy="-.7" r="1.4" fill="#10151b"/><circle cx="3.2" cy="-.7" r="1.4" fill="#10151b"/></g></g></svg><span class="wm"><span class="e">Earth</span><span class="d">Drive</span></span></h1><p>Click the map to choose where you start.</p></div>
+<div id="mpwrap">
+<div id="mptabs" role="tablist" style="display:flex;gap:6px;padding:4px;border-radius:14px;background:rgba(16,28,40,.1);margin:2px 0 8px">
+<button id="mpts" type="button" role="tab" style="flex:1;padding:11px 8px;border:0;border-radius:11px;font:700 14px system-ui,sans-serif;cursor:pointer">Singleplayer</button>
+<button id="mptm" type="button" role="tab" style="flex:1;padding:11px 8px;border:0;border-radius:11px;font:700 14px system-ui,sans-serif;cursor:pointer">Multiplayer</button></div>
+<input type="hidden" id="mpm" value="s">
+<div id="mpbox" style="display:none;flex-direction:column;gap:8px;padding:2px 0 10px">
+<label>Server <select id="mpt" aria-label="Public or private server"><option value="p">Public (3 main servers)</option><option value="r">Private (room code)</option></select></label>
+<input id="mpn" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="off" style="border:1px solid rgba(16,28,40,.25);border-radius:10px;padding:10px 12px;font:inherit;background:rgba(255,255,255,.6);color:#14202e">
+<div id="mpsv" style="display:none;flex-direction:column;gap:6px"><div id="mpsl" style="display:flex;flex-direction:column;gap:6px"></div><button id="mprf" type="button" style="align-self:flex-end;padding:4px 10px;border:1px solid rgba(16,28,40,.25);border-radius:8px;background:transparent;color:inherit;font:600 12px system-ui,sans-serif;cursor:pointer">Refresh player counts</button></div>
+<input id="mpr" maxlength="24" placeholder="Room code (make one up, e.g. pizza42)" aria-label="Room code" autocomplete="off" style="display:none;border:1px solid rgba(16,28,40,.25);border-radius:10px;padding:10px 12px;font:inherit;background:rgba(255,255,255,.6);color:#14202e">
+<label id="mpipl" style="display:none"><span>I understand other players can see my IP address</span><input type="checkbox" id="mpip"></label>
+<button id="mpgo" type="button" style="padding:12px;border:0;border-radius:12px;background:#ffd166;color:#14202e;font:700 14px system-ui,sans-serif;cursor:pointer">Connect</button>
+<small id="mpipn" style="display:block;line-height:1.35"></small>
+<small id="mps" style="display:block;opacity:.75;line-height:1.35"></small>
+<small id="mplock" style="display:none;line-height:1.35;color:#8a5a00;font-weight:600"></small>
+</div></div>
 <input id="ms" placeholder="Search a place, press Enter" aria-label="Search a place" enterkeyhint="search" autocomplete="off"><button id="msgo" type="button">Search</button>
 <select id="pl" aria-label="Famous places"></select>
 <p id="mw" style="display:none;color:#ffd166;font-size:12px;margin:0">The map can't load. open it in Chrome or Firefox. You can still click the map or pick a place from the list.</p>
@@ -385,6 +403,7 @@ html.touch #etp{bottom:calc(62px + var(--sab));font-size:13px;padding:7px 14px}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 if(typeof THREE==='undefined'||typeof maplibregl==='undefined'){document.body.innerHTML='<p style="padding:30px;font-size:16px;color:#14202e">Could not load the 3D and map libraries from the CDNs (cdnjs / jsDelivr). This game needs internet access. Download the file and open it in a normal browser tab.</p>';throw new Error('libs')}
 
@@ -578,17 +597,23 @@ function crewSide(g,lht){const c=g.userData.crew;if(!c)return;const s=lht?1:-1,o
 const PLT=[];function plM(){let t=PLT[Math.random()*6|0];if(!t){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#f4f4ee';g.fillRect(0,0,256,64);g.fillStyle='#1b4aa6';g.fillRect(0,0,26,64);g.strokeStyle='#222';g.lineWidth=3;g.strokeRect(1,1,254,62);g.fillStyle='#111';g.font='bold 40px Arial';g.textAlign='center';g.textBaseline='middle';const L='ABCDEFGHJKLMNPRSTUVXZ',r=()=>L[Math.random()*L.length|0];g.fillText((Math.random()*9|0)+r()+r()+' '+(1000+Math.random()*8999|0),142,34);t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;PLT.push(t)}return new THREE.MeshBasicMaterial({map:t})}
 function subdiv(ge,n){let g=ge.index?ge.toNonIndexed():ge;for(let it=0;it<n;it++){const p=g.attributes.position.array,o=[],m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];for(let i=0;i<p.length;i+=9){const A=[p[i],p[i+1],p[i+2]],B=[p[i+3],p[i+4],p[i+5]],C=[p[i+6],p[i+7],p[i+8]],AB=m(A,B),BC=m(B,C),CA=m(C,A);for(const t of[[A,AB,CA],[AB,B,BC],[CA,BC,C],[AB,BC,CA]])o.push(...t[0],...t[1],...t[2])}g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o,3))}g.computeVertexNormals();return g}
 /* BeamNG-style crumpling: panels near the impact point are pushed in with noisy falloff, damage accumulates, body rocks */
-function crumple(nx,nz,imp){const D=car&&car.userData.def;if(!D)return;const h=st.h,co=Math.cos(h),si=Math.sin(h),dx=-nx,dz=-nz,lx=dx*co+dz*si,lz=-dx*si+dz*co,l=Math.hypot(lx,lz)||1,ux=lx/l,uz=lz/l,P=PROF[DEF.n]||PROF.Hatchback,
+function dent(g,name,ux,uz,imp,glass){const D=g&&g.userData.def;if(!D)return;const P=PROF[name]||PROF.Hatchback,
  t=Math.min((P.W/2)/Math.max(.01,Math.abs(ux)),(P.L/2)/Math.max(.01,Math.abs(uz))),px=ux*t,pz=uz*t,r=1.1+imp*.1,amt=Math.min(.6,imp*.04);
  for(const m of D){const a=m.geometry.attributes.position,A=a.array,O=m.userData.o;for(let i=0;i<A.length;i+=3){const d=Math.hypot(A[i]-px,A[i+2]-pz,(A[i+1]-.75)*.7);if(d>r)continue;const f=(1-d/r)**2,q=Math.sin(A[i]*37.1+A[i+2]*19.7+A[i+1]*23.3),k2=amt*f*(.75+.5*q);
   A[i]-=ux*k2;A[i+2]-=uz*k2;A[i+1]-=k2*.25*(1+q)*(m===D[0]?1:.4);A[i]+=q*k2*.18;
   const qx=A[i]-O[i],qy=A[i+1]-O[i+1],qz=A[i+2]-O[i+2],ql=Math.hypot(qx,qy,qz);if(ql>.85){const sc=.85/ql;A[i]=O[i]+qx*sc;A[i+1]=O[i+1]+qy*sc;A[i+2]=O[i+2]+qz*sc}}
   a.needsUpdate=true;smN(m.geometry,42)}
- for(const m of car.userData.parts||[]){const p=m.position,d=Math.hypot(p.x-px,p.z-pz,(p.y-.75)*.7);if(d>r+.35)continue;const f=(1-d/(r+.35))**2,q=Math.sin(p.x*31+p.z*17+p.y*9);p.x-=ux*amt*f*1.2;p.z-=uz*amt*f*1.2;p.y-=amt*f*.2;m.rotation.x+=q*amt*f*1.6;m.rotation.z+=(q+.3)*amt*f*1.4;m.rotation.y+=q*amt*f*1.2;if(m.userData.lm&&f>.3&&imp>6)m.material=SMASH}
- if(dmg>35){D[1].material.opacity=.5;D[1].material.color.setHex(0x8a98a6)}
+ for(const m of g.userData.parts||[]){const p=m.position,d=Math.hypot(p.x-px,p.z-pz,(p.y-.75)*.7);if(d>r+.35)continue;const f=(1-d/(r+.35))**2,q=Math.sin(p.x*31+p.z*17+p.y*9);p.x-=ux*amt*f*1.2;p.z-=uz*amt*f*1.2;p.y-=amt*f*.2;m.rotation.x+=q*amt*f*1.6;m.rotation.z+=(q+.3)*amt*f*1.4;m.rotation.y+=q*amt*f*1.2;if(m.userData.lm&&f>.3&&imp>6)m.material=SMASH}
+ if(glass){D[1].material.opacity=.5;D[1].material.color.setHex(0x8a98a6)}}
+let DSEQ=0;
+const dmgState=g=>g.userData.dl||(g.userData.dl={ep:1+(Math.random()*1e9|0),a:[]});
+function crumple(nx,nz,imp,h){if(!car||!car.userData.def)return;const hd=h===undefined?st.h:h,co=Math.cos(hd),si=Math.sin(hd),dx=-nx,dz=-nz,lx=dx*co+dz*si,lz=-dx*si+dz*co,l=Math.hypot(lx,lz)||1,ux=+(lx/l).toFixed(3),uz=+(lz/l).toFixed(3);imp=+imp.toFixed(1);
+ dent(car,DEF.n,ux,uz,imp,dmg>35);
+ const L=dmgState(car);L.a.push([++DSEQ,ux,uz,imp,dmg>35?1:0]);if(L.a.length>12)L.a.shift();
+ if(h!==undefined)return; /* parked car: only the body bends */
  const k3=imp*.012;pS=Math.max(-.3,Math.min(.3,pS-uz*k3));rS=Math.max(-.3,Math.min(.3,rS+ux*k3));st.h+=ux*(lz<0?1:-1)*Math.min(.12,imp*.006)}
 const SMASH=new THREE.MeshLambertMaterial({color:0x242628});
-function repairCar(){const D=car&&car.userData.def;if(!D)return;for(const m of car.userData.parts||[]){m.position.copy(m.userData.p0);m.rotation.copy(m.userData.q0);m.material=m.userData.m0}for(const m of D){m.geometry.attributes.position.array.set(m.userData.o);m.geometry.attributes.position.needsUpdate=true;smN(m.geometry,42)}D[1].material.opacity=.26;D[1].material.color.copy(GL.color)}
+function repairCar(){const D=car&&car.userData.def;if(!D)return;car.userData.dl=null;for(const m of car.userData.parts||[]){m.position.copy(m.userData.p0);m.rotation.copy(m.userData.q0);m.material=m.userData.m0}for(const m of D){m.geometry.attributes.position.array.set(m.userData.o);m.geometry.attributes.position.needsUpdate=true;smN(m.geometry,42)}D[1].material.opacity=.26;D[1].material.color.copy(GL.color)}
 const CXC=new Map();
 function carExt(pts,w,key){
  if(key&&CXC.has(key))return CXC.get(key);
@@ -2480,7 +2505,7 @@ function tramSpawn(n){
 function tramCount(){let len=0;const px=pmx(),py=pmy();for(const[id,nd]of tg){if(Math.hypot(nd.x-px,nd.y-py)*k>900)continue;for(const e of nd.adj)if(e.to>id)len+=e.len}
  return len<260?0:Math.min(8,1+Math.floor(len/1100))}
 function updTrams(dt){
- if(!trmOn){for(const n of trams)n.m.visible=false;return}
+ if(!trmOn){for(const n of trams)scene.remove(n.m);trams.length=0;return}
  if((tramT-=dt)<=0){tramT=3;tramN=tg.size>5?tramCount():0}
  if(trams.length<tramN&&(tramSp-=dt)<=0){tramSp=1.5;
   const n={m:mkTram(TRCOL[trams.length%TRCOL.length],1+((Math.random()*40)|0)),v:0,y:0,pax:6+(Math.random()*16|0)};
@@ -3093,10 +3118,10 @@ function colWorld(x,z,y,r,ground){
 let _blkT=0;
 var CRO=0;function crashP(c,fx,fz){
  st.x+=c.nx*c.pen;st.z+=c.nz*c.pen;
- const dot=fx*c.nx+fz*c.nz,dr=-fz*c.nx+fx*c.nz,lv=st.lv||0,vn=st.v*dot+lv*dr;
+ const dot=fx*c.nx+fz*c.nz,dr=-fz*c.nx+fx*c.nz,lv=st.lv||0,vn=st.v*dot+lv*dr-((c.ovx||0)*c.nx+(c.ovz||0)*c.nz),J=c.pl?.65:1.25;
  if(vn<-1.5){const imp=-vn;dmg=Math.min(100,dmg+imp*1.3);shake=Math.min(1.2,imp/16);if(imp>2.5)crumple(c.nx,c.nz,imp);try{v69Crash(c.nx,c.nz,imp)}catch(_){}
-  st.v-=1.25*vn*dot;st.lv=lv-1.25*vn*dr;st.v*=.85;st.lv*=.85;st.w=(st.w||0)+CRO*dr*imp*.035;st.pull=Math.max(-.5,Math.min(.5,(st.pull||0)+(dr>0?1:-1)*Math.min(.12,imp*.008)));
-  if(imp>5)flash('Crash!  Damage '+Math.round(dmg)+'%')}
+  st.v-=J*vn*dot;st.lv=lv-J*vn*dr;st.v*=.85;st.lv*=.85;st.w=(st.w||0)+CRO*dr*imp*.035;st.pull=Math.max(-.5,Math.min(.5,(st.pull||0)+(dr>0?1:-1)*Math.min(.12,imp*.008)));
+  if(imp>5)flash('Crash!  Damage '+Math.round(dmg)+'%');return imp}
  else if(vn<0){st.v-=vn*dot;st.lv=lv-vn*dr;if(Math.hypot(st.v,st.lv||0)>6){st.v*=.985;st.lv*=.985;try{v69Crash(c.nx,c.nz,.6)}catch(_){}}}}
 
 const GREEN=new Set(['cz','sk','it','ch','pl','be','us','ca','au','nz','jp','kr','br','mx','za','hr','si','bg','rs','tr','ie','cn','in','gr','ro']),
@@ -3912,7 +3937,7 @@ function setCountry(c){if(!c||c===country)return;country=c;mph=c==='us'||c==='gb
 
 /* ---------- on foot ---------- */
 let walker=null;const pk={mx:0,my:0,y:0,h:0},walk={on:false,p:.1,vy:0,gr:true,ph:0,hint:false};
-function mkWalker(){const G=new THREE.Group(),p=mkPerson(plr,1);p.position.y=1.72;G.add(p);
+function mkWalker(d){const G=new THREE.Group(),p=mkPerson(d===undefined?plr:d,1);p.position.y=1.72;G.add(p);
  const pants=pm('#2b3345'),shoe=pm('#151515');
  mkLegs(G,pants,shoe);
  G.traverse(o=>{if(o.isMesh)o.castShadow=true});return G}
@@ -4376,7 +4401,7 @@ function frame(t){
  const pitch=hf!==null&&hr!==null?Math.atan2(hf-hr,4.4):0,roll=hR!==null&&hL!==null?Math.atan2(hR-hL,2.2):0;
  if(walk.on)parkCar();else{car.position.set(st.x,st.y+.22,st.z);pS+=(pitch-pS)*Math.min(1,dt*9);rS+=(roll-rS)*Math.min(1,dt*9);car.rotation.set(pS,-st.h,rS,'YXZ');spinCar(car,st.v*dt,whl);const bmt=car.userData.bm;if(bmt)bmt.color.copy(car.userData.base).lerp(DMGC,Math.min(.65,dmg/130));}
  if(Math.hypot(st.x,st.z)>4000)rebase();
- updChunks(false);updCells(false);updNpcs(dt);try{updTrams(dt)}catch(e){if(!window._te1){window._te1=1;console.error(e)}}try{updPeds(dt);updWaiters(dt)}catch(e){if(!window._te2){window._te2=1;console.error(e)}}try{sndTick(dt)}catch(e){if(!window._te3){window._te3=1;console.error(e)}}updSigns();cpTick(dt);polTick(dt,t);updTurb(dt,t);gasTick(dt);
+ updChunks(false);updCells(false);updNpcs(dt);try{mpTick(dt)}catch(e){if(!window._mpe){window._mpe=1;console.error(e)}}try{updTrams(dt)}catch(e){if(!window._te1){window._te1=1;console.error(e)}}try{updPeds(dt);updWaiters(dt)}catch(e){if(!window._te2){window._te2=1;console.error(e)}}try{sndTick(dt)}catch(e){if(!window._te3){window._te3=1;console.error(e)}}updSigns();cpTick(dt);polTick(dt,t);updTurb(dt,t);gasTick(dt);
  /* camera */
  if(!look.on){look.yaw*=Math.exp(-5*dt);look.pitch*=Math.exp(-5*dt)}
  look.k+=((look.on||Math.abs(look.yaw)>.02?0:1)-look.k)*Math.min(1,dt*6);
@@ -5098,9 +5123,9 @@ const NS=70,NM=60,mk=(n,sz,col,add,tex,op)=>{const g=new THREE.BufferGeometry();
  dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})(),
  SPK=mk(NS,.28,0xffb347,true,dot,1),SMK=mk(NM,2.6,0x3a3a3c,false,dot,.32),sv=new Float32Array(NS*4),mv=new Float32Array(NM*4);let si=0,mi=0,em=0;
 const put=(O,V,i,x,y,z,vx,vy,vz,L)=>{const a=O.geometry.attributes.position.array;a[i*3]=x;a[i*3+1]=y;a[i*3+2]=z;V[i*4]=vx;V[i*4+1]=vy;V[i*4+2]=vz;V[i*4+3]=L};
-window.v69Crash=function(nx,nz,imp){const n=imp<1?1:Math.min(16,2+imp*1.2|0),x=st.x-nx*1.1,z=st.z-nz*1.1;
- for(let q=0;q<n;q++){put(SPK,sv,si,x,st.y+.45,z,nx*(1+Math.random()*3)+(Math.random()-.5)*4,1+Math.random()*3.5,nz*(1+Math.random()*3)+(Math.random()-.5)*4,.4+Math.random()*.5);si=(si+1)%NS}
- if(imp>6)for(let q=0;q<4;q++){put(SMK,mv,mi,x,st.y+.6,z,(Math.random()-.5)*1.5,.8+Math.random(),(Math.random()-.5)*1.5,1.8+Math.random());mi=(mi+1)%NM}};
+window.v69Crash=function(nx,nz,imp,at){const o=at||st,n=imp<1?1:Math.min(16,2+imp*1.2|0),x=o.x-nx*1.1,z=o.z-nz*1.1;
+ for(let q=0;q<n;q++){put(SPK,sv,si,x,o.y+.45,z,nx*(1+Math.random()*3)+(Math.random()-.5)*4,1+Math.random()*3.5,nz*(1+Math.random()*3)+(Math.random()-.5)*4,.4+Math.random()*.5);si=(si+1)%NS}
+ if(imp>6)for(let q=0;q<4;q++){put(SMK,mv,mi,x,o.y+.6,z,(Math.random()-.5)*1.5,.8+Math.random(),(Math.random()-.5)*1.5,1.8+Math.random());mi=(mi+1)%NM}};
 window.v69Tick=function(dt,t){
  if(!on){SPK.visible=SMK.visible=false;return}SPK.visible=SMK.visible=true;
  if(dmg>45&&!(typeof walk!=='undefined'&&walk.on)){em+=dt*(dmg/100)*16;const fx=Math.sin(st.h),fz=-Math.cos(st.h);
@@ -5110,6 +5135,402 @@ window.v69Tick=function(dt,t){
   for(let i=0;i<N;i++){if(V[i*4+3]<=0)continue;V[i*4+3]-=dt;if(V[i*4+3]<=0){a[i*3+1]=-1e4;continue}V[i*4+1]+=gr*dt;a[i*3]+=V[i*4]*dt;a[i*3+1]+=V[i*4+1]*dt;a[i*3+2]+=V[i*4+2]*dt}
   O.geometry.attributes.position.needsUpdate=true}};
 })();
+
+
+   Public: 3 servers (Server 1 holds 50 players, Servers 2 and 3 hold 5). Settings are locked to defaults. Goes through the relay.
+   Private: room code, up to 8 players, connects DIRECTLY (no relay, so players see each other's IP). The host controls the world settings, guests follow the host.
+   In both, everybody can still change graphics, transmission, sound and volume.
+
+
+const MP_RELAY_URL='https://plain-silence-11a8.towtikmail.workers.dev/';
+const MP_DEF={sh:'r',tod:'c',pol:false,inf:false,npc:true,nn:30,ped:true,pn:40,trm:true}; /* the "everything default" world */
+const MP_PUB=Object.assign({},MP_DEF,{npc:false,ped:false,trm:false}); /* public servers: no NPC cars, people or trams */
+const MP_ID='earthdrive-v4-'; /* new id so older copies cannot join */
+const MP_LOCKED=Object.keys(MP_DEF);
+const mpLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){}};
+const MP={peer:null,isHost:false,conns:new Map(),hostConn:null,peers:new Map(),t:0,room:'',myId:'',on:false,jn:0,kind:'p',pub:1,retry:0,lock:0,saved:null,seq:0,pseq:0,probe:null,cnt:['?','?','?'],
+ name:(mpLS('ed_mpn')||'Driver'+(100+Math.random()*900|0)).slice(0,14),CAP:[50,5,5],MAXR:8,PUBN:3,bt:0,cr:new Map()};
+MP.pub=Math.max(1,Math.min(3,+mpLS('ed_mps')||1));
+const mpHasRelay=()=>!!MP_RELAY_URL;
+const mpCap=(kind,n)=>kind==='p'?(MP.CAP[(n||1)-1]||5):MP.MAXR;
+/* fetch short-lived relay logins; throws rather than ever falling back to a direct (IP-revealing) connection */
+async function mpIce(kind){
+ if(kind==='r'||!mpHasRelay())return undefined; /* private rooms: direct connection, no relay, no relay cost */
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+ try{const r=await fetch(MP_RELAY_URL,{cache:'no-store',signal:ac.signal});if(!r.ok)throw new Error('relay '+r.status);
+  const j=await r.json(),l=[].concat(j.iceServers||[]).map(q=>Object.assign({},q,{urls:[].concat(q.urls).filter(u=>/^turns?:/.test(u)&&!/:53(\?|$)/.test(u))})).filter(q=>q.urls.length);
+  if(!l.length)throw new Error('relay: no servers');
+  return{config:{iceServers:l,iceTransportPolicy:'relay'}}}
+ finally{clearTimeout(to)}}
+function mpStatus(t){const e=$('mps');if(e)e.textContent=t}
+function mpPubView(){return $('mpm').value==='m'&&$('mpt').value==='p'}
+function mpMayShowIp(kind){return(kind==='p'&&mpHasRelay())||$('mpip').checked}
+function mpBtn(){const b=$('mpgo');b.textContent=MP.on?'Disconnect':'Connect';b.style.display=(mpPubView()&&!MP.on)?'none':'';mpList()}
+/* ---- the 3 public servers ---- */
+function mpList(){const box=$('mpsl');if(!box)return;box.textContent='';
+ for(let i=1;i<=MP.PUBN;i++){const here=MP.on&&MP.kind==='p'&&MP.pub===i,cap=MP.CAP[i-1],c=here?Math.max(MP.peers.size+1,MP.isHost?MP.conns.size+1:1):MP.cnt[i-1],full=!here&&c>=cap;
+  const b=document.createElement('button');b.type='button';
+  b.style.cssText='display:flex;justify-content:space-between;gap:8px;padding:11px 12px;border-radius:12px;color:inherit;font:600 14px system-ui,sans-serif;cursor:pointer;border:2px solid '+(here?'#e0a800':'rgba(16,28,40,.2)')+';background:'+(here?'rgba(255,209,102,.35)':'transparent');
+  const l=document.createElement('span'),r=document.createElement('span');
+  l.textContent='Server '+i;r.textContent=(c==='?'?'– ':c==='…'?'… ':c+'/'+cap+' players · ')+(here?'Joined':full?'Full':'Join');
+  b.append(l,r);b.disabled=full;if(full)b.style.opacity='.5';
+  b.onclick=()=>{if(here)return;MP.pub=i;mpLS('ed_mps',i);MP.retry=0;mpConnect()};box.appendChild(b)}}
+function mpProbeStop(){MP.pseq++;try{if(MP.probe)MP.probe.destroy()}catch(_){}MP.probe=null}
+/* ask each server how many are on it (connects, reads one number, leaves) */
+async function mpProbe(){
+ mpProbeStop();
+ if(!mpPubView()||!mpMayShowIp('p')||typeof Peer==='undefined'){MP.cnt=['?','?','?'];mpList();return}
+ const seq=MP.pseq;MP.cnt=['…','…','…'];mpList();
+ const set=(i,v)=>{if(seq!==MP.pseq||MP.cnt[i]!=='…')return;MP.cnt[i]=v;mpList();if(!MP.cnt.includes('…'))mpProbeStop()};
+ const fail=()=>{for(let i=0;i<MP.PUBN;i++)set(i,'?')};
+ let ice;try{ice=await mpIce('p')}catch(_){fail();return}
+ if(seq!==MP.pseq)return;
+ const pr=MP.probe=new Peer(undefined,ice);
+ pr.on('open',()=>{for(let i=0;i<MP.PUBN;i++){
+  if(MP.on&&MP.kind==='p'&&MP.pub===i+1){set(i,'?');continue}
+  const c=pr.connect(MP_ID+'pub'+(i+1),{metadata:{probe:1}});
+  c.on('data',d=>{if(d&&d.t==='info')set(i,Math.max(1,Math.min(MP.CAP[i],d.n|0)))})}});
+ pr.on('error',e=>{const m=/pub([123])\b/.exec(e&&e.message||'');if(e&&e.type==='peer-unavailable'&&m)set(m[1]-1,0);else fail()});
+ setTimeout(fail,9000)}
+function mpClean(x){return String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,24)}
+function mpLabel(){return MP.kind==='p'?'Public server #'+MP.pub:'Private room "'+MP.room+'"'}
+/* ---- settings: read / sanitize / apply / lock ---- */
+function mpCfgRead(){const o={};for(const id of MP_LOCKED){const e=$(id);o[id]=e.type==='checkbox'?!!e.checked:e.type==='range'?+e.value:e.value}return o}
+function mpCfgSan(c){const o={};if(!c||typeof c!=='object')return o;
+ for(const id of MP_LOCKED){if(!(id in c))continue;const e=$(id),v=c[id];
+  if(e.type==='checkbox')o[id]=!!v;
+  else if(e.type==='range'){const n=+v;if(isFinite(n))o[id]=Math.max(+e.min||0,Math.min(+e.max||999,n|0))}
+  else if(e.options&&[...e.options].some(q=>q.value===String(v)))o[id]=String(v)}
+ return o}
+function mpCfgApply(c){
+ for(const id of MP_LOCKED){if(!(id in c))continue;const e=$(id),v=c[id];
+  if(e.type==='checkbox')e.checked=!!v;else e.value=String(v);
+  e.dispatchEvent(new Event(e.type==='range'?'input':'change',{bubbles:true}))}
+ $('nnv').textContent=$('nn').value;$('pnv').textContent=$('pn').value}
+function mpLockOn(mode){ /* 'p' = fixed defaults, 'g' = follow the room host */
+ if(!MP.saved)MP.saved=mpCfgRead();
+ MP.lock=mode;if(mode==='p')mpCfgApply(MP_PUB);
+ for(const id of MP_LOCKED){const e=$(id);e.disabled=true;const l=e.closest&&e.closest('label,.row');if(l)l.style.opacity='.45'}
+ const n=$('mplock');n.style.display='block';
+ n.textContent=mode==='p'?'🔒 Public servers: no NPC cars, pedestrians or trams, no police or infinite fuel, and time settings are fixed. You can still change graphics, transmission, sound and volume.':'🔒 The room host controls the world settings. You can still change graphics, transmission, sound and volume.'}
+function mpLockOff(){
+ if(MP.lock){for(const id of MP_LOCKED){const e=$(id);e.disabled=false;const l=e.closest&&e.closest('label,.row');if(l)l.style.opacity=''}}
+ MP.lock=0;$('mplock').style.display='none';
+ if(MP.saved){const sv=MP.saved;MP.saved=null;mpCfgApply(sv)}}
+/* ---- menu wiring ---- */
+function mpSetMode(m,silent){
+ $('mpm').value=m;mpLS('ed_mpm',m);
+ const on=m==='m';$('mpbox').style.display=on?'flex':'none';
+ for(const [id,act] of [['mpts',!on],['mptm',on]]){const e=$(id);e.style.background=act?'#ffd166':'transparent';e.style.color=act?'#14202e':'inherit';e.style.opacity=act?'1':'.7'}
+ if(!on&&(MP.on||MP.lock))mpLeave('');
+ mpSync();if(mpPubView())mpProbe();else mpProbeStop()}
+function mpSync(){
+ const m=$('mpm').value,t=$('mpt').value;
+ $('mpr').style.display=(m==='m'&&t==='r')?'block':'none';
+ $('mpsv').style.display=mpPubView()?'flex':'none';
+ /* lock as soon as the public list is on screen, not only after joining */
+ if(mpPubView()){if(MP.lock!=='p')mpLockOn('p')}else if(MP.lock==='p')mpLockOff();
+ mpBtn();
+ $('mpipl').style.display=(m==='m'&&(t==='r'||!mpHasRelay()))?'flex':'none';
+ $('mpipn').textContent=m==='s'?'':t==='r'?'🔓 Private rooms connect directly (no relay): the host and the other players can see your IP address. Only share the code with people you trust.':mpHasRelay()?'🔒 IP protection ON: public servers go through a relay, nobody sees your IP.':'🔓 IP protection OFF: players you connect to can see your IP address.';
+ if(!MP.on)mpStatus(m==='s'?'Singleplayer: you drive alone.':t==='p'?'Public: pick a server (Server 1: up to 50 players, Servers 2 and 3: up to 5), then press Start driving.':'Private: up to 8 players with the same room code, direct connection (IPs visible). Press Connect, then Start driving.')}
+(function(){
+ const n=$('mpn'),r=$('mpr'),b=$('mpgo'),t=$('mpt');
+ n.value=MP.name;r.value=mpLS('ed_mpr')||'';t.value=mpLS('ed_mpt')==='r'?'r':'p';
+ $('mpts').onclick=()=>mpSetMode('s');$('mptm').onclick=()=>mpSetMode('m');
+ t.onchange=()=>{mpLS('ed_mpt',t.value);if(MP.on||MP.lock)mpLeave('');mpSync();if(mpPubView())mpProbe();else mpProbeStop()};
+ $('mprf').onclick=mpProbe;$('mpip').addEventListener('change',mpProbe);
+ b.onclick=()=>{if(MP.on)mpLeave('');else mpConnect()};
+ [n,r].forEach(e=>e.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.key==='Enter'){ev.preventDefault();b.click()}}));
+ /* capture phase = runs before the game reads the settings, so the lock is already in place */
+ $('go').addEventListener('click',()=>{if($('mpm').value==='m'&&!MP.on)mpConnect()},true);
+ /* private host: pass settings changes on to the guests */
+ let cst=0;const cs=()=>{if(!MP.on||!MP.isHost||MP.kind!=='r')return;clearTimeout(cst);cst=setTimeout(()=>{const m={t:'cfg',c:mpCfgRead()};for(const c of MP.conns.values())if(c.open)c.send(m)},250)};
+ $('side').addEventListener('change',cs);$('side').addEventListener('input',cs);
+ mpSetMode(mpLS('ed_mpm')==='m'?'m':'s')})();
+function mpConnect(){
+ const k=$('mpt').value;
+ if(!mpMayShowIp(k)){mpStatus(k==='p'?'Public servers show your IP address to other players. Tick the box above to accept, or set up IP protection.':'Private rooms connect directly, so players can see your IP address. Tick the box above to accept.');return}
+ mpStart(k,k==='p'?'':$('mpr').value,$('mpn').value,MP.pub)}
+function mpLeave(msg){mpStop(true);mpLockOff();mpSync();mpStatus(msg||'Disconnected. You are driving alone.');mpBtn();mpHud()}
+async function mpStart(kind,room,name,n){
+ if(typeof Peer==='undefined'){mpStatus('Could not load the online library (PeerJS). Check your internet or ad blocker.');return}
+ if(kind==='r'){room=mpClean(room);if(!room){mpStatus('Type a room code first (letters and numbers).');return}mpLS('ed_mpr',room)}
+ else{n=n||1;room='pub'+n}
+ MP.name=mpName(String(name||'').trim()||MP.name);mpLS('ed_mpn',MP.name);$('mpn').value=MP.name;
+ mpStop(true);MP.kind=kind;MP.pub=n||1;MP.room=room;MP.on=true;mpBtn();
+ if(kind==='p')mpLockOn('p');
+ mpStatus('Connecting…');
+ const seq=MP.seq,hid=MP_ID+room;
+ let ice;try{ice=await mpIce(kind)}catch(_){if(seq===MP.seq)mpLeave('Could not reach the IP protection relay, so you were not connected.');return}
+ if(seq!==MP.seq)return;
+ const pr=MP.peer=new Peer(hid,ice);
+ pr.on('open',id=>{if(seq!==MP.seq)return;MP.isHost=true;MP.myId=id;MP.retry=0;mpClaim();
+  if(MP.kind==='r'){mpLockOff();mpStatus('You are the host of '+mpLabel()+'. Tell friends the code. You control the world settings for everyone.')}
+  else mpStatus('Connected: '+mpLabel()+' (you started it, others will join you).');
+  mpChatShow('','You are the host of '+mpLabel()+'. Click the chat box to talk.',1);
+  mpBtn();mpHud()});
+ pr.on('connection',c=>{
+  if(c.metadata&&c.metadata.probe){c.on('open',()=>{c.send({t:'info',n:MP.conns.size+1});setTimeout(()=>c.close(),1500)});return}
+  if(MP.conns.size>=mpCap(MP.kind,MP.pub)-1){c.on('open',()=>{c.send({t:'full'});setTimeout(()=>c.close(),300)});return}
+  c.on('open',()=>{MP.conns.set(c.peer,c);if(MP.kind==='r')c.send({t:'cfg',c:mpCfgRead()});mpHud()});
+  c.on('data',d=>{if(!d)return;if(d.t==='c'){mpChatIn(c.peer,d.m);return}if(d.t!=='s')return;d.id=c.peer;mpRecv(d)});
+  const gone=()=>{if(MP.conns.get(c.peer)===c){MP.conns.delete(c.peer);mpDrop(c.peer);for(const o of MP.conns.values())if(o.open)o.send({t:'bye',id:c.peer});mpHud()}};
+  c.on('close',gone);c.on('error',gone)});
+ pr.on('error',e=>{if(seq!==MP.seq)return;
+  if(e.type==='unavailable-id'){ /* that server already exists -> join it as a guest */
+   try{pr.destroy()}catch(_){}MP.peer=null;mpJoin(hid,ice);return}
+  mpLeave('Connection problem ('+e.type+'). Try again in a moment.')})}
+function mpJoin(hid,ice){
+ const seq=MP.seq,kind=MP.kind,n=MP.pub,pr=MP.peer=new Peer(undefined,ice);let opened=false;
+ if(kind==='r')mpLockOn('g');
+ const again=(msg)=>{ /* server vanished or is full: public tries again / next server, private gives up */
+  if(seq!==MP.seq)return;
+  mpStop(true);
+  if(kind==='p'&&MP.retry<6&&mpPubView()){MP.retry++;mpStatus(msg);const s2=MP.seq;setTimeout(()=>{if(s2===MP.seq)mpStart('p','',MP.name,n)},800+Math.random()*1500)}
+  else mpLeave(kind==='p'?'Could not find a public server. Try again.':'Could not reach the room. Try again.')};
+ pr.on('open',id=>{if(seq!==MP.seq)return;MP.myId=id;MP.isHost=false;mpClaim();
+  const c=MP.hostConn=pr.connect(hid);
+  const to=setTimeout(()=>{if(!opened)again('Server is slow, retrying…')},12000);
+  c.on('open',()=>{opened=true;clearTimeout(to);MP.retry=0;mpStatus('Connected: '+mpLabel()+'.');mpHud();flash('Online: '+mpLabel());mpChatShow('','You joined '+mpLabel()+'. Click the chat box to talk.',1)});
+  c.on('data',d=>{if(!d||seq!==MP.seq)return;
+   if(d.t==='bye')mpDrop(d.id);else if(d.t==='c'){if(typeof d.m==='string')mpChatShow(mpName(d.n),mpChatSan(d.m),0,String(d.i||''))}else if(d.t==='b'){if(Array.isArray(d.a))for(const e of d.a.slice(0,100))if(e&&typeof e==='object'&&e.id!==MP.myId)mpRecv(e)}
+   else if(d.t==='cfg'){if(MP.lock==='g')mpCfgApply(mpCfgSan(d.c))}
+   else if(d.t==='full'){
+    if(kind==='p'){MP.cnt[n-1]=MP.CAP[n-1];mpLeave('Server '+n+' is full. Pick another one.')}
+    else mpLeave('Room is full (max '+MP.MAXR+' players).')}});
+  c.on('close',()=>{if(seq===MP.seq&&MP.on&&opened){flash('Host left');
+   if(kind==='p')again('The host left. Reconnecting…');else mpLeave('The host left. Press Connect to make a new room.')}})});
+ pr.on('error',e=>{if(seq!==MP.seq)return;
+  if(e.type==='peer-unavailable'){again('Server just closed, retrying…');return}
+  mpLeave('Connection problem ('+e.type+').')})}
+function mpStop(quiet){
+ MP.seq++;MP.on=false;MP.isHost=false;MP.tok='';MP.ownExp=0;MP.hit=null;
+ try{MP.conns.forEach(c=>c.close())}catch(_){}try{if(MP.hostConn)MP.hostConn.close()}catch(_){}try{if(MP.peer)MP.peer.destroy()}catch(_){}
+ MP.conns.clear();MP.hostConn=null;MP.peer=null;[...MP.peers.keys()].forEach(mpDrop);
+ mpBtn();mpHud()}
+function mpHud(){mpList();const e=$('mpl'),ch=$('mpc');if(ch)ch.style.display=MP.on?'block':'none';if(!MP.on){e.style.display='none';mpChatReset();return}
+ const tg=id=>mpTags(id).map(t=>'<b style="color:'+t[1]+'">'+t[0]+'</b> ').join('');
+ const a=['<b>'+mpLabel()+'</b>','• '+tg(MP.myId)+MP.name+' (you)'];
+ let li=0;for(const [id,q] of MP.peers){if(li++<10)a.push('• '+tg(id)+(q.n||'Driver'))}if(li>10)a.push('+ '+(li-10)+' more');e.innerHTML=a.join('<br>');e.style.display='block'}
+/* ---- tags: [Owner] is confirmed by your relay worker, [Host] is whoever runs the private room ---- */
+function mpTags(id){const o=[],p=MP.peers.get(id),now=Date.now();
+ if(id&&(id===MP.myId?MP.ownExp>now:p&&p.ownExp>now))o.push(['[Owner]','#ff3b3b']);
+ if(MP.kind==='r'&&id===MP_ID+MP.room)o.push(['[Host]','#ffd166']);
+ return o}
+async function mpAsk(q){const r=await fetch(MP_RELAY_URL+(MP_RELAY_URL.includes('?')?'&':'?')+q,{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
+async function mpClaim(){if(!MP.on||!MP.myId||!mpHasRelay())return;const id=MP.myId,seq=MP.seq;
+ try{const j=await mpAsk('claim='+encodeURIComponent(id));if(seq!==MP.seq||typeof j.tok!=='string')return;MP.tok=j.tok;MP.ownExp=+j.tok.split('.')[0];mpHud()}catch(_){}}
+async function mpVerify(id,p,tok){
+ if(!mpHasRelay()||p.tok===tok||Date.now()-(p.ckAt||0)<20000)return;p.ckAt=Date.now();
+ try{const j=await mpAsk('check='+encodeURIComponent(tok)+'&id='+encodeURIComponent(id));p.tok=tok;if(j.ok===true){p.ownExp=+tok.split('.')[0];mpHud()}}catch(_){}}
+setInterval(mpClaim,240000);
+function mpTag(txt,tags){const c=document.createElement('canvas'),F='700 28px system-ui,sans-serif';let g=c.getContext('2d');g.font=F;
+ const seg=(tags||[]).map(t=>[t[0]+' ',t[1]]).concat([[txt,'#fff']]),tw=seg.reduce((n,q)=>n+g.measureText(q[0]).width,0);
+ c.width=Math.max(256,Math.ceil(tw)+48);c.height=64;g=c.getContext('2d');
+ const w=tw+36,x0=(c.width-w)/2;g.fillStyle='rgba(14,22,32,.7)';g.beginPath();g.roundRect?g.roundRect(x0,10,w,44,22):g.rect(x0,10,w,44);g.fill();
+ g.font=F;g.textBaseline='middle';let x=x0+18;for(const q of seg){g.fillStyle=q[1];g.fillText(q[0],x,33);x+=g.measureText(q[0]).width}
+ const t=new THREE.CanvasTexture(c),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,fog:false}));
+ sp.scale.set(c.width/80,.8,1);sp.position.y=2.3;sp.renderOrder=10;return sp}
+function mpSend(dt){
+ if(!MP.on||(MP.t-=dt)>0)return;MP.t=.1;
+ const m={t:'s',mx:+pmx().toFixed(2),my:+pmy().toFixed(2),y:+st.y.toFixed(1),h:+st.h.toFixed(3),v:+st.v.toFixed(1),c:sel,d:plr,n:MP.name,w:walk.on?1:0};
+ if(walk.on){m.px=+pk.mx.toFixed(2);m.py=+pk.my.toFixed(2);m.pz=+pk.y.toFixed(1);m.ph=+pk.h.toFixed(3)}
+ const L=car&&car.userData.dl;if(L){m.ep=L.ep;m.dl=L.a}
+ if(MP.hit&&performance.now()-MP.hitT<1500)m.ht=MP.hit;
+ if(MP.ownExp>Date.now())m.ow=MP.tok;
+ if(MP.isHost){m.id=MP.myId;mpBatch(m)}
+ else if(MP.hostConn&&MP.hostConn.open)MP.hostConn.send(m)}
+/* host: one packet per guest per tick. The 15 nearest players every tick (10/s), everyone else once a second (enough for the map dots) */
+function mpBatch(me){
+ const tick=MP.bt=(MP.bt+1)%1000,slow=tick%10===0,all=[me];
+ for(const p of MP.peers.values())if(p.raw)all.push(p.raw);
+ for(const [id,c] of MP.conns){if(!c.open)continue;
+  const g=MP.peers.get(id),out=[];
+  if(slow||!g){for(const e of all)if(e.id!==id)out.push(e)}
+  else{const L=[];for(const e of all){if(e.id===id)continue;L.push([Math.hypot(e.mx-g.mx,e.my-g.my),e])}
+   L.sort((a,b)=>a[0]-b[0]);for(let i=0;i<L.length&&i<15;i++)out.push(L[i][1])}
+  if(out.length)c.send({t:'b',a:out})}}
+function mpRecv(m){
+ if(![m.mx,m.my,m.h,m.v,m.y].every(Number.isFinite)||Math.abs(m.mx)>2.1e7||Math.abs(m.my)>2e7)return;
+ m.n=mpName(m.n);
+ if(m.w&&![m.px,m.py,m.pz,m.ph].every(Number.isFinite))m.w=0;
+ m.dl=Array.isArray(m.dl)?m.dl.slice(-12).filter(e=>Array.isArray(e)&&e.slice(0,4).every(Number.isFinite)&&e[3]>0&&e[3]<=80&&Math.abs(e[1])<=1.01&&Math.abs(e[2])<=1.01):undefined;
+ if(typeof m.ow!=='string'||!/^\d{10,16}\.[0-9a-f]{64}$/.test(m.ow))delete m.ow;m.c=m.c|0;m.d=m.d|0;
+ let p=MP.peers.get(m.id);
+ if(!p){p={m:null,c:-1,d:-1,cx:m.mx,cy:m.my,ch:m.h,lx:0,lz:0,n:''};MP.peers.set(m.id,p);setTimeout(mpHud,0)}
+ p.raw=m;p.wc=m.c;p.wd=m.d;if(p.n!==m.n){p.n=m.n;setTimeout(mpHud,0)}
+ p.mx=m.mx;p.my=m.my;p.h=m.h;p.v=m.v;p.ty=m.y;p.w=m.w;p.rt=performance.now();
+ p.px=m.px;p.py=m.py;p.pz=m.pz;p.ph=m.ph;p.ep=m.ep|0;p.dl=m.dl;
+ if(m.ow)mpVerify(m.id,p,m.ow);
+ const h=m.ht;if(Array.isArray(h)&&h[1]===MP.myId&&h[0]!==p.hs){p.hs=h[0];mpGotHit(p,+h[2],+h[3],+h[4])}}
+/* someone says they rammed us: react too, unless our own screen already registered that crash */
+function mpGotHit(p,nx,nz,imp){
+ const l=Math.hypot(nx,nz),now=performance.now();if(!(l>.5&&l<1.5&&imp>0)||now-(p.hitAt||0)<700||!st.ok)return;
+ const cx=walk.on?pk.mx:pmx(),cy=walk.on?pk.my:pmy();if(Math.hypot(p.mx-cx,p.my-cy)*k>20)return;
+ p.hitAt=now;nx/=l;nz/=l;imp=Math.min(60,imp);dmg=Math.min(100,dmg+imp*1.3);
+ if(walk.on){crumple(nx,nz,imp,pk.h);try{v69Crash(nx,nz,imp,car.position)}catch(_){}return}
+ const fx=Math.sin(st.h),fz=-Math.cos(st.h);st.v+=.65*imp*(fx*nx+fz*nz);st.lv=(st.lv||0)+.65*imp*(-fz*nx+fx*nz);shake=Math.min(1.2,imp/16);
+ if(imp>2.5)crumple(nx,nz,imp);try{v69Crash(nx,nz,imp)}catch(_){}
+ if(imp>5)flash('Crash!  Damage '+Math.round(dmg)+'%')}
+/* build the 3D car only when the player is close enough to be seen */
+function mpUntag(p){if(p.tag){if(p.tag.parent)p.tag.parent.remove(p.tag);p.tag.material.map.dispose();p.tag.material.dispose();p.tag=null}p.tn=''}
+/* a dented car needs its own copy of the body (the detailed model), undented cars share the cheap one */
+function mpEnsure(p){
+ const hurt=!!(p.dl&&p.dl.length),ep=hurt?p.ep:0;
+ if(!p.m||p.c!==p.wc||p.d!==p.wd||p.mep!==ep){
+  mpUntag(p);if(p.m)scene.remove(p.m);
+  const fresh=!p.m;
+  p.m=buildCar(Object.assign({},CARS[p.wc]||CARS[0],{drv:p.wd,me:hurt?1:0}));
+  p.m.traverse(o=>{if(o.isMesh)o.castShadow=true});scene.add(p.m);p.c=p.wc;p.d=p.wd;p.mep=ep;p.done=0;p.quiet=fresh}}
+function mpDents(p){
+ let hit=null;for(const e of p.dl||[]){if(e[0]<=p.done)continue;p.done=e[0];dent(p.m,(CARS[p.wc]||CARS[0]).n,e[1],e[2],e[3],!!e[4]);hit=e}
+ if(hit&&!p.quiet){const c=Math.cos(p.mh),q=Math.sin(p.mh),dx=hit[1]*c-hit[2]*q,dz=hit[1]*q+hit[2]*c;try{v69Crash(-dx,-dz,hit[3],p.m.position)}catch(_){}}
+ p.quiet=false}
+function mpTagOn(p,obj){const tags=mpTags(p.id),key=p.n+'|'+tags.length+(tags[0]?tags[0][0]:'');
+ if(p.tn!==key){mpUntag(p);p.tn=key;p.tag=mpTag(p.n||'Driver',tags)}
+ if(p.tag.parent!==obj)obj.add(p.tag)}
+function mpWalkOff(p){if(p.wk){if(p.tag&&p.tag.parent===p.wk)p.wk.remove(p.tag);scene.remove(p.wk);p.wk=null}}
+function mpFree(p){mpUntag(p);mpWalkOff(p);if(p.m){scene.remove(p.m);p.m=null}p.c=-1;p.d=-1}
+function mpDrop(id){const p=MP.peers.get(id);if(p){mpFree(p);mpDotsClear(p)}MP.peers.delete(id);setTimeout(mpHud,0)}
+function mpTick(dt){
+ if(!MP.on)return;
+ mpSend(dt);
+ const a=1-Math.exp(-dt*10),now=performance.now(),fx=Math.sin(st.h),fz=-Math.cos(st.h);
+ for(const [id,p] of MP.peers){
+  if(now-p.rt>10000){mpDrop(id);continue}
+  p.id=id;
+  const age=Math.min(.3,(now-p.rt)/1000),sp=p.w?0:p.v;
+  const tx=p.mx+Math.sin(p.h)*sp*age/k,ty=p.my+Math.cos(p.h)*sp*age/k;
+  const jump=Math.abs(tx-p.cx)+Math.abs(ty-p.cy)>400/k; /* teleported: snap instead of gliding */
+  const ox0=p.cx,oy0=p.cy;
+  if(jump){p.cx=tx;p.cy=ty;p.ch=p.h}else{p.cx+=(tx-p.cx)*a;p.cy+=(ty-p.cy)*a;p.ch+=Math.atan2(Math.sin(p.h-p.ch),Math.cos(p.h-p.ch))*a}
+  const x=(p.cx-ox)*k,z=(oy-p.cy)*k;p.lx=x;p.lz=z;
+  const dist=Math.hypot(x,z);
+  if(dist>=FB){if(p.m)p.m.visible=false;if(p.wk)p.wk.visible=false;if(dist>FB*2)mpFree(p);continue}
+  /* the car: where they drive it, or where they parked it */
+  const cx=p.w?(p.px-ox)*k:x,cz=p.w?(oy-p.py)*k:z,cy=p.w?p.pz:p.ty,ch=p.w?p.ph:p.ch;
+  mpEnsure(p);p.m.visible=true;p.mh=ch;
+  const g=gdAt(cx,cz,cy+(p.w?1:0))??cy;
+  p.m.position.set(cx,g+.22,cz);p.m.rotation.set(0,-ch,0,'YXZ');
+  const crew=p.m.userData.crew;if(crew)crew.d.visible=!p.w;
+  spinCar(p.m,sp*dt,0);mpDents(p);
+  /* the person on foot */
+  if(p.w){
+   if(!p.wk||p.wkd!==p.wd){mpWalkOff(p);p.wk=mkWalker(p.wd);p.wkd=p.wd;p.wph=0;scene.add(p.wk)}
+   const spd=jump?0:Math.hypot(p.cx-ox0,p.cy-oy0)*k/Math.max(dt,.001),moving=spd>.4;
+   p.wph+=moving?Math.min(spd,9)*dt*2.3:0;
+   p.wk.visible=true;p.wk.position.set(x,Math.max(gdAt(x,z,p.ty+.6)??p.ty,p.ty),z);p.wk.rotation.y=-p.ch;gait(p.wk,moving?Math.sin(p.wph)*.7:0);
+   mpTagOn(p,p.wk)}
+  else{mpTagOn(p,p.m);mpWalkOff(p)}
+  /* bump into other players (both sides feel it) */
+  if(!walk.on&&Math.abs(g-st.y)<2.5){const dx=st.x-cx,dz=st.z-cz,d=Math.hypot(dx,dz),R2=3.0;
+   if(d<R2&&d>.01){const nx=dx/d,nz=dz/d,imp=crashP({nx,nz,pen:(R2-d)*(p.w?1:.5),pl:1,ovx:Math.sin(p.h)*sp,ovz:-Math.cos(p.h)*sp},fx,fz);
+    if(imp>1.5&&now-(p.hitAt||0)>700){p.hitAt=now;MP.hit=[++DSEQ,id,+(-nx).toFixed(3),+(-nz).toFixed(3),+imp.toFixed(1)];MP.hitT=now;MP.t=0}}}}}
+/* ---- swear filter: swears become *** ----
+   Word lists: "leo-profanity" (MIT, (c) 2017 Nathachai Thongniran; based on Shutterstock's List of Dirty, Naughty, Obscene, and
+   Otherwise Bad Words, CC BY 4.0) and "badwords-list" (MIT, (c) 2013 Maurice Butler), merged, with innocent words removed.
+   To allow or block more words, edit MP_BAD (separate words with spaces). Catches caps, f.u.c.k, f u c k, sh1t, fuuuck and the like. */
+const MP_BAD="2g1c 4r5e 5h1t 5hit a55 acrotomophilia anal anilingus anus apeshit ar5e arrse arse arsehole ass ass-fucker asses assfucker assfukka asshole assholes assmunch asswhole autoerotic b!tch b00bs b17ch b1tch babeland ballbag balls ballsack bangbros bareback barenaked bastard bastardo bastinado bbw bdsm beaner beaners beastial beastiality bellend bestial bestiality bi+ch biatch bimbos birdlock bitch bitcher bitchers bitches bitchin bitching bloody blow job blowjob blowjobs blumpkin boiolas bollock bollocks bollok bondage boner boob boobs booobs boooobs booooobs booooooobs breasts buceta bugger bukkake bulldyke bullshit bunghole bunny fucker busty butt buttcheeks butthole buttmuch buttplug c0ck c0cksucker camgirl camslut camwhore carpet muncher carpetmuncher cawk chink cipa circlejerk cl1t clit clitoris clits clusterfuck cnut cock cock-sucker cockface cockhead cockmunch cockmuncher cocks cocksuck cocksucked cocksucker cocksucking cocksucks cocksuka cocksukka cok cokmuncher coksucka coon coons coprolagnia coprophilia cornhole crap creampie cum cummer cumming cums cumshot cunilingus cunillingus cunnilingus cunt cuntlick cuntlicker cuntlicking cunts cyalis cyberfuc cyberfuck cyberfucked cyberfucker cyberfuckers cyberfucking d1ck damn darkie daterape deepthroat dendrophilia dick dickhead dildo dildos dingleberries dingleberry dirsa dlck dog-fucker doggiestyle doggin dogging doggystyle dolcett dominatrix dommes donkeyribber doosh duche dvda dyke ecchi ejaculate ejaculated ejaculates ejaculating ejaculatings ejaculation ejakulate erotic erotism eunuch f4nny fag fagging faggitt faggot faggs fagot fagots fags fanny fannyflaps fannyfucker fanyy fatass fcuk fcuker fcuking fecal feck fecker felch felching fellate fellatio feltch femdom figging fingerbang fingerfuck fingerfucked fingerfucker fingerfuckers fingerfucking fingerfucks fingering fistfuck fistfucked fistfucker fistfuckers fistfucking fistfuckings fistfucks fisting fook fooker footjob frotting fuck fucka fucked fucker fuckers fuckhead fuckheads fuckin fucking fuckings fuckingshitmotherfucker fuckme fucks fucktards fuckwhit fuckwit fudge packer fudgepacker fuk fuker fukker fukkin fuks fukwhit fukwit futanari fux fux0r g-spot gangbang gangbanged gangbangs gaylord gaysex genitals goatcx goatse god-dam god-damned goddamn goddamned gokkun goodpoop goregasm grope guro handjob hardcoresex hell hentai hoar hoare hoer homo homoerotic honkey hooker hore horniest horny hotsex humping incest intercourse jack-off jackoff jailbait jap jerk-off jigaboo jiggaboo jiggerboo jism jiz jizm jizz juggs kawk kike kinbaku kinkster kinky knobbing knobead knobed knobend knobhead knobjocky knobjokey kock kondum kondums kum kummer kumming kums kunilingus l3i+ch l3itch labia lolita lovemaking m0f0 m0fo m45terbate ma5terb8 ma5terbate masochist master-bate masterb8 masterbat3 masterbate masterbation masterbations masturbate milf mo-fo mof0 mofo mothafuck mothafucka mothafuckas mothafuckaz mothafucked mothafucker mothafuckers mothafuckin mothafucking mothafuckings mothafucks mother fucker motherfuck motherfucked motherfucker motherfuckers motherfuckin motherfucking motherfuckings motherfuckka motherfucks muffdiving mutha muthafecker muthafuckker muther mutherfucker n1gga n1gger nambla nawashi negro nigg3r nigg4h nigga niggah niggas niggaz nigger niggers nimphomania nipple nipples nobhead nobjocky nobjokey nude nudity numbnuts nutsack nympho nymphomania octopussy omorashi orgasim orgasims orgasm orgasms orgy p0rn paedophile paki panties panty pecker pedobear pedophile pegging penis penisfucker phonesex phuck phuk phuked phuking phukked phukking phuks phuq pigfucker pimpis piss pissed pisser pissers pisses pissflaps pissin pissing pissoff pisspig ponyplay poof poon poontang poop poopchute porn porno pornography pornos prick pricks pron pthc pube pubes punany pusse pussi pussies pussy pussys queaf queef quim raghead rape raping rapist rectum retard rimjaw rimjob rimming s&m sadism sadist schlong scissoring screwing scroat scrote scrotum semen sex sexo sexy sh!+ sh!t sh1t shag shagger shaggin shagging shemale shi+ shibari shit shitblimp shitdick shite shited shitey shitfuck shitfull shithead shiting shitings shits shitted shitter shitters shitting shittings shitty shota shrimping skank skeet slanteye slut sluts smegma smut snatch snowballing sodomize sodomy son-of-a-bitch spic splooge spooge spunk strapon strappado swinger t1tt1e5 t1tties testical testicle threesome throating tit titfuck tits titt tittie5 tittiefucker titties titty tittyfuck tittywank titwank topless tosser towelhead tranny tribadism tubgirl turd tushy tw4t twat twathead twatty twink twinkie twunt twunter upskirt urophilia v14gra v1gra vagina viagra vibrator vorarephilia voyeur vulva w00se wank wanker wanky wetback whoar whore xrated xxx yaoi yiffy zoophilia";
+const mpBadSub=['fuck','shit','bitch','nigger','nigga'];
+const mpBad=(()=>{
+ const HG={'а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','і':'i','ј':'j','ѕ':'s'},LT={'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','8':'b','9':'g','@':'a','$':'s','!':'i','|':'i','€':'e','£':'l'};
+ const nz=t=>t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[а-я]/g,c=>HG[c]||c).replace(/[0-9@$!|€£]/g,c=>LT[c]||c).replace(/[^a-z']/g,'');
+ const W=new Set(),P=new Set();
+ for(const w of MP_BAD.split(' ')){if(!w)continue;const k=nz(w);if(k.length>=3)W.add(k)}
+ for(const p of ['blow job','bunny fucker','carpet muncher','fudge packer','mother fucker'])P.add(nz(p));
+ const vars=k=>{const o=[k],a=k.replace(/(.)\1{2,}/g,'$1$1'),b=k.replace(/(.)\1{2,}/g,'$1');if(a!==k)o.push(a);if(b!==k&&b!==a)o.push(b);return o};
+ const hit=k=>{if(!k)return false;for(const v of vars(k)){if(W.has(v))return true;for(const s of mpBadSub)if(v.indexOf(s)>=0)return true}return false};
+ return function(text){
+  const s=String(text==null?'':text),T=[];s.replace(/\S+/g,(m,i)=>{
+   const a=/^([^a-zA-Z0-9@$!|'*€£\u00c0-\u024f\u0400-\u04ff]*)([\s\S]*?)([^a-zA-Z0-9@$!|'*€£\u00c0-\u024f\u0400-\u04ff]*)$/.exec(m),b=/^([!|']*)([\s\S]*?)([!|']*)$/.exec(a[2]);
+   T.push({i:i+a[1].length+b[1].length,n:nz(b[2]),raw:b[2],len:b[2].length,bad:false});return m});
+  for(const t of T){if(hit(t.n))t.bad=true;else if(t.raw.indexOf('*')>0&&t.len>=3&&t.len<=20){ /* masked swears: sh*t, f**k */
+    const lw=t.raw.toLowerCase().replace(/[0-9@$!|]/g,q=>LT[q]||q).replace(/[^a-z*]/g,'');if(lw.replace(/\*/g,'').length>=2&&lw.length>=3){const re=new RegExp('^'+lw.replace(/\*/g,'[a-z]')+'$');for(const w of W)if(re.test(w)){t.bad=true;break}}}}
+  for(let x=0;x<T.length;x++){ /* two or three words that make one swear, e.g. "blow job" */
+   for(let n=2;n<=3&&x+n<=T.length;n++){const j=T.slice(x,x+n).map(q=>q.n).join('');if(P.has(j))for(let y=x;y<x+n;y++)T[y].bad=true}}
+  for(let x=0;x<T.length;x++){ /* single letters spread out: "f u c k" */
+   if(T[x].n.length!==1||T[x].len!==1)continue;let e=x;while(e<T.length&&T[e].n.length===1&&T[e].len===1)e++;
+   if(e-x>=3){for(let p=x;p<e;p++)for(let q=p+3;q<=Math.min(e,p+12);q++){if(hit(T.slice(p,q).map(r=>r.n).join('')))for(let y=p;y<q;y++)T[y].bad=true}}
+   x=e-1}
+  let out='',pos=0;for(const t of T){if(!t.bad)continue;out+=s.slice(pos,t.i)+'*'.repeat(t.len);pos=t.i+t.len}
+  return out+s.slice(pos)}})();
+/* ---- text chat: guests -> host -> everyone. Text is only ever shown with textContent, never as HTML ---- */
+/* names have no spaces to split on, so they get a stricter check than chat: xXfuckXx, Big_Ass99, p0rnKing */
+const mpNameSub=['fuck','fuk','shit','bitch','nigg','cunt','faggot','whore','slut','penis','vagina','porn','pussy','dildo','hitler','asshole','dickhead','retard','rapist','kurva','kokot','curak','mrdat'];
+const mpName=x=>{const s=String(x||'').replace(/[<>&"'\[\]\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,14);if(!s)return'Driver';
+ const flat=s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[013457@$!|]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','@':'a','$':'s','!':'i','|':'i'})[c]).replace(/[^a-z]/g,'');
+ const parts=s.replace(/([a-z])([A-Z])/g,'$1 $2').split(/[\s_.\-]+|\d{2,}/).filter(Boolean);
+ const bad=[flat,flat.replace(/(.)\1+/g,'$1')].some(f=>mpNameSub.some(w=>f.includes(w)))||mpBad(s)!==s||parts.some(w=>mpBad(w)!==w);
+ return bad?'*'.repeat(Math.max(3,s.length)):s};
+const mpChatSan=x=>String(x==null?'':x).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,120);
+function mpChatShow(name,text,sys,id){
+ const l=$('mpcl');if(!l||!text)return;
+ if(!sys){text=mpBad(text);name=mpName(name)}
+ const d=document.createElement('div');d.className='mpcm'+(sys?' sys':'');
+ if(!sys)for(const t of mpTags(id)){const q=document.createElement('b');q.textContent=t[0]+' ';q.style.color=t[1];d.appendChild(q)}
+ if(!sys){const b=document.createElement('b');b.textContent=name+': ';d.appendChild(b)}
+ d.appendChild(document.createTextNode(text));l.appendChild(d);
+ while(l.children.length>50)l.firstChild.remove();
+ l.scrollTop=l.scrollHeight;setTimeout(()=>d.classList.add('old'),10000)}
+function mpChatReset(){const l=$('mpcl');if(l)l.textContent='';MP.cr=new Map();mpChatClose()}
+/* host: check, rate-limit (1 message per 0.8 s per player), then send to everybody */
+function mpChatIn(id,raw){
+ const t=mpChatSan(raw);if(!t)return;
+ const now=performance.now(),last=MP.cr.get(id)||0;if(now-last<800)return;MP.cr.set(id,now);
+ let name;if(id===MP.myId)name=MP.name;else{const p=MP.peers.get(id);if(!p)return;name=p.n}
+ name=mpName(name);const m={t:'c',n:name,m:mpBad(t),i:id};
+ for(const c of MP.conns.values())if(c.open)c.send(m);
+ mpChatShow(name,t,0,id)}
+function mpChatSend(text){
+ const t=mpChatSan(text);if(!t||!MP.on)return;
+ if(MP.isHost)mpChatIn(MP.myId,t);else if(MP.hostConn&&MP.hostConn.open)MP.hostConn.send({t:'c',m:t})}
+function mpChatOpen(){if(MP.on&&started)$('mpci').focus()}
+function mpChatClose(){const b=$('mpc');if(!b)return;b.classList.remove('open');const i=$('mpci');i.value='';i.blur()}
+(function(){
+ const i=$('mpci'),b=$('mpcb');
+ /* clicking (or tapping) the box is all it takes: focus = chat mode (history shown, the car's keys are released) */
+ i.addEventListener('focus',()=>{$('mpc').classList.add('open');for(const q in keys)keys[q]=0;$('mpcl').scrollTop=1e6});
+ i.addEventListener('keydown',e=>{e.stopPropagation();
+  if(e.key==='Enter'){e.preventDefault();if(e.repeat)return;const t=i.value;mpChatClose();mpChatSend(t)}
+  else if(e.key==='Escape'){e.preventDefault();mpChatClose()}});
+ i.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==i)$('mpc').classList.remove('open')},200));
+ b.addEventListener('pointerdown',e=>e.preventDefault());
+ b.addEventListener('click',()=>{const t=i.value;if(!t.trim()){i.focus();return}mpChatClose();mpChatSend(t)});
+ /* Enter still works as a shortcut */
+ addEventListener('keydown',e=>{
+  if((e.code!=='Enter'&&e.code!=='NumpadEnter')||e.repeat||!started||!MP.on||menuOpen||mapOpen||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if((typeof DL!=='undefined'&&DL)||(typeof POL!=='undefined'&&POL.st===2))return;
+  e.preventDefault();mpChatOpen()})})();
+/* ---- players on the minimap and big map ---- */
+const mpLL=p=>[p.mx/R*180/Math.PI,Math.atan(Math.sinh(p.my/R))*180/Math.PI];
+function mpDotsClear(p){if(p.dot){p.dot.remove();p.dot=null}if(p.mk){p.mk.remove();p.mk=null}}
+function mpMapTick(){
+ for(const p of MP.peers.values()){
+  if(p.mx===undefined)continue;
+  /* minimap: dot at their position, or pinned to the rim pointing towards them when far away */
+  if(typeof mini!=='undefined'&&mini){
+   const box=$('mini');if(!p.dot){p.dot=document.createElement('div');p.dot.className='mpdot';box.appendChild(p.dot)}
+   const W=box.clientWidth,H=box.clientHeight,rim=Math.min(W,H)/2-9,dx=(p.mx-pmx())*k,dy=(p.my-pmy())*k;
+   let x,y,far=Math.hypot(dx,dy)>150;
+   if(!far){const q=mini.project(mpLL(p));x=q.x;y=q.y;far=Math.hypot(x-W/2,y-H/2)>rim}
+   if(far){const an=Math.atan2(dx,dy)-st.h;x=W/2+Math.sin(an)*rim;y=H/2-Math.cos(an)*rim}
+   p.dot.style.left=x+'px';p.dot.style.top=y+'px'}
+  /* big map: dot with the name */
+  if(mapOpen&&bigmap){
+   if(!p.mk){const el=document.createElement('div');el.className='mppin';el.appendChild(document.createElement('i'));el.appendChild(document.createElement('span'));
+    p.mk=new maplibregl.Marker({element:el}).setLngLat(mpLL(p)).addTo(bigmap)}
+   else p.mk.setLngLat(mpLL(p));
+   p.mk.getElement().lastChild.textContent=p.n}}}
+{const css=document.createElement('style');css.textContent='#mpc{position:fixed;left:16px;bottom:min(260px,36vh);width:min(360px,62vw);z-index:8;pointer-events:none;font:13px/1.35 system-ui,sans-serif;color:#fff}#mpcl{display:flex;flex-direction:column;gap:2px;max-height:170px;overflow:hidden}#mpc.open #mpcl{overflow-y:auto;pointer-events:auto}.mpcm{background:rgba(14,22,32,.62);padding:3px 9px;border-radius:9px;word-break:break-word;align-self:flex-start;max-width:100%;transition:opacity .6s}.mpcm b{color:#ffd166;font-weight:600}.mpcm.sys{color:#cfd8e3;font-style:italic}.mpcm.old{opacity:0}#mpc.open .mpcm.old{opacity:1}#mpcr{display:flex;gap:6px;margin-top:6px;pointer-events:auto}#mpci{flex:1;min-width:0;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(14,22,32,.85);color:#fff;font:14px system-ui,sans-serif;outline:none}#mpcb{border:1px solid rgba(255,255,255,.3);background:rgba(255,209,102,.9);color:#14202e;border-radius:10px;padding:0 14px;font:600 13px system-ui,sans-serif;cursor:pointer}#mpci:focus{border-color:#ffd166}html.touch #mpc{bottom:calc(min(200px,34vh) + var(--sab));left:calc(10px + var(--sal))}.mpdot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#1e7bff;border:2px solid #fff;box-sizing:border-box;z-index:6}.mppin i{display:block;width:16px;height:16px;border-radius:50%;background:#1e7bff;border:3px solid #fff;box-sizing:border-box;box-shadow:0 0 4px #0008}.mppin span{position:absolute;left:50%;top:18px;transform:translateX(-50%);white-space:nowrap;background:#0e1620d9;color:#fff;border-radius:8px;padding:1px 7px;font:600 12px system-ui,sans-serif}';document.head.appendChild(css)}
+let mpLast=0;
+setInterval(()=>{
+ if(!MP.on||!started)return;
+ const now=performance.now();
+ if(mapOpen||menuOpen||document.hidden){const v=st.v;st.v=0;MP.t=0;try{mpSend(0)}finally{st.v=v}
+  for(const [id,p] of MP.peers)if(now-p.rt>10000)mpDrop(id)}
+ try{mpMapTick()}catch(e){if(!mpLast){mpLast=1;console.error(e)}}},200);
+addEventListener('beforeunload',()=>{try{if(MP.peer)MP.peer.destroy()}catch(_){}});
 </script>
 </body>
 </html>
