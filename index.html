@@ -5381,6 +5381,7 @@ function mpStartWS(n){
   else if(d.t==='bye')mpDrop(String(d.id||''));
   else if(d.t==='say'&&typeof d.m==='string')mpAdmRun({a:'say',m:d.m},'');
   else if(d.t==='lock')mpAdmRun({a:'lock',on:!!d.on},'');
+  else if(d.t==='note'&&typeof d.m==='string')mpAdmNote(d.m.slice(0,80));
   else if(d.t==='auth'){mpAdm.un=d.ok===true;mpAdmNote(d.ok===true?'Unlocked.':'Refused: wrong password, or this is not your network.');mpAdmFill()}};
  ws.onclose=ev=>{clearTimeout(to);if(seq!==MP.seq)return;
   if(ev.code===4001){mpLeave('You were removed from the server by the owner.');return}
@@ -5618,7 +5619,7 @@ function mpChatClose(){const b=$('mpc');if(!b)return;b.classList.remove('open');
    Safety: the panel button only appears after your relay Worker has confirmed you as the owner (your network), and you must also type
    the OWNER_PASS password. Every action is signed by the Worker for 60 seconds. Other players (and the host) check that signature with the
    Worker themselves, so a copied, edited or console-opened panel does nothing for anybody else. The password is never stored. */
-const mpAdm={box:null,btn:null,open:false,un:false,note:null,list:null,lk:null,ct:null,lockBtn:null};
+const mpAdm={unbanBtn:null,box:null,btn:null,open:false,un:false,note:null,list:null,lk:null,ct:null,lockBtn:null};
 const mpE=(t,s,x)=>{const e=document.createElement(t);if(s)e.style.cssText=s;if(x!=null)e.textContent=x;return e};
 const mpB=(x,f)=>{const b=mpE('button','padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;font:600 12px system-ui,sans-serif;cursor:pointer',x);b.type='button';b.onclick=f;return b};
 const mpI=(ph,type)=>{const i=mpE('input','flex:1;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font:13px system-ui,sans-serif');i.placeholder=ph;i.type=type||'text';i.autocomplete='off';i.maxLength=120;
@@ -5674,6 +5675,7 @@ function mpAdmUi(){
 function mpAdmFill(){
  if(!mpAdm.list)return;
  mpAdm.lk.style.display=mpAdm.un?'none':'flex';mpAdm.ct.style.display=mpAdm.un?'flex':'none';
+ mpAdm.unbanBtn.style.display=MP.ws?'block':'none';
  mpAdm.lockBtn.textContent=MP.locked?'🔓 Unlock server (allow new players)':'🔒 Lock server (no new players)';
  const L=mpAdm.list;L.textContent='';if(!mpAdm.un)return;
  let n=0;
@@ -5697,8 +5699,9 @@ function mpAdmBuild(){
  const send=()=>{const t=mpChatSan(si.value);si.value='';if(t)mpAdmDo({a:'say',m:t})};
  si.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send()}});sy.append(si,mpB('Send',send));
  const lb=mpAdm.lockBtn=mpB('',()=>mpAdmDo({a:'lock',on:!MP.locked}));lb.style.textAlign='left';
+ const ub=mpAdm.unbanBtn=mpB('♻ Clear blocked players',()=>mpAdmDo({a:'unban'}));ub.style.textAlign='left';
  const ls=mpAdm.list=mpE('div','display:flex;flex-direction:column;gap:6px');
- ct.append(sy,lb,mpE('b','margin-top:2px','Players'),ls);
+ ct.append(sy,lb,ub,mpE('b','margin-top:2px','Players'),ls);
  const nt=mpAdm.note=mpE('div','opacity:.75;font-size:12px','');
  box.append(hd,lk,ct,nt);
  btn.onclick=()=>{mpAdm.open=!mpAdm.open;box.style.display=mpAdm.open?'flex':'none';mpAdmFill()};
