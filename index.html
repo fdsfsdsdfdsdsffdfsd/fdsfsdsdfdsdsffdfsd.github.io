@@ -443,7 +443,7 @@ html.touch #edppb{display:none}
  <div id="tr"><div class="trow"><button class="tb sm t" data-hold="ShiftLeft" style="width:calc(var(--u)*1.05)">TURBO</button><button class="tb sm" data-hold="Space" id="tspace" style="width:calc(var(--u)*1.25)">HANDBRAKE</button></div><div class="trow"><button class="tb" data-hold="KeyS" aria-label="Brake or reverse">&#9660;<small>BRAKE</small></button><button class="tb big" data-hold="KeyW" aria-label="Gas">&#9650;<small>GAS</small></button></div></div>
 </div>
 <script id="edcore">(function(){
-var E=window.EDP={sens:1,fov:62,units:'auto',lang:'en',cb:'off',ts:1,rm:0,hc:0,inv:0,ap:1,as:1,fps:1,pvw:1,hap:1,tgy:0,tsn:100,bind:{}},P=null,CAP=null;
+var E=window.EDP={sens:1,fov:62,units:'auto',lang:'en',cb:'off',ts:1,rm:0,hc:0,inv:0,ap:1,as:1,fps:1,pvw:1,hap:1,hapi:20,tgy:0,tsn:100,bind:{}},P=null,CAP=null;
 try{P=JSON.parse(localStorage.getItem('ed_prefs'))}catch(_){}
 if(P&&typeof P==='object')Object.assign(E,P);if(!E.bind||typeof E.bind!=='object')E.bind={};
 window.CB={ok:'#7cfc9a',warn:'#ffb020',bad:'#ff4b4b'};
@@ -6465,7 +6465,7 @@ var PT=0,PZ=0,TAB='g',FROM='t',NS=0,LM=null,QQ=0;
 try{navigator.keyboard.getLayoutMap().then(function(m){LM=m})}catch(_){}
 var kl=function(c){var k=LM&&LM.get(c);return k?k.toUpperCase():c==='Space'?'Space':c.replace(/^Key|^Digit/,'').replace(/(Left|Right)$/,function(m){return ' '+m[0]})};
 var cin=function(){try{return !!cine}catch(_){return false}},mpOn=function(){try{return !!MP.on}catch(_){return false}};
-var SCH=[['g','lang','s','Language',[['en','English'],['es','Español'],['de','Deutsch'],['fr','Français']]],['g','gm','x','Transmission'],['g','units','s','Units',[['auto','Automatic (by country)'],['kmh','km/h'],['mph','mph']]],['g','sens','r','Mouse sensitivity',.2,3,.1],['g','fov','r','Field of view',50,100,1],['g','inv','c','Invert mouse look (Y)'],['g','ap','c','Pause when the window loses focus'],['g','as','c','Autosave every 30 s'],['a','cb','s','Colour-blind palette',[['off','Off'],['deut','Red-green (deuteranopia)'],['prot','Red-green (protanopia)'],['trit','Blue-yellow (tritanopia)']]],['a','ts','s','Text size',[['1','Normal'],['1.25','Large'],['1.5','Extra large']]],['a','hc','c','High-contrast panels'],['a','rm','c','Reduce motion (no shake or speed zoom)'],['q','gp','x','Preset',[['a','Auto'],['0','Low'],['1','Medium'],['2','High'],['o','Optimized'],['c','Custom']]],['q','gb','x','Base quality',[['0','Low'],['1','Medium'],['2','High'],['o','Optimized']]],['q','gres','r','Render resolution',50,120,5],['q','gdd','s','Draw distance',[['2','Short'],['3','Normal'],['4','Far']]],['q','gsh','s','Shadows',[['0','Off'],['1024','Low'],['2048','Medium'],['4096','High']]],['q','gfx','c','Post-processing effects'],['q','gbr','r','Brightness',70,140,5],['q','fps','c','Show FPS counter'],['q','pvw','c','Graphics preset preview'],['m','tgy','c','Gyro steering (tilt like a wheel)'],['m','tsn','r','Gyro sensitivity',50,200,10],['m','tcal','b','Calibrate gyro','Calibrate'],['m','hap','c','Haptic feedback'],['m','htest','b','Test vibration','Test'],['m','tled','b','Touch control layout','Edit layout'],['m','tres','b','Reset touch layout','Reset']];
+var SCH=[['g','lang','s','Language',[['en','English'],['es','Español'],['de','Deutsch'],['fr','Français']]],['g','gm','x','Transmission'],['g','units','s','Units',[['auto','Automatic (by country)'],['kmh','km/h'],['mph','mph']]],['g','sens','r','Mouse sensitivity',.2,3,.1],['g','fov','r','Field of view',50,100,1],['g','inv','c','Invert mouse look (Y)'],['g','ap','c','Pause when the window loses focus'],['g','as','c','Autosave every 30 s'],['a','cb','s','Colour-blind palette',[['off','Off'],['deut','Red-green (deuteranopia)'],['prot','Red-green (protanopia)'],['trit','Blue-yellow (tritanopia)']]],['a','ts','s','Text size',[['1','Normal'],['1.25','Large'],['1.5','Extra large']]],['a','hc','c','High-contrast panels'],['a','rm','c','Reduce motion (no shake or speed zoom)'],['q','gp','x','Preset',[['a','Auto'],['0','Low'],['1','Medium'],['2','High'],['o','Optimized'],['c','Custom']]],['q','gb','x','Base quality',[['0','Low'],['1','Medium'],['2','High'],['o','Optimized']]],['q','gres','r','Render resolution',50,120,5],['q','gdd','s','Draw distance',[['2','Short'],['3','Normal'],['4','Far']]],['q','gsh','s','Shadows',[['0','Off'],['1024','Low'],['2048','Medium'],['4096','High']]],['q','gfx','c','Post-processing effects'],['q','gbr','r','Brightness',70,140,5],['q','fps','c','Show FPS counter'],['q','pvw','c','Graphics preset preview'],['m','tgy','c','Gyro steering (tilt like a wheel)'],['m','tsn','r','Gyro sensitivity',50,200,10],['m','tcal','b','Calibrate gyro','Calibrate'],['m','hap','c','Haptic feedback'],['m','hapi','r','Vibration strength',1,100,1],['m','htest','b','Test vibration','Test'],['m','tled','b','Touch control layout','Edit layout'],['m','tres','b','Reset touch layout','Reset']];
 var fmt=function(k,v){return k==='sens'?(+v).toFixed(1)+'×':k==='fov'?v+'°':v+'%'};
 window.edRender=function(anim){var h='',cp=edCapId();
  if(TAB==='c')h+='<div class="edn">'+t(EN[37])+'</div>'+A.map(function(a){return '<div class="edr"><span>'+t(a[1])+'</span><button class="kb'+(cp===a[0]?' cap':'')+'" data-a="bind" data-v="'+a[0]+'">'+(cp===a[0]?t(EN[35]):kl(E.bind[a[0]]||a[2]))+'</button></div>'}).join('')+'<button class="edb" style="margin-top:12px" data-a="rst">'+t(EN[36])+'</button>';
@@ -6658,24 +6658,73 @@ var $=function(i){return document.getElementById(i)},E=window.EDP,touch=!!window
 /* ---------- haptics (Android vibrates; iPhone Safari only buzzes on button taps via the switch trick) ---------- */
 var sw=document.createElement('label');sw.innerHTML='<input type="checkbox" switch>';sw.style.cssText='position:fixed;left:-90px;top:-90px;opacity:0;pointer-events:none';document.body.appendChild(sw);
 window.HSTAT={n:0,f:0,e:''};
-window.HAP=function(p){if(!E.hap)return;try{if(navigator.vibrate){/* Pixel motors barely register pulses under ~20 ms, so stretch short ones */
- if(typeof p==='number')p=Math.max(100,p);else p=p.map(function(v,i){return i%2?v:Math.max(100,v)});var vr0=navigator.vibrate(p);HSTAT.n++;if(!vr0)HSTAT.f++}else sw.click()}catch(e){HSTAT.e=String(e)}};
+/* ---------- haptics v2: fine "buzz" engine ----------
+   Browsers only give on/off timing (navigator.vibrate), never amplitude. So "strength" = how much of the time the motor is on,
+   built from short pulses (~15-25 ms) that run fast, instead of the old 100 ms+ thumps. Tune the feel with the HC numbers. */
+var HC={tick:170,per:30,perr:11,dmin:.14,dspan:.62,minOn:5,idle:.13,eng:.34,road:.22,rough:.42,slip:.5,bump:.7,gain:1.8};
+var hz={n:0,tick:0,tb:false,g:0,ag:0,py:null,vy:0,bump:0,ph:0,wb:1,on:0,t0:0,rd:true,rc:0};
+function hs(){var v=+E.hapi;if(!(v>=0))v=20;return Math.min(1,v/100)}
+function rnd(a){return(Math.random()*2-1)*a}
+function vib(p){try{var r=navigator.vibrate(p);HSTAT.n++;if(!r)HSTAT.f++;return r}catch(e){HSTAT.e=String(e);return false}}
+/* append L ms of buzz at amplitude a (0..1) to pattern o (always adds on/off pairs, so the pattern stays valid) */
+function pwm(o,a,L,rough){var s=hs(),lv=a*HC.gain*s,t=0;
+ if(lv<.01){o.push(1,L);return o}
+ /* continuous feel: pulses stay short and the rate stays fast (~30-50 Hz, faster with RPM), so the motor never fully stops between them */
+ var du=HC.dmin+HC.dspan*Math.min(1,lv*1.3);if(du>=.93){o.push(L,1);return o}
+ var P=HC.per-HC.perr*Math.min(1,hz.rp||0);
+ while(t<L){var dd=Math.max(.1,Math.min(.92,du*(1+rnd(rough*.5))*(1+.12*Math.sin(hz.ph))));hz.ph+=hz.wb;
+  var per=P*(1+rnd(.06)),on=Math.max(HC.minOn,Math.round(per*dd)),off=Math.max(2,Math.round(per-on));
+  if(t+on+off>L){on=Math.max(1,Math.min(on,L-t-1));off=Math.max(1,L-t-on)}
+  o.push(on,off);t+=on+off}
+ return o}
+function crashPat(r){var s=hs(),tot=Math.min(900,240+r*30),p=[],t=0;
+ while(t<tot){var am=1-t/tot,on=Math.max(20,Math.round((24+90*am)*(.45+.9*s))),off=Math.round(14+(1-am)*34);p.push(on,off);t+=on+off}
+ return{p:p,t:tot}}
+window.HDEMO=function(){var p=[];hz.wb=1.2;[[.2,350],[.35,300],[.55,300],[.8,350]].forEach(function(q){pwm(p,q[0],q[1],.15)});p.push(1,180);return p.concat(crashPat(14).p)};
+window.HAP=function(p){if(!E.hap)return;try{var s=hs();if(s<.02)return;
+ if(navigator.vibrate){var sc=.5+.7*s;if(typeof p==='number')p=Math.max(22,Math.round(p*sc));else p=p.map(function(v,i){return i%2?v:Math.max(22,Math.round(v*sc))});vib(p)}else sw.click()}catch(e){HSTAT.e=String(e)}};
 /* Chrome only allows vibration after a touch "activation": prime it on the first tap/click anywhere */
 var hapPrimed=0;function hapPrime(){if(hapPrimed)return;hapPrimed=1;try{if(E.hap&&navigator.vibrate)navigator.vibrate(1)}catch(_){}}
 addEventListener('touchend',hapPrime,{passive:true});addEventListener('pointerup',hapPrime,{passive:true});addEventListener('click',hapPrime,{passive:true});
-/* driving feel: rough ground rumble, ABS-style pulses under hard braking, gear clunks, turbo kick */
-var hz={n:0,c:0,rough:false,g:0,tb:false};
+/* driving feel: engine buzz that follows RPM, road hum that follows speed, rough-ground rattle, tyre scrub when sliding,
+   bumps, ABS pulsing under hard braking, gear clunks, turbo kick */
 (function hl(){requestAnimationFrame(hl);try{
- if(!E.hap||!navigator.vibrate||typeof started==='undefined'||!started||menuOpen||document.hidden||walk.on||!st.ok)return;
- var now=performance.now(),v=Math.abs(st.v),tb=!!(keys.ShiftLeft||keys.ShiftRight)&&v>8;
- if(tb&&!hz.tb){HAP([130,60,130]);hz.n=now+380}hz.tb=tb;
- if(typeof GM!=='undefined'&&GM&&gear!==hz.g){hz.g=gear;HAP(100);hz.n=now+220}
- if(now<hz.n)return;
- if((keys.Space||keys.KeyS||keys.ArrowDown)&&st.v>14){HAP(100);hz.n=now+220;return}
- if(now>hz.c){hz.c=now+120;hz.rough=v>3&&!TUNIN&&!onRoad(st.x,st.z,st.y)}
- if(hz.rough){HAP(110);hz.n=now+Math.max(220,320-v*2)}
+ var live=E.hap&&hs()>=.02&&navigator.vibrate&&typeof started!=='undefined'&&started&&!menuOpen&&!document.hidden&&!walk.on&&st.ok&&!(typeof cine!=='undefined'&&cine);
+ if(!live){if(hz.on){hz.on=0;try{navigator.vibrate(0)}catch(_){}}return}
+ var now=performance.now(),dt=(now-hz.t0)/1000,s=hs();hz.t0=now;
+ var v=Math.abs(st.v),y=st.y;
+ /* bumps: sudden change in vertical speed */
+ if(hz.py!==null&&dt>.004&&dt<.06){var vy=(y-hz.py)/dt,dv=Math.abs(vy-hz.vy);hz.vy=vy;
+  if(Math.abs(y-hz.py)<1.5&&v>5){var jb=(dv-1.3)/3.5;if(jb>0)hz.bump=Math.max(hz.bump,Math.min(1,jb)*HC.bump)}}else hz.vy=0;
+ hz.py=y;hz.bump*=Math.exp(-Math.max(0,dt)*7);
+ if(now>hz.rc){hz.rc=now+120;hz.rd=!!TUNIN||v<=3||onRoad(st.x,st.z,st.y)}
+ var fuelOk=typeof fuel==='undefined'||fuel>0||(typeof INFG!=='undefined'&&INFG),
+  thr=!!(keys.KeyW||keys.ArrowUp)&&fuelOk,turbo=!!(keys.ShiftLeft||keys.ShiftRight)&&v>8,
+  vm=Math.max(20,(typeof DEF!=='undefined'&&DEF&&DEF.v)||40),f=Math.min(1.4,v/vm),rpm;
+ if(typeof GM!=='undefined'&&GM)rpm=Math.max(.1,Math.min(1,RPM));
+ else{var band=vm/6,gr=Math.min(6,1+Math.floor(v/band));rpm=v<.3?(thr?.4:.14):.2+.68*Math.min(1,(v-(gr-1)*band)/band);if(thr)rpm=Math.min(1,rpm+.06);
+  if(thr&&hz.ag>0&&gr>hz.ag&&v>4&&now>=hz.n){vib([Math.round(30*(.5+.8*s)),10,Math.round(16*(.5+.8*s))]);hz.n=now+120}hz.ag=gr}
+ /* one-shots */
+ if(turbo&&!hz.tb){vib([Math.round(85*(.5+.8*s)),24,Math.round(50*(.5+.8*s))]);hz.n=now+300}hz.tb=turbo;
+ if(typeof GM!=='undefined'&&GM&&gear!==hz.g){hz.g=gear;vib([Math.round(55*(.5+.8*s))]);hz.n=now+160}
+ if(now<hz.n||now<hz.tick)return;
+ var p=[];
+ if((keys.Space||keys.KeyS||keys.ArrowDown)&&st.v>14){
+  /* ABS: the pedal pulses back at you */
+  var on=Math.round(32*(.5+.8*s)),t=0;while(t<HC.tick){p.push(on,30);t+=on+30}
+  vib(p);hz.on=1;hz.tick=now+HC.tick-10;return}
+ var rd=hz.rd,A=[],lv=Math.abs(st.lv||0),sl=Math.max(0,lv-1.6)/9;
+ if(keys.Space&&v>6)sl=Math.max(sl,.5);sl=Math.min(1,sl)*Math.min(1,v/8);
+ if(fuelOk){var e=HC.idle+HC.eng*Math.pow(rpm,1.4);if(thr)e*=1.25;if(turbo)e+=.18;A.push(e)}
+ A.push(rd?(.04+HC.road*Math.pow(f,1.1))*Math.min(1,v/2):v>.6?HC.rough*(.45+.55*Math.pow(Math.min(1,f),.9)):0);
+ A.push(HC.slip*sl);A.push(hz.bump*(rd?.6:1));
+ if(typeof dmg!=='undefined'&&dmg>25)A.push(.07*dmg/100*(.5+Math.random()));
+ var q=1;for(var i=0;i<A.length;i++)q*=1-Math.min(.98,Math.max(0,A[i]));
+ hz.wb=.5+2.5*rpm;hz.rp=rpm;
+ pwm(p,1-q,HC.tick,Math.max(rd?.14:.5,sl>.3?.4:0));
+ vib(p);hz.on=1;hz.tick=now+HC.tick-10;
 }catch(_){}})();
-var cp0=crashP;crashP=function(){var r=cp0.apply(this,arguments);if(r>2.5)HAP(Math.min(700,300+r*20));return r};
+var cp0=crashP;crashP=function(){var r=cp0.apply(this,arguments);if(r>2.5&&E.hap&&hs()>=.02&&navigator.vibrate){var cp=crashPat(r);vib(cp.p);hz.n=performance.now()+cp.t}return r};
 var rp0=repairCar;repairCar=function(){var r=rp0.apply(this,arguments);HAP([20,40,20]);return r};
 
 /* ---------- FPS counter ---------- */
@@ -6718,10 +6767,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  if(a.dataset.xpv){PK=PK===a.dataset.xpv?null:a.dataset.xpv;card()}
  else if(a.dataset.xpa){var s=document.querySelector('select[data-x="gp"]');PK=null;if(s){s.value=a.dataset.xpa;s.dispatchEvent(new Event('input',{bubbles:true}))}}
  else if(a.dataset.xb==='tcal'){GY.cal=GY.raw;HAP(15);GY.msg='Centred. Straight wheel = this position.';window.edRender()}
- else if(a.dataset.xb==='htest'){var vr='this browser has no vibration support';try{if(navigator.vibrate)vr=navigator.vibrate([250,120,250])?'sent - you should feel two buzzes':'BLOCKED by the browser (tap the screen once more and retry)'}catch(_){vr='error'}
+ else if(a.dataset.xb==='htest'){var vr='this browser has no vibration support';try{if(navigator.vibrate)vr=navigator.vibrate(HDEMO())?'sent - you should feel an idle buzz, a rev-up, then a crash thud':'BLOCKED by the browser (tap the screen once more and retry)'}catch(_){vr='error'}
   GY.msg='Vibration test: '+vr+' | game pulses so far: '+HSTAT.n+' sent, '+HSTAT.f+' blocked'+(HSTAT.e?', error '+HSTAT.e:'')+' | haptics setting: '+(E.hap?'on':'OFF')+(location.protocol==='file:'?'. (opened as a local file)':'')+(window.top!==window?'. This page is inside a frame - open it directly in Chrome':'')+(!E.hap?'. Note: Haptic feedback is switched OFF above':'')+'.';window.edRender()}
  else if(a.dataset.xb==='tled'&&window.XLAY)XLAY.open();else if(a.dataset.xb==='tres'&&window.XLAY){XLAY.reset();HAP(15)}});
-document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.k;if(k==='tgy'){GY.msg='';E.tgy?gyOn():gyOff()}});
+document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.k;if(k==='tgy'){GY.msg='';E.tgy?gyOn():gyOff()}
+ if(k==='hapi'&&E.hap&&navigator.vibrate){var p=[];hz.wb=1;pwm(p,.5,260,.12);vib(p)}});
 
 /* ---------- loading screen: progress + tips ---------- */
 var K=function(a,b){return touch?b:a},TIPS=[K('Press P to cycle graphics quality if the game feels slow.','Tap … then Graphics to change quality if the game feels slow.'),K('At a gas station, stand by a pump and press E to fill up, F to walk into the shop.','At a gas station, stop by a pump and tap USE to fill up.'),K('Press F to get out of the car and explore on foot.','Tap the walking figure to get out of the car and explore on foot.'),K('Press N for the big map, pin a spot and choose Navigate here for turn-by-turn GPS.','Open Map, pin a spot and choose Navigate here for turn-by-turn GPS.'),'Police are on the lookout. Watch the speed limit in towns, or switch police off in the menu.',K('Press R to tune the radio to real stations from the country you are driving in.','Tap … then Radio to tune real stations from the country you are driving in.'),K('Press B to save a favourite spot and teleport back to it from the menu.','Open … then Save this spot to keep a favourite place.'),K('Press T to change the weather. Rain and snow reduce grip.','Tap … then Weather. Rain and snow reduce grip.'),K('Crashed? Press X to repair the car.','Crashed? Tap the wrench to repair the car.'),'Try the Matterhorn, Grand Canyon or Mount Fuji from the place list in the menu.','Optimized graphics adapts the resolution on the fly to hold a steady frame rate.',K('Hold Shift for turbo and Space for the handbrake.','Hold TURBO on the straights and HANDBRAKE for drifts.'),'Your passport collects stats and border stamps as you cross countries.','Terrain and roads stream in from the web, so a slow connection means a longer wait.'].concat(touch?['Turn on gyro steering in Settings → Touch and tilt your phone like a wheel.','You can move and resize every on-screen button in Settings → Touch → Edit layout.']:['Right-drag to look around while you drive.']),
