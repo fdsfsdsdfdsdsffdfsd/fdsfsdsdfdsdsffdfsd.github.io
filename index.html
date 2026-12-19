@@ -24,7 +24,7 @@ canvas{display:block}
 #lim.us small{display:block;font-size:8px;font-weight:700;letter-spacing:.03em;line-height:1.1;margin-bottom:2px}
 #lim.o{animation:limp .55s infinite alternate}
 @keyframes limp{from{box-shadow:0 0 0 2px rgba(255,70,70,.8)}to{box-shadow:0 0 0 7px rgba(255,70,70,.1)}}
-#spd.o{color:#ff6b6b}
+#spd.o{color:var(--cbb,#ff6b6b)}
 #gb{display:none;flex:none;align-items:center;justify-content:center;width:44px;height:48px;box-sizing:border-box;border-radius:8px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#ffd166;font:800 26px/1 system-ui,sans-serif}#gb.n{color:#7cfc9a}#gb.r{color:#ff6b6b}#gb.o{background:rgba(255,70,70,.45);border-color:#ff6b6b}
 #spd{font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 #spd small{font-size:13px;font-weight:400;opacity:.7;margin-left:4px}
@@ -325,9 +325,49 @@ html.touch #etp{bottom:calc(62px + var(--sab));font-size:13px;padding:7px 14px}
 #etw small{font-size:14px;font-weight:400;opacity:.75}
 @media (max-height:520px){#etst b{font-size:17px}#etu{padding:6px 12px 8px;width:min(480px,70vw)}#etph{margin-top:4px}#etst{margin-bottom:5px}#etw{font-size:22px}}
 </style>
-<style>#msgo{display:none}html.touch #msgo{display:block;width:100%;box-sizing:border-box;padding:12px;border:0;border-radius:18px;background:#ffd166;color:#14202e;font:700 15px system-ui,sans-serif}</style></head>
+<style>#msgo{display:none}html.touch #msgo{display:block;width:100%;box-sizing:border-box;padding:12px;border:0;border-radius:18px;background:#ffd166;color:#14202e;font:700 15px system-ui,sans-serif}</style><style>
+/* ===== passport, border answers, stats ===== */
+.edtag{margin-left:auto;font:700 10px system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:#c0392b;padding:3px 8px;border-radius:999px}
+.edch{display:flex;flex-direction:column;gap:6px;margin:8px 0 6px}
+.edch button{text-align:left;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.edch button:hover{background:rgba(255,209,102,.35);border-color:#ffd166}
+#edpt{left:50%;top:170px;transform:translateX(-50%) translateY(-10px);opacity:0;pointer-events:none;z-index:6;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;color:#fff;transition:opacity .35s,transform .35s;border-radius:18px}
+#edpt.on{opacity:1;transform:translateX(-50%)}
+#edpt img{width:96px;height:68px;object-fit:contain;background:#f4ecd6;border-radius:10px}
+#edpt small{display:block;opacity:.7;font-size:11px}
+html.touch #edpt{top:calc(64px + var(--sat))}
+html.touch #edppb{display:none}
+#edppb{background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid var(--gl-edge);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-weight:600}
+#edpp{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(8,14,22,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:14px/1.4 system-ui,-apple-system,sans-serif;color:#2a2418;text-shadow:none}
+#edpp.on{display:flex}
+.edppb{width:min(900px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55);background:#f3ead2}
+.edpph{display:flex;align-items:center;gap:14px;padding:14px 18px;background:linear-gradient(155deg,#1a3a73,#0c1c3d);color:#f0d078;border-bottom:3px solid #c9a53c}
+.edppt{font:800 18px/1 Georgia,serif;letter-spacing:.18em;white-space:nowrap}
+.edpptabs{display:flex;gap:6px;margin-left:auto}
+.edpptabs button{padding:7px 14px;border-radius:999px;border:1px solid rgba(240,208,120,.45);background:transparent;color:#f0d078;font:700 13px system-ui,sans-serif;cursor:pointer}
+.edpptabs button.on{background:#f0d078;color:#14264d}
+.edppx{width:34px;height:34px;border-radius:50%;border:1px solid rgba(240,208,120,.45);background:transparent;color:#f0d078;font-size:16px;cursor:pointer}
+.edppbody{overflow:auto;padding:20px;background:repeating-linear-gradient(0deg,rgba(120,95,40,.05) 0 1px,transparent 1px 28px),radial-gradient(circle at 50% 40%,#f8f1dc,#eadfbf);min-height:240px}
+.edpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px 10px}
+.edpg figure{margin:0;text-align:center}
+.edpg img{width:100%;max-width:230px;height:auto}
+.edpg figcaption{font:600 12px system-ui,sans-serif;color:#5b4e2e}
+.edpg figcaption small{display:block;font-weight:500;opacity:.8}
+.edpempty{text-align:center;padding:50px 16px;color:#6b5d3a}
+.edpsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.edpsc{background:rgba(255,255,255,.55);border:1px solid rgba(120,95,40,.25);border-radius:16px;padding:14px 16px}
+.edpsc small{display:block;font:700 11px system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#7a6a3e}
+.edpsc b{display:block;font:800 28px/1.15 Georgia,serif;color:#1a3a73;margin:4px 0 2px}
+.edpsc span{font-size:12px;color:#6b5d3a}
+.edpfl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.edpfl img{width:32px;height:21px;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.edpwide{grid-column:1/-1}
+#edppr{margin-top:16px;padding:8px 14px;border-radius:10px;border:1px solid rgba(160,50,40,.5);background:transparent;color:#a03228;font:600 12px system-ui,sans-serif;cursor:pointer}
+@media (max-width:560px){.edppt{font-size:14px;letter-spacing:.1em}.edpph{padding:10px 12px;gap:8px}.edpptabs button{padding:6px 10px}.edppbody{padding:14px}}
+</style>
+</head>
 <body>
-<div id="top" class="p"><input id="q" placeholder="Go to a place or lat, lon" aria-label="Go to a place"><button id="mapb" onclick="openMap()">Map (N)</button><button id="mb" onclick="openMenu()" title="Settings (Esc)">Menu (Esc)</button></div>
+<div id="top" class="p"><input id="q" placeholder="Go to a place or lat, lon" aria-label="Go to a place"><button id="mapb" onclick="openMap()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>Map (N)</button><button id="edppb" onclick="passToggle()" title="Stats, passport &amp; stamps (O)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>Stats (O)</button><button id="mb" onclick="edPause()" title="Pause (Esc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>Menu (Esc)</button><button id="edsb" onclick="edSet()" title="Settings" aria-label="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
 <div id="help" class="p"><b>W A S D</b> or arrows drive<br><b>Shift</b> turbo &nbsp; <b>Space</b> brake<br><span id="hgm" style="display:none"><b>E</b> gear up &nbsp; <b>Q</b> gear down (manual)<br></span><b>C</b> camera &nbsp; <b>M</b> game map / satellite<br><b>R</b> radio (next station) &nbsp; <b>/</b> search<br><b>Right-drag</b> look around<br><b>X</b> repair car<br><b>N</b> full map &nbsp; <b>H</b> shadows<br><b>G</b> change driver<br><b>F</b> get out / back in (WASD walk, Shift run, Space jump)<br><b>T</b> change weather &nbsp; <b>P</b> graphics quality<br>⛽ Gas stations: <b>E</b> at a pump to fill up, <b>F</b> to walk into the shop<br>🚔 Police &amp; traffic lights (police can be turned off in the menu)</div>
 <div id="hud" class="p"><div id="hrow"><div id="spd">0<small>km/h</small></div><div id="lim" class="n" title="Speed limit">–</div><div id="gb" class="n" title="Gear (E up, Q down)">N</div><img id="cfl" alt="" style="width:44px;height:29px;border-radius:3px;border:1px solid rgba(255,255,255,.4);display:none;margin-left:auto"></div><div id="fk"><span>⛽</span><span id="fb"><i id="fi"></i></span><span id="ft"></span></div><div id="info"></div></div>
 <style>#rd{align-items:center;gap:10px;font-size:13px;white-space:nowrap;z-index:7}#rd button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:2px 9px;cursor:pointer;font-size:13px}#rd button:hover{background:rgba(255,255,255,.28)}#rd small{opacity:.6;font-size:11px}#rdn{display:inline-block;max-width:240px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}</style>
@@ -388,7 +428,7 @@ html.touch #etp{bottom:calc(62px + var(--sab));font-size:13px;padding:7px 14px}
 <div class="row"><div class="rl"><span>Volume: <b id="vlv">50</b></span></div><input type="range" id="vol" min="0" max="100" value="50" aria-label="Volume"></div>
 </div>
 </div>
-<button id="go">Start driving</button></div><div id="map"></div></div>
+<button id="edppm" type="button" style="padding:13px;border-radius:20px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.6);color:#14202e;font:650 14px system-ui,sans-serif;cursor:pointer;margin-top:4px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>Stats</button><button id="go">Start driving</button></div><div id="map"></div></div>
 <div id="etp" class="p"></div>
 <div id="etcin"><i class="t"></i><i class="b"></i><div id="etfade"></div><button id="etcs">Skip &#9656;&#9656;</button></div>
 <div id="et"><canvas id="etc"></canvas><div id="etr"><b>LE SHUTTLE</b><span id="etro"></span></div><button id="ets">Skip &#9656;&#9656;</button>
@@ -398,10 +438,34 @@ html.touch #etp{bottom:calc(62px + var(--sab));font-size:13px;padding:7px 14px}
 <div id="rot"><svg viewBox="0 0 64 64" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="19" y="6" width="26" height="52" rx="5"/><path d="M29 52h6"/></svg><div>Turn your phone sideways</div><small>Earth Drive plays in landscape</small></div>
 <div id="tc">
  <div id="ta"><button class="tb" id="tcam" aria-label="Camera">&#128247;</button><button class="tb" id="trep" aria-label="Repair car">&#128295;</button><button class="tb" id="twalk" aria-label="Get out or in">&#128694;</button><button class="tb" id="tuse" aria-label="Use"><span>E</span><small>USE</small></button><button class="tb" id="tgdn" aria-label="Gear down" style="display:none">&minus;<small>GEAR</small></button><button class="tb" id="tgup" aria-label="Gear up" style="display:none">+<small>GEAR</small></button><button class="tb" id="tmb" aria-label="More">&hellip;</button></div>
- <div id="tmore"><button data-fire="KeyX">&#128295; Repair car</button><button data-fire="KeyT">&#9729;&#65039; Weather</button><button data-fire="KeyM">&#128752;&#65039; Map / satellite</button><button data-fire="KeyG">&#129489; Driver</button><button data-fire="KeyR">&#128251; Radio</button><button data-fire="KeyP">&#9881;&#65039; Graphics</button><button data-fire="KeyN">&#128506;&#65039; Big map</button><button id="tfs">&#9974; Fullscreen</button></div>
+ <div id="tmore"><button data-fire="KeyX">&#128295; Repair car</button><button data-fire="KeyT">&#9729;&#65039; Weather</button><button data-fire="KeyM">&#128752;&#65039; Map / satellite</button><button data-fire="KeyG">&#129489; Driver</button><button data-fire="KeyR">&#128251; Radio</button><button data-fire="KeyP">&#9881;&#65039; Graphics</button><button data-fire="KeyN">&#128506;&#65039; Big map</button><button id="tfs">&#9974; Fullscreen</button><button id="edppt2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>Stats</button></div>
  <div id="tl"><button class="tb" data-hold="KeyA" aria-label="Steer left">&#9664;</button><button class="tb" data-hold="KeyD" aria-label="Steer right">&#9654;</button></div>
  <div id="tr"><div class="trow"><button class="tb sm t" data-hold="ShiftLeft" style="width:calc(var(--u)*1.05)">TURBO</button><button class="tb sm" data-hold="Space" id="tspace" style="width:calc(var(--u)*1.25)">HANDBRAKE</button></div><div class="trow"><button class="tb" data-hold="KeyS" aria-label="Brake or reverse">&#9660;<small>BRAKE</small></button><button class="tb big" data-hold="KeyW" aria-label="Gas">&#9650;<small>GAS</small></button></div></div>
 </div>
+<script id="edcore">(function(){
+var E=window.EDP={sens:1,fov:62,units:'auto',lang:'en',cb:'off',ts:1,rm:0,hc:0,inv:0,ap:1,as:1,fps:1,pvw:1,hap:1,tgy:0,tsn:100,bind:{}},P=null,CAP=null;
+try{P=JSON.parse(localStorage.getItem('ed_prefs'))}catch(_){}
+if(P&&typeof P==='object')Object.assign(E,P);if(!E.bind||typeof E.bind!=='object')E.bind={};
+window.CB={ok:'#7cfc9a',warn:'#ffb020',bad:'#ff4b4b'};
+window.ugD=function(){return E.units==='auto'?mph:E.units==='mph'};
+window.LQ=function(v){var d=ugD();return d===mph?v:Math.round(v*(d?.621371:1.609344)/5)*5};
+window.edSave=function(){try{localStorage.setItem('ed_prefs',JSON.stringify(E))}catch(_){}};
+var A=window.EDA=[['fw','Accelerate','KeyW'],['bk','Brake / reverse','KeyS'],['lt','Steer left','KeyA'],['rt','Steer right','KeyD'],['tb','Turbo / run','ShiftLeft'],['hb','Handbrake / jump','Space'],['cam','Camera','KeyC'],['use','Interact / gear up','KeyE'],['gd','Gear down','KeyQ'],['walk','Get out / in','KeyF'],['rad','Radio','KeyR'],['map','Big map','KeyN'],['sat','Map / satellite','KeyM'],['rep','Repair car','KeyX'],['wx','Weather','KeyT'],['drv','Change driver','KeyG'],['gfx','Graphics','KeyP'],['pass','Stats','KeyO'],['sav','Save spot','KeyB'],['srch','Search','Slash']];
+var cur=function(a){return E.bind[a[0]]||a[2]},MAP={};
+window.edMap=function(){MAP={};A.forEach(function(a){var c=cur(a);if(c!==a[2])MAP[c]=a[2]});
+ A.forEach(function(a){if(cur(a)!==a[2]){if(!A.some(function(b){return cur(b)===a[2]}))MAP[a[2]]=0;if(a[0]==='tb')MAP.ShiftRight=0}})};edMap();
+var KN=function(c){return c==='Slash'?'/':c==='Space'?' ':/^Key/.test(c)?c[3].toLowerCase():/^Digit/.test(c)?c[5]:/^Shift/.test(c)?'Shift':c};
+window.edCap=function(v){CAP=v};window.edCapId=function(){return CAP};
+function bind(id,code){var a=A.filter(function(x){return x[0]===id})[0],old=cur(a);
+ A.forEach(function(b){if(b[0]!==id&&cur(b)===code)E.bind[b[0]]=old});E.bind[id]=code;edMap();edSave()}
+function h(e){
+ if(CAP){e.preventDefault();e.stopImmediatePropagation();if(e.type==='keydown'){var id=CAP;CAP=null;if(e.code!=='Escape')bind(id,e.code);window.edRender&&edRender()}return}
+ if(!e.isTrusted||e._ed||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||''))return;
+ var c=MAP[e.code];if(c===undefined&&E.bind.srch&&e.key==='/')c=0;if(c===undefined)return;
+ e.stopImmediatePropagation();e.preventDefault();if(!c)return;
+ var n=new KeyboardEvent(e.type,{code:c,key:KN(c),altKey:e.altKey,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey,metaKey:e.metaKey,repeat:e.repeat,bubbles:true,cancelable:true});n._ed=1;dispatchEvent(n)}
+addEventListener('keydown',h,true);addEventListener('keyup',h,true);
+})()</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -853,13 +917,13 @@ function updArms(){ckG.updateMatrixWorld(true);
 const STK={'-1':[1.8,1],0:[0,0],1:[-1,1],2:[-1,-1],3:[0,1],4:[0,-1],5:[1,1],6:[1,-1]};
 function updStick(dt){if(!ckSt)return;const p=GM?STK[gear]:STK[0],k=Math.min(1,dt*16);ckSt.rotation.x+=(-p[1]*.16-ckSt.rotation.x)*k;ckSt.rotation.z+=(-p[0]*.12-ckSt.rotation.z)*k}
 function updSpeedo(){
- const ms=Math.abs(st.v),mx=mph?160:260,v=Math.round(ms*(mph?2.237:3.6)),g=ckX1,band=(DEF.v||50)/6,gr=Math.min(6,1+Math.floor(ms/band)),rp=ms<.3?.14:.2+.68*Math.min(1,(ms-(gr-1)*band)/band);
+ const ms=Math.abs(st.v),mx=ugD()?160:260,v=Math.round(ms*(ugD()?2.237:3.6)),g=ckX1,band=(DEF.v||50)/6,gr=Math.min(6,1+Math.floor(ms/band)),rp=ms<.3?.14:.2+.68*Math.min(1,(ms-(gr-1)*band)/band);
  g.fillStyle='#06080b';g.fillRect(0,0,512,192);
  const dial=(cx,r,f,n,lab,red)=>{g.lineWidth=3;g.strokeStyle='#3a4450';g.beginPath();g.arc(cx,100,r,Math.PI*.75,Math.PI*2.25);g.stroke();g.font='bold 13px sans-serif';g.textAlign='center';
   for(let i=0;i<=n;i++){const a=Math.PI*.75+i/n*Math.PI*1.5,c=Math.cos(a),s=Math.sin(a),h=i%2?6:12;g.strokeStyle=red&&i>=n-1?'#ff4b4b':'#cfd8e0';g.lineWidth=2;g.beginPath();g.moveTo(cx+c*(r-2),100+s*(r-2));g.lineTo(cx+c*(r-h),100+s*(r-h));g.stroke();if(!(i%2)){g.fillStyle='#9fb0c0';g.fillText(lab(i),cx+c*(r-26),100+s*(r-26)+4)}}
   const a=Math.PI*.75+Math.min(1,f)*Math.PI*1.5;g.strokeStyle=ACC;g.lineWidth=4;g.beginPath();g.moveTo(cx,100);g.lineTo(cx+Math.cos(a)*(r-8),100+Math.sin(a)*(r-8));g.stroke();g.fillStyle='#222';g.beginPath();g.arc(cx,100,7,0,7);g.fill()};
  dial(112,88,v/mx,mx/20,i=>i*20,0);dial(400,88,GM?RPM:rp,8,i=>i,1);
- g.textAlign='center';g.fillStyle='#7cfc9a';g.font='bold 58px monospace';g.fillText(v,256,96);g.font='bold 16px sans-serif';g.fillStyle='#9fb0c0';g.fillText(mph?'MPH':'KM/H',256,120);
+ g.textAlign='center';g.fillStyle=CB.ok;g.font='bold 58px monospace';g.fillText(v,256,96);g.font='bold 16px sans-serif';g.fillStyle='#9fb0c0';g.fillText(ugD()?'MPH':'KM/H',256,120);
  g.font='bold 26px sans-serif';g.fillStyle=ACC;g.fillText(GM?(gear<0?'R':gear?'M'+gear:'N'):st.v<-.5?'R':ms<.4?'P':'D'+gr,256,160);
  if(dmg>25){g.fillStyle='#ff9f1a';g.font='bold 18px sans-serif';g.fillText('ENG',256,190)}
  clusterPlus(g);fuelGauge(g);gtx.needsUpdate=true;
@@ -877,7 +941,7 @@ function updSpeedo(){
   n.fillStyle='rgba(255,255,255,.35)';for(let q=0,m=(lost?160:ns*110)|0;q<m;q++)n.fillRect(Math.random()*256,60+Math.random()*70,2,1)}
  else{n.save();n.translate(128,98);n.rotate(-h*Math.PI/180);n.strokeStyle='#4f7ba8';n.lineWidth=3;n.beginPath();n.arc(0,0,44,0,7);n.stroke();n.fillStyle='#ff5a5a';n.font='bold 16px sans-serif';n.textAlign='center';n.fillText('N',0,-26);n.restore();
  n.fillStyle=ACC;n.beginPath();n.moveTo(128,76);n.lineTo(138,108);n.lineTo(128,101);n.lineTo(118,108);n.fill()}
- n.fillStyle='#dfe9f2';n.font='bold 22px sans-serif';n.textAlign='left';n.fillText(['N','NE','E','SE','S','SW','W','NW'][Math.round(h/45)%8],12,150);n.textAlign='right';n.fillText(v+(mph?' mph':' km/h'),246,150);
+ n.fillStyle='#dfe9f2';n.font='bold 22px sans-serif';n.textAlign='left';n.fillText(['N','NE','E','SE','S','SW','W','NW'][Math.round(h/45)%8],12,150);n.textAlign='right';n.fillText(v+(ugD()?' mph':' km/h'),246,150);
  stx.needsUpdate=true}
 
 /* ---------- elevation + chunks ---------- */
@@ -2462,7 +2526,7 @@ function updLim(disp){
  const e=$('lim'),rect=country==='us'||country==='ca';
  let cls,html;
  if(lv==null){cls='n';html='–'}
- else{cls=(rect?'us':'')+(String(lv).length>2?' t3':'');html=rect?`<small>${country==='us'?'SPEED<br>LIMIT':'MAX'}</small>${lv}`:String(lv)}
+ else{cls=(rect?'us':'')+(String(LQ(lv)).length>2?' t3':'');html=rect?`<small>${country==='us'?'SPEED<br>LIMIT':'MAX'}</small>${LQ(lv)}`:String(LQ(lv))}
  const key=cls+'|'+html;if(key!==limS){limS=key;e.className=cls;e.innerHTML=html}
  const over=lv!=null&&!walk.on&&disp>lv+3;
  e.classList.toggle('o',over);$('spd').classList.toggle('o',over)}
@@ -3431,10 +3495,93 @@ function cpAdd(mx,my,dx,dz,y,hwT,nIn,nOut,one,el,T){
 const GRT={de:'Guten Tag',at:'Grüß Gott',cz:'Dobrý den',sk:'Dobrý deň',pl:'Dzień dobry',hu:'Jó napot',fr:'Bonjour',it:'Buongiorno',es:'Buenos días',pt:'Bom dia',ru:'Zdravstvuyte',ua:'Dobryi den',ro:'Bună ziua',bg:'Dobar den',rs:'Dobar dan',hr:'Dobar dan',tr:'Merhaba',gb:'Good day',us:'Howdy',ca:'Hello',nl:'Goedendag',ie:'Dia duit',ch:'Grüezi',gr:'Yassas',by:'Dobry dzen',md:'Bună ziua'};
 const pk2=a=>a[Math.random()*a.length|0];
 const FRW={de:'Gute Fahrt!',at:'Gute Fahrt!',ch:'Gute Fahrt!',cz:'Šťastnou cestu!',sk:'Šťastnú cestu!',pl:'Szerokiej drogi!',hu:'Jó utat!',fr:'Bonne route !',it:'Buon viaggio!',es:'¡Buen viaje!',pt:'Boa viagem!',ru:'Schastlivogo puti!',ua:'Shchaslyvoi dorohy!',ro:'Drum bun!',bg:'Priyatno patuvane!',rs:'Srećan put!',hr:'Sretan put!',tr:'Güle güle!',gb:'Cheerio!',us:'Y\'all drive safe now!',ca:'Safe travels, eh!',nl:'Goede reis!',ie:'Slán abhaile!',gr:'Kalo taxidi!',by:'Shchaslivaga shlyakhu!',md:'Drum bun!'};
+/* ---------- v67: passport (country stamps) + stats, saved in localStorage ---------- */
+const PASS={st:{},dn:{},d:0,t:0,top:0,x:0,sec:0,secFail:0,ref:0,since:0,ban:{},dirty:false,open:false,tab:'s'},PASSK='ed_passport';
+(function(){try{const j=JSON.parse(localStorage.getItem(PASSK)||'null');if(j&&typeof j==='object'){PASS.st=j.st&&typeof j.st==='object'?j.st:{};PASS.dn=j.dn&&typeof j.dn==='object'?j.dn:{};for(const q of['d','t','top','x','sec','secFail','ref','since'])PASS[q]=+j[q]||0}}catch(_){}if(!PASS.since)PASS.since=Date.now()})();
+function passSave(){if(!PASS.dirty)return;PASS.dirty=false;try{localStorage.setItem(PASSK,JSON.stringify({v:1,st:PASS.st,dn:PASS.dn,d:Math.round(PASS.d),t:Math.round(PASS.t),top:Math.round(PASS.top),x:PASS.x,sec:PASS.sec,secFail:PASS.secFail,ref:PASS.ref,since:PASS.since}))}catch(_){}}
+setInterval(passSave,4000);addEventListener('pagehide',passSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)passSave()});
+function passStamp(cc,kind,insp){
+ cc=String(cc||'').toLowerCase();if(!cc)return 0;
+ const now=Date.now();let s=PASS.st[cc],nw=0;
+ if(!s){s=PASS.st[cc]={f:now,l:now,n:1,k:kind};nw=1}
+ else{if(kind==='check'&&s.k!=='check')s.k='check';if(now-s.l>30000){s.n++;s.l=now}}
+ if(insp)s.i=1;
+ PASS.dirty=true;passSave();
+ if(nw)passToast(cc,s,'New stamp');
+ return nw}
+/* distance, drive time, top speed */
+let passX=null,passZ=null;
+function passTrack(dt){
+ const x=st.x,z=st.z,v=Math.abs(st.v);
+ if(passX!==null&&dt<.5&&!walk.on){const dd=Math.hypot(x-passX,z-passZ);if(dd<90){PASS.d+=dd;PASS.dirty=true}}
+ passX=x;passZ=z;
+ if(!walk.on&&dt<.5){if(v>.5)PASS.t+=dt;const kh=v*3.6;if(kh>PASS.top&&kh<500)PASS.top=kh}}
+/* every new country you end up in gets a stamp (checkpoints give the proper officer stamp, open borders a welcome stamp) */
+let passC='';
+setInterval(()=>{if(typeof started==='undefined'||!started||!country||country===passC)return;passC=country;
+ const s=PASS.st[country],now=Date.now();
+ if((PASS.ban[country]||0)>now)return;
+ if(s&&s.k==='check'&&now-s.l<120000)return;
+ passStamp(country,'open')},700);
+/* ink stamp artwork, drawn per country (shape, colour and tilt come from the country code) */
+const edHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0},
+ edRng=sd=>{let a=sd>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}},
+ STIMG=new Map();
+function passImg(cc,s){
+ const kind=s.k,ts=s.f,insp=s.i,key=cc+'|'+kind+'|'+ts+'|'+(insp?1:0);let u=STIMG.get(key);if(u)return u;
+ const W=240,H=170,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),R=edRng(edHash(cc+kind)),
+  INK=kind==='deny'?'#b3261e':['#1b4fb8','#8b1e3f','#1f7a46','#5b2a86','#2d3a4a','#a8590a'][edHash(cc)%6],
+  shape=kind==='deny'?0:edHash(cc+'s')%4,cap=CAPS[cc],nm=(cap?cap.nm:cc.toUpperCase()).toUpperCase(),c3=(cap&&cap.c3)||cc.toUpperCase(),
+  label=kind==='deny'?'ENTRY DENIED':kind==='check'?'ENTRY':'WELCOME',
+  head=kind==='deny'?'BORDER CONTROL':insp?'CLEARED · INSPECTED':kind==='check'?'BORDER CONTROL':'EARTH DRIVE · ROAD',
+  ds=new Date(ts).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+ g.translate(W/2,H/2);g.rotate((R()-.5)*.4);g.strokeStyle=g.fillStyle=INK;g.textAlign='center';g.textBaseline='middle';g.globalAlpha=.9;
+ const fit=(txt,font,maxW)=>{let sz=+font.match(/(\d+)px/)[1];g.font=font;while(sz>9&&g.measureText(txt).width>maxW){sz--;g.font=font.replace(/\d+px/,sz+'px')}return txt};
+ g.lineWidth=4;
+ if(shape===0){for(const[o,lw]of[[0,4],[7,1.6]]){g.lineWidth=lw;g.beginPath();g.roundRect?g.roundRect(-104+o,-70+o,208-o*2,140-o*2,14):g.rect(-104+o,-70+o,208-o*2,140-o*2);g.stroke()}}
+ else if(shape===1){for(const[r,lw]of[[78,4],[70,1.6]]){g.lineWidth=lw;g.beginPath();g.arc(0,0,r,0,7);g.stroke()}}
+ else if(shape===2){for(const[o,lw]of[[0,4],[7,1.6]]){g.lineWidth=lw;g.beginPath();g.ellipse(0,0,108-o,72-o,0,0,7);g.stroke()}}
+ else{for(const[o,lw]of[[0,4],[7,1.6]]){g.lineWidth=lw;g.beginPath();const a=96-o,b=66-o,c=26;g.moveTo(-a+c,-b);g.lineTo(a-c,-b);g.lineTo(a,-b+c);g.lineTo(a,b-c);g.lineTo(a-c,b);g.lineTo(-a+c,b);g.lineTo(-a,b-c);g.lineTo(-a,-b+c);g.closePath();g.stroke()}}
+ const mw=shape===1?118:shape===2?150:164;
+ g.font='700 10px system-ui,sans-serif';g.fillText(fit(head,'700 10px system-ui,sans-serif',mw),0,-46);
+ g.fillText(fit(nm,'800 24px Georgia,serif',mw),0,-22);
+ g.fillRect(-mw/2,-4,mw,2);
+ g.fillText(fit(label,'800 20px system-ui,sans-serif',mw),0,17);
+ g.fillText(fit(c3+'  ·  '+ds,'700 12px system-ui,sans-serif',mw),0,44);
+ g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='destination-out';
+ for(let i=0;i<150;i++){g.globalAlpha=.25+R()*.55;g.beginPath();g.arc(R()*W,R()*H,.6+R()*2.2,0,7);g.fill()}
+ for(let i=0;i<6;i++){g.globalAlpha=.35;g.lineWidth=1+R()*1.5;g.beginPath();const x=R()*W,y=R()*H;g.moveTo(x,y);g.lineTo(x+(R()-.5)*70,y+(R()-.5)*30);g.stroke()}
+ u=cv.toDataURL();STIMG.set(key,u);return u}
+function passToast(cc,s,title){const e=$('edpt');if(!e)return;e.innerHTML=`<img src="${passImg(cc,s)}" alt=""><div><b>${edEsc(title||'New stamp')}</b><br>${edEsc(dn(cc)||cc)}<small>Passport (O)</small></div>`;e.classList.add('on');clearTimeout(passToast.t);passToast.t=setTimeout(()=>e.classList.remove('on'),4200)}
+/* the passport / stats screen */
+document.body.insertAdjacentHTML('beforeend','<div id="edpt" class="p"></div><div id="edpp" role="dialog" aria-label="Passport"><div class="edppb"><div class="edpph"><span class="edppt">🛂 PASSPORT</span><div class="edpptabs"><button type="button" data-t="s">Stamps</button><button type="button" data-t="t">Stats</button></div><button type="button" class="edppx" aria-label="Close">✕</button></div><div class="edppbody" id="edppbody"></div></div></div>');
+const pNf=(n,d)=>n.toLocaleString(undefined,{maximumFractionDigits:d||0,minimumFractionDigits:d||0}),pFd=ts=>new Date(ts).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+let passRst=0;
+function passRender(){
+ const b=$('edppbody');for(const x of document.querySelectorAll('.edpptabs button'))x.classList.toggle('on',x.dataset.t===PASS.tab);
+ if(PASS.tab==='s'){
+  const a=Object.entries(PASS.st).sort((p,q)=>p[1].f-q[1].f),dd=Object.entries(PASS.dn).sort((p,q)=>p[1]-q[1]);
+  if(!a.length&&!dd.length){b.innerHTML='<div class="edpempty"><div style="font-size:42px">🛂</div><b>No stamps yet</b><br>Drive into a new country to collect stamps. At border checkpoints stop at the barrier, press E and answer the officer carefully.</div>';return}
+  b.innerHTML='<div class="edpg">'+a.map(([cc,s])=>`<figure><img src="${passImg(cc,s)}" alt="${edEsc(dn(cc)||cc)}"><figcaption>${edEsc(dn(cc)||cc)}<small>${pFd(s.f)} · ${s.n} ${s.n>1?'entries':'entry'}</small></figcaption></figure>`).join('')+dd.map(([cc,ts])=>`<figure><img src="${passImg(cc,{k:'deny',f:ts})}" alt=""><figcaption>${edEsc(dn(cc)||cc)}<small>Refused ${pFd(ts)}</small></figcaption></figure>`).join('')+'</div>';return}
+ const km=PASS.d/1000,mi=km*.621371,hh=Math.floor(PASS.t/3600),mm=Math.floor(PASS.t%3600/60),cs=Object.keys(PASS.st).sort((p,q)=>PASS.st[p].f-PASS.st[q].f),tk=PASS.top,
+  card=(t,v,s)=>`<div class="edpsc"><small>${t}</small><b>${v}</b><span>${s||'&nbsp;'}</span></div>`;
+ b.innerHTML='<div class="edpsg">'+card('Distance driven',pNf(km,km<100?1:0)+' km',pNf(mi,mi<100?1:0)+' miles')+card('Countries visited',pNf(cs.length),'stamped in your passport')+card('Time on the road',hh+' h '+String(mm).padStart(2,'0')+' min','moving time')+card('Top speed',pNf(tk)+' km/h',pNf(tk*.621371)+' mph')+card('Border crossings',pNf(PASS.x),'cleared by an officer')+card('Secondary inspections',pNf(PASS.sec+PASS.secFail),pNf(PASS.sec)+' passed · '+pNf(PASS.secFail)+' failed')+card('Entries refused',pNf(PASS.ref),'turned back at the border')+card('Passport since',pFd(PASS.since),'')
+  +`<div class="edpsc edpwide"><small>Countries</small>${cs.length?`<div class="edpfl">${cs.map(c=>`<img src="${flagURL(c)}" alt="${edEsc(dn(c)||c)}" title="${edEsc(dn(c)||c)}">`).join('')}</div>`:'<span>None yet. Go for a drive!</span>'}</div></div><button type="button" id="edppr">Reset passport &amp; stats</button>`;
+ const r=$('edppr');r.onclick=()=>{if(passRst){passRst=0;PASS.st={};PASS.dn={};PASS.ban={};for(const q of['d','t','top','x','sec','secFail','ref'])PASS[q]=0;PASS.since=Date.now();PASS.dirty=true;passSave();passC='';passRender()}else{passRst=1;r.textContent='Click again to erase everything';setTimeout(()=>{passRst=0;if($('edppr'))$('edppr').textContent='Reset passport & stats'},3500)}}}
+function passTab(t){PASS.tab=t;passRender()}
+function passOpen(){if(PASS.open)return;PASS.open=true;passRst=0;for(const q in keys)keys[q]=0;look.on=false;passSave();try{if(au&&au.state==='running')au.suspend()}catch(_){}passRender();$('edpp').classList.add('on')}
+function passClose(){if(!PASS.open)return;PASS.open=false;$('edpp').classList.remove('on');last=performance.now();try{if(au&&SND.on&&!menuOpen)au.resume()}catch(_){}}
+function passToggle(){PASS.open?passClose():passOpen()}
+$('edpp').addEventListener('click',e=>{if(e.target===$('edpp')||e.target.closest('.edppx'))passClose();const t=e.target.closest('.edpptabs button');if(t)passTab(t.dataset.t)});
+{const m=$('edppm');if(m)m.addEventListener('click',passOpen);const tb=$('edppt2');if(tb)tb.addEventListener('click',()=>{$('tmore').classList.remove('open');passOpen()})}
+addEventListener('keydown',e=>{
+ if(typeof started==='undefined'||!started)return;
+ if(PASS.open){if(e.code==='Escape'||e.code==='KeyO'){e.preventDefault();passClose()}else if(e.code==='ArrowLeft'||e.code==='ArrowRight'||e.code==='Tab'){e.preventDefault();passTab(PASS.tab==='s'?'t':'s')}e.stopImmediatePropagation();return}
+ if(e.code==='KeyO'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||'')&&!mapOpen){e.preventDefault();e.stopImmediatePropagation();passOpen()}},true);
 function dlgLines(c,l){
  const n=l.nm,from=l===c.ln[0]?c.nB:c.nA,u=l.code==='us'||l.code==='gb'?'mph':'km/h',lim=(LIM[l.code]||[50,80,110])[1],w=l.who,g=GRT[l.code]||'Hello',fw=FRW[l.code]||'Safe travels!',
   pers=pk2(['kind','strict','bored','joker']),night=dayF<.35,hurt=dmg>20,fr=from?` Coming in from ${from}, I see.`:'',L=[];let pend='';
- const O=t=>{L.push([w,(pend?pend+' ':'')+t]);pend=''},Y=t=>L.push(['You',t]),R=t=>{pend=t},QA=(q,a)=>{const[x,r]=pk2(a);O(q);Y(x);if(r)R(r)};
+ const O=t=>{L.push([w,(pend?pend+' ':'')+t]);pend=''},Y=t=>L.push(['You',t]),R=t=>{pend=t},QC=(q,a,b)=>{L.push([w,(pend?pend+' ':'')+q,{ch:edCh(a,b,2,1)}]);pend=''};
  /* opening, depends on the officer's mood */
  O({kind:`${g}! Welcome to ${n}.${fr} Passport and car papers, please.`,
     strict:`Stop here, please. ${n} border control.${fr} Passport and vehicle papers. Now.`,
@@ -3445,35 +3592,77 @@ function dlgLines(c,l){
  else R({kind:'Thank you. *flips through the passport* Let me take a look...',strict:'*studies the passport for a long moment* Hmm.',bored:'*stamps something without looking up* Mhm. Mhm.'}[pers]);
  /* a random handful of questions */
  const T=[
-  ()=>QA(pk2(['What is the purpose of your visit?',`And what brings you to ${n}?`]),[['Sightseeing. I just love driving.','Plenty to see, then.'],['Just passing through.','Then please do not linger.'],['A big road trip.','Lovely. Bring snacks.'],['Visiting friends.','Give them my regards.'],['A bit of business, a bit of fun.','The best kind.']]),
-  ()=>QA(`How long do you plan to stay in ${n}?`,[['Just a few days.','Fair enough.'],['A week, maybe two.','Plenty of time to explore.'],['Only until tonight.','A quick one, then.'],['No plan. I will drive until I get hungry.','Hm. Adventurous.']]),
-  ()=>QA('Where will you be staying?',[['A small hotel by the road.','Good choice.'],['I am camping.','Camping! Bring a warm jacket.'],['With friends.','Lucky you.'],['In the car, if I am honest.','...I did not hear that.'],['I have not decided yet.','Spontaneous. I like it.']]),
-  ()=>QA('Anything to declare? Fruit, fireworks, large amounts of cash?',[['Nothing to declare.','Very good.'],['Just a sandwich.','Sandwiches are fine. Salami, less so... just kidding.'],['Only my good mood.','That is allowed. Mostly.'],['No, nothing at all.','Good.']]),
-  ()=>QA('Any alcohol, tobacco or other goods in the car?',[['Only a bottle of water.','Hydration is always welcome.'],['No, nothing like that.','Fine.'],['A few snacks for the road.','Snacks are fine.']]),
-  ()=>{O('Please open the trunk.');Y('*pops the trunk* There you go.');R(pk2(['*peers inside* Hmm... a lot of empty space.','*rummages briefly* Fine, close it.','*finds a single sock* Is this yours? Never mind. Close it.']))},
-  ()=>QA('Do you have valid insurance for this vehicle?',[['Yes, the green card is in the glovebox.','Good, I will take your word for it.'],['Of course, fully covered.','Excellent.'],['Yes! Even for the bumps.','Hm. Drive carefully.']]),
-  ()=>QA('Is this your car?',[['Yes, it is mine.','Nice ride.'],['Yes, and I am very proud of it.','As you should be.'],['Yes. It is a long story.','I do not need the story.']]),
-  ()=>QA('Are you travelling alone?',[['Just me.','Alright.'],['Alone, with the radio.','The best company.'],['Just me and my thoughts.','Dangerous combination.']]),
-  ()=>QA('Do you have enough fuel to reach the next town?',[['Plenty.','Good.'],['I hope so!','Hope is not fuel, but go ahead.']]),
-  ()=>{O('Our sniffer dog would like to say hello to your car.');Y('Of course. Is he friendly?');R('Very. *the dog circles the car and sits down happily* Nothing found. Good boy!')}];
+  ()=>QC(pk2(['What is the purpose of your visit?',`And what brings you to ${n}?`]),[['Sightseeing. I just love driving.','Plenty to see, then.'],['Just passing through.','Then please do not linger.'],['A big road trip.','Lovely. Bring snacks.'],['Visiting friends.','Give them my regards.'],['A bit of business, a bit of fun.','The best kind.']],[['I would rather not say.','Everybody has something to hide, I suppose.'],['That is none of your business, officer.','Oh, it very much is my business.']]),
+  ()=>QC(`How long do you plan to stay in ${n}?`,[['Just a few days.','Fair enough.'],['A week, maybe two.','Plenty of time to explore.'],['Only until tonight.','A quick one, then.'],['No plan. I will drive until I get hungry.','Hm. Adventurous.']],[['Forever, if the wine is cheap.','That is a very long time.'],['Until the money runs out.','That is not a plan.']]),
+  ()=>QC('Where will you be staying?',[['A small hotel by the road.','Good choice.'],['I am camping.','Camping! Bring a warm jacket.'],['With friends.','Lucky you.'],['I have not decided yet.','Spontaneous. I like it.']],[['In the car, if I am honest.','...Hm.'],['Under a bridge somewhere.','Under a bridge. Right.']]),
+  ()=>QC('Anything to declare? Fruit, fireworks, large amounts of cash?',[['Nothing to declare.','Very good.'],['Just a sandwich.','Sandwiches are fine. Salami, less so... just kidding.'],['Only my good mood.','That is allowed. Mostly.'],['No, nothing at all.','Good.']],[['Just some fireworks. And a little cash. Both small amounts.','Small amounts. I see.'],['Define "declare".','I will define it for you.']]),
+  ()=>QC('Any alcohol, tobacco or other goods in the car?',[['Only a bottle of water.','Hydration is always welcome.'],['No, nothing like that.','Fine.'],['A few snacks for the road.','Snacks are fine.']],[['Only a few crates. Please do not look at them.','Now I definitely want to look at them.'],['Only what is legal. Mostly.','Mostly.']]),
+  ()=>QC('Please open the trunk.',[['*pops the trunk* There you go.',pk2(['*peers inside* Hmm... a lot of empty space.','*rummages briefly* Fine, close it.','*finds a single sock* Is this yours? Never mind. Close it.'])],['Of course, nothing to hide in there.','*glances inside* Indeed. Close it.']],[['Do we really have to? There is nothing in there. Nothing!','*narrows eyes* Now I am curious.'],['I lost the key to it years ago.','Mm-hm.']]),
+  ()=>QC('Do you have valid insurance for this vehicle?',[['Yes, the green card is in the glovebox.','Good, I will take your word for it.'],['Of course, fully covered.','Excellent.'],['Yes! Even for the bumps.','Hm. Drive carefully.']],[['Insurance? It is more of a vibe.','A vibe is not a document.'],['I forgot it at home.','No papers, no entry.']]),
+  ()=>QC('Is this your car?',[['Yes, it is mine.','Nice ride.'],['Yes, and I am very proud of it.','As you should be.'],['Yes. It is a long story.','I do not need the story.']],[['Technically it is a loan. From a friend.','Technically.'],['Define "mine".','Hm.']]),
+  ()=>QC('Are you travelling alone?',[['Just me.','Alright.'],['Alone, with the radio.','The best company.'],['Just me and my thoughts.','Dangerous combination.']],[['Mostly alone. Do not check the back seat.','I will certainly check the back seat.'],['Why, who is asking?','*sighs*']]),
+  ()=>QC('Do you have enough fuel to reach the next town?',[['Plenty.','Good.'],['I hope so!','Hope is not fuel, but go ahead.']],[['Who needs fuel? I run on spite.','Funny.'],['Not really, but I will push the car if I have to.','Hm.']]),
+  ()=>QC('Our sniffer dog would like to say hello to your car.',[['Of course. Is he friendly?','Very. *the dog circles the car and sits down happily* Nothing found. Good boy!'],['Sure, he can sniff all he likes.','*the dog sniffs around and wags its tail* Nothing found. Good boy!']],[['Please keep that dog away from my car!','*the dog starts to scratch at the door* Interesting.'],['He will not find anything. This time.','"This time." I see.']])];
  const sel=T.sort(()=>Math.random()-.5).slice(0,3+(Math.random()*2|0));
- if(hurt)sel.splice(Math.random()*sel.length|0,0,()=>QA('That car has seen better days. Any damage I should know about?',[['Only a few scratches. It runs fine!','Get it repaired soon, please.'],['It looks worse than it is.','I hope you are right.']]));
- if(night&&Math.random()<.6)sel.splice(Math.random()*sel.length|0,0,()=>QA('Driving at night, are we? Make sure you are rested.',[['Plenty of coffee on board.','Good. Stay alert.'],['I will pull over if I get tired.','Wise.']]));
+ if(hurt)sel.splice(Math.random()*sel.length|0,0,()=>QC('That car has seen better days. Any damage I should know about?',[['Only a few scratches. It runs fine!','Get it repaired soon, please.'],['It looks worse than it is.','I hope you are right.']],[['No idea. It was like that when I got it.','Not very reassuring.'],['Damage? What damage?','*points at the dented door*']]));
+ if(night&&Math.random()<.6)sel.splice(Math.random()*sel.length|0,0,()=>QC('Driving at night, are we? Make sure you are rested.',[['Plenty of coffee on board.','Good. Stay alert.'],['I will pull over if I get tired.','Wise.']],[['Sleep is for the weak.','Sleep is for the living.'],['Night driving is the best driving.','Hm.']]));
  sel.forEach(f=>f());
  /* farewell with the local speed limit */
  const sp=`${lim} ${u}`;
  O(pk2([`All in order. Open roads are ${sp} here, so no racing! ${fw}`,`Everything checks out. Welcome to ${n}! ${fw}`,`Fine. I will be watching your speed: ${sp} on open roads. Enjoy ${n}! ${fw}`,
   ...{kind:[`Thank you for your patience. Enjoy ${n}! ${fw}`],strict:[`Documents are in order. Respect the ${sp} limit on open roads and we will not meet again. ${fw}`],bored:[`Yeah, yeah, you are good. Move along. ${fw}`],joker:[`You may pass, brave traveller! Mind the ${sp} limit, the cameras love a speeder. ${fw}`]}[pers]])+' *the barrier opens*');
- return L}
+ L.pers=pers;return L}
+/* ---------- v67: clickable answers, secondary inspection, refusals ---------- */
+const edShuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const edCh=(g,b,ng,nb)=>edShuf([...edShuf(g).slice(0,ng).map(([t,r])=>({t,r,ok:1})),...edShuf(b).slice(0,nb).map(([t,r])=>({t,r,ok:0}))]);
+const edEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const SQ=[
+ ['Our dog reacted to your car. Is there anything you want to tell me?',[['It was probably a sandwich I dropped earlier. Please, have a look.','The dog does love sandwiches.'],['Honestly, nothing. Please go ahead and search.','Thank you.']],[['Nothing. And you cannot prove otherwise.','*raises an eyebrow*'],['I demand to speak to a lawyer!','*sighs*'],['The dog is clearly mistaken.','*frowns*']]],
+ ['Your answers seemed rather nervous. Why is that?',[['Long drive, little sleep. Sorry if I seemed tense.','Understandable.'],['Border crossings always make me a bit nervous.','That is normal.']],[['Because you keep asking silly questions.','*frowns*'],['I am not nervous. YOU are nervous.','*stares*'],['Nervous? I am a bundle of calm. Ha ha ha.','*stares*']]],
+ ['I am going to open your bags. Is there anything sharp or dangerous in them?',[['Only a pocket knife in the glovebox. I forgot about it.','Thank you for being honest.'],['No, nothing. Please check everything.','Thank you.']],[['Nothing you will ever find.','*narrows eyes*'],['Only my sense of humour.','*does not laugh*'],['Define "dangerous".','*stares*']]],
+ ['Where exactly were you before you got to this border?',[['On the road from the last town. Nothing exciting.','Alright.'],['Driving and stopping for coffee. I can show you my route.','That will not be necessary.']],[['Somewhere. Does it matter?','*frowns*'],['I have a terrible memory.','*stares*'],['Around. Here and there.','*writes something down*']]],
+ ['Are you carrying anything for somebody else?',[['No. Everything in the car is mine. I packed it myself.','Good.'],['No, only my own things.','Good.']],[['A friend asked me to deliver a small package. Do not open it.','*stares at you*'],['Maybe? I am not sure what is in that bag.','*stares at you*'],['Not that I know of.','*writes something down*']]],
+ ['Can you prove where you are going?',[['I have no booking, but I can show you my route on the map.','That will do.'],['I can show you my route and my plans for the next days.','That will do.']],[['I do not have to prove anything.','*frowns*'],['Trust me.','*stares*'],['The road will tell me.','*sighs*']]]];
+function secLines(c,l,pers){
+ const n=l.nm,w=l.who,fw=FRW[l.code]||'Safe travels!',L=[],O=(t,x)=>L.push(x?[w,t,x]:[w,t]),Y=t=>L.push(['You',t]),qs=edShuf(SQ).slice(0,2);
+ O({kind:'I am sorry, but I have to ask you to pull over to the side. This is a secondary inspection.',strict:'Pull over to the side. Engine off. Secondary inspection. Now.',bored:'*sighs* Right. Pull over to the side, please. Secondary inspection. More paperwork...',joker:'Ooh, lucky you! You just won a secondary inspection! Pull over to the side, please.'}[pers]);
+ Y('*pulls over and switches off the engine*');
+ O('*a second officer checks the seats, the glovebox and the wheel arches* Now, a few more questions. '+qs[0][0],{ch:edCh(qs[0][1],qs[0][2],1,2)});
+ O(qs[1][0],{ch:edCh(qs[1][1],qs[1][2],1,2)});
+ O({kind:'Thank you for your patience.',strict:'You may go. Do not make me regret this.',bored:'Fine. You are free to go.',joker:'The car is clean, and the driver is only slightly weird.'}[pers]+` Everything checks out. Welcome to ${n}! ${fw} *the barrier opens*`,{fin:'ok'});
+ L.pers=pers;return L}
+function denyLines(l,pers){const n=l.nm,w=l.who;return[
+ [w,{kind:'I am sorry, but that is not good enough.',strict:'That is enough. I am not satisfied.',bored:'*stops stamping* No. That does not work for me.',joker:'*the smile disappears* Ah. That is not funny at all.'}[pers||'kind']+' *writes a note on the form*'],
+ [w,`Entry to ${n} is refused. Please turn your vehicle around and leave the border area. You may try again later.`,{fin:'deny'}]]}
 function dlgShow(){const d=$('dlg');d.style.display='block';
- if(DL){const[w,t]=DL.lines[DL.i];d.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><img src="${flagURL(DL.l.code)}" width="48" height="32" style="border-radius:3px"><b style="color:#ffd166">${w==='You'?'You':'🛂 '+w+' · BORDER PATROL'}</b></div><div style="margin:6px 0;font-size:15px">${t}</div><small style="opacity:.7">Press E / Enter or click to continue</small>`;prK='d'}
- else if(PR){if(prK!=='p'){d.innerHTML='Press <b style="color:#ffd166">E</b> to talk to the border officer';prK='p'}}}
-function dlgStart(p){DL={c:p.c,l:p.l,i:0,lines:dlgLines(p.c,p.l)};dlgShow()}
-function dlgNext(){if(!DL)return;if(++DL.i>=DL.lines.length){DL.l.open=true;DL=null;prK='';$('dlg').style.display='none';flash('Border cleared')}else dlgShow()}
+ if(DL){const[w,t,x]=DL.lines[DL.i],ch=x&&x.ch;
+  d.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><img src="${flagURL(DL.l.code)}" width="48" height="32" style="border-radius:3px"><b style="color:#ffd166">${w==='You'?'You':'🛂 '+w+' · BORDER PATROL'}</b>${DL.sec?'<span class="edtag">SECONDARY INSPECTION</span>':''}</div><div style="margin:6px 0;font-size:15px">${t}</div>`+(ch?`<div class="edch">${ch.map((o,i)=>`<button type="button" data-i="${i}">${i+1}. ${edEsc(o.t)}</button>`).join('')}</div><small style="opacity:.7">Choose your answer: click or press 1-${ch.length}</small>`:`<small style="opacity:.7">Press E / Enter or click to continue</small>`);prK='d'}
+ else if(PR){const bn=(PASS.ban[PR.l.code]||0)-Date.now(),s=Math.ceil(bn/1000),h=bn>0?`🚫 Entry to <b style="color:#ff8a80">${PR.l.nm}</b> refused. Try again in ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}. (E to talk)`:'Press <b style="color:#ffd166">E</b> to talk to the border officer';if(prK!==h){d.innerHTML=h;prK=h}}}
+function dlgStart(p){const l=p.l,now=Date.now(),bn=(PASS.ban[l.code]||0)-now;let lines,sec=false;
+ if(bn>0){const m=Math.ceil(bn/60000);lines=[[l.who,`You were refused entry to ${l.nm}. Turn your vehicle around. Come back in about ${m} minute${m>1?'s':''}.`,{fin:'again'}]]}
+ else if((l.sus||0)>now){sec=true;lines=secLines(p.c,l,pk2(['kind','strict','bored','joker']));lines[0][1]='We have not finished with you. '+lines[0][1]}
+ else lines=dlgLines(p.c,l);
+ DL={c:p.c,l,i:0,lines,pend:'',sec,pers:lines.pers};dlgShow()}
+function dlgAdv(){
+ if(++DL.i>=DL.lines.length)return dlgFin();
+ const ln=DL.lines[DL.i];if(ln[0]!=='You'&&DL.pend){ln[1]=DL.pend+' '+ln[1];DL.pend=''}
+ dlgShow()}
+function dlgNext(){if(!DL)return;const ln=DL.lines[DL.i];if(ln&&ln[2]&&ln[2].ch)return;dlgAdv()}
+function dlgPick(ix){if(!DL)return;const ln=DL.lines[DL.i],ch=ln&&ln[2]&&ln[2].ch,o=ch&&ch[ix];if(!o)return;
+ if(o.ok){DL.lines.splice(DL.i+1,0,['You',o.t])}
+ else{DL.lines.length=DL.i+1;DL.lines.push(['You',o.t]);
+  if(DL.sec)DL.lines.push(...denyLines(DL.l,DL.pers));
+  else{DL.sec=true;DL.l.sus=Date.now()+180000;DL.lines.push(...secLines(DL.c,DL.l,DL.pers||'kind'))}}
+ DL.pend=o.r||'';dlgAdv()}
+function dlgFin(){const D=DL,l=D.l,lt=D.lines[D.lines.length-1],fin=(lt&&lt[2]&&lt[2].fin)||'ok';
+ DL=null;prK='';$('dlg').style.display='none';
+ if(fin==='ok'){l.open=true;l.sus=0;PASS.x++;if(D.sec)PASS.sec++;PASS.dirty=true;passStamp(l.code,'check',D.sec);flash(D.sec?'Inspection passed. Border cleared':'Border cleared')}
+ else if(fin==='deny'){const now=Date.now();l.sus=0;PASS.ref++;if(D.sec)PASS.secFail++;PASS.dn[l.code]=now;PASS.ban[l.code]=now+300000;PASS.dirty=true;passSave();passToast(l.code,{k:'deny',f:now},'Entry refused');flash('Entry to '+l.nm+' refused')}}
 function dlgEnd(){DL=null;prK='';if(!PR)$('dlg').style.display='none'}
+addEventListener('keydown',e=>{if(!DL||!/^Digit[1-4]$/.test(e.code))return;const ln=DL.lines[DL.i];if(ln&&ln[2]&&ln[2].ch){e.preventDefault();dlgPick(+e.code.slice(5)-1)}});
 let cnT=0;
 function showEnter(nm,code){const e=$('cn');e.innerHTML=`<img src="${flagURL(code)}" width="54" height="36" style="border-radius:3px;vertical-align:middle;margin-right:10px">Entering <b>${nm}</b>`;e.style.display='block';clearTimeout(cnT);cnT=setTimeout(()=>e.style.display='none',3800)}
-function cpTick(dt){
+function cpTick(dt){passTrack(dt);
  PR=null;let bd=26;
  for(let i=CPS.length-1;i>=0;i--){const c=CPS[i];
   c.sx=(c.mx-ox)*k;c.sz=(oy-c.my)*k;c.g.position.set(c.sx,c.y,c.sz);
@@ -3491,7 +3680,7 @@ function cpTick(dt){
  const sp=Math.abs(st.v);
  if(DL){if(!PR||PR.l!==DL.l||sp>8)dlgEnd()}
  else if(PR&&sp<6)dlgShow();
- else{if(PR)PR=null;if(prK==='p'){prK='';$('dlg').style.display='none'}}}
+ else{if(PR)PR=null;if(prK&&prK!=='d'){prK='';$('dlg').style.display='none'}}}
 /* NPC drivers: queue up at the barrier, wait for the officer, then get waved through */
 function cpLim(n,dt){
  let r=1e9,near=false;
@@ -3518,7 +3707,7 @@ function cpCol(x,z,y,r){
   if(d<r+.3)return{nx:qx/(d||1),nz:qz/(d||1),pen:r+.3-d,tag:'border gate'}}
  return null}
 addEventListener('keydown',e=>{if(!started||document.activeElement.tagName==='INPUT')return;if(e.code==='KeyE'||(DL&&e.code==='Enter')){e.preventDefault();if(DL)dlgNext();else if(PR)dlgStart(PR)}});
-$('dlg').onclick=()=>{if(DL)dlgNext();else if(PR)dlgStart(PR)};
+$('dlg').onclick=e=>{const bt=e.target.closest&&e.target.closest('button[data-i]');if(bt){dlgPick(+bt.dataset.i);return}if(DL)dlgNext();else if(PR)dlgStart(PR)};
 let cfC=null;setInterval(()=>{if(country!==cfC){cfC=country;const i=$('cfl');if(country){i.src=flagURL(country);i.style.display='block'}else i.style.display='none'}},600);
 
 const isCenter=c=>c.cx===Math.floor((pmx()+W/2)/S2)&&c.cy===Math.floor((W/2-pmy())/S2);
@@ -3894,7 +4083,7 @@ addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('mousedown',e=>{if(e.button===2)look.on=true});
 addEventListener('mouseup',e=>{if(e.button===2)look.on=false});
 addEventListener('blur',()=>look.on=false);
-addEventListener('mousemove',e=>{if(look.on&&walk.on){st.h+=e.movementX*.005;walk.p=Math.max(-1.2,Math.min(1.2,walk.p+e.movementY*.005))}else if(look.on){look.yaw+=e.movementX*.005;look.pitch=Math.max(-1.2,Math.min(1,look.pitch+e.movementY*.005))}});
+addEventListener('mousemove',e=>{if(look.on&&walk.on){st.h+=e.movementX*.005*EDP.sens;walk.p=Math.max(-1.2,Math.min(1.2,walk.p+e.movementY*.005*EDP.sens*(EDP.inv?-1:1)))}else if(look.on){look.yaw+=e.movementX*.005*EDP.sens;look.pitch=Math.max(-1.2,Math.min(1,look.pitch+e.movementY*.005*EDP.sens*(EDP.inv?-1:1)))}});
 qEl.addEventListener('keydown',async e=>{
  if(e.key!=='Enter')return;const s=qEl.value.trim();if(!s)return;
  const m=s.match(/^(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)$/);
@@ -4412,7 +4601,7 @@ function fuelUse(dt,thr,turbo){
  if(fuel>.2)fuelW=0;
  if(fuel<=0&&!fuelE){fuelE=1;flash('⛽ Out of fuel! Coast to a gas station')}}
 function fuelGauge(g){
- const x=206,w=100,y=166,low=fuel<.12&&(performance.now()%800)<400,c=fuel>.25?'#7cfc9a':fuel>.1?'#ffb020':'#ff4b4b';
+ const x=206,w=100,y=166,low=fuel<.12&&(performance.now()%800)<400,c=fuel>.25?CB.ok:fuel>.1?CB.warn:CB.bad;
  g.fillStyle='#1b2430';g.fillRect(x,y,w,9);if(!low){g.fillStyle=c;g.fillRect(x,y,w*fuel,9)}
  g.fillStyle='#55657a';for(let i=1;i<4;i++)g.fillRect(x+w*i/4-1,y-2,2,13);
  g.fillStyle='#9fb0c0';g.font='bold 11px sans-serif';g.textAlign='right';g.fillText('E',x-5,y+9);g.textAlign='left';g.fillText('F',x+w+5,y+9)}
@@ -4430,10 +4619,10 @@ function gasIco(g,cx,cy){
 let last=performance.now(),hudT=0,retryT=0;
 function frame(t){
  requestAnimationFrame(frame);
- if(mapOpen||menuOpen){last=t;return}
+ if(mapOpen||menuOpen||PASS.open){last=t;return}
  const rawDt=(t-last)/1000,dt=Math.min(.05,rawDt);last=t;drsTick(rawDt);autoQ(dt);wxTick(dt,t);TWND.value=t*.001;try{v69Tick(dt,t)}catch(_){}GSTYU.value=style===0?1:0;
  const gasK=fuel>0&&(keys.KeyW||keys.ArrowUp),brkK=keys.KeyS||keys.ArrowDown,thr=GM?((gasK&&gear!==0)?1:0)-(brkK?.6:0):(gasK?1:0)-(brkK?.6:0),
-  str=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),
+  str=Math.max(-1,Math.min(1,(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+(window.GYRO&&GYRO.on?GYRO.v:0))),
   turbo=keys.ShiftLeft||keys.ShiftRight;
  let g=gh(st.x,st.z);
  const sh=Math.sin(st.h),ch=Math.cos(st.h);
@@ -4487,23 +4676,23 @@ function frame(t){
   cam.position.copy(car.localToWorld(new THREE.Vector3(-SEAT.off*ckSd,SEAT.hy,SEAT.hz)));
   cam.quaternion.copy(car.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-look.pitch,-look.yaw,0,'YXZ')));
   cam.position.y+=Math.sin(t*.03)*.012*Math.min(1,Math.abs(st.v)/25);
-  ckG.rotation.set(look.pitch*.9,look.yaw,-roll*.25);wheel.rotation.z=-whl*ckSd;updArms();updStick(dt);if(t-gT>40){gT=t;updSpeedo()}ckC.fov=72+Math.min(14,Math.abs(st.v)*.1);ckC.updateProjectionMatrix()}
+  ckG.rotation.set(look.pitch*.9,look.yaw,-roll*.25);wheel.rotation.z=-whl*ckSd;updArms();updStick(dt);if(t-gT>40){gT=t;updSpeedo()}ckC.fov=72+(EDP.fov-62)*.6+(EDP.rm?0:Math.min(14,Math.abs(st.v)*.1));ckC.updateProjectionMatrix()}
  else{
   const ca=st.h+look.yaw,cfx=Math.sin(ca),cfz=-Math.cos(ca),d=camMode===0?13:40,p=Math.max(-.2,Math.min(1.45,(camMode===0?.38:.85)+look.pitch)),
    want=new THREE.Vector3(st.x-cfx*d*Math.cos(p),st.y+Math.sin(p)*d+1.5,st.z-cfz*d*Math.cos(p));
   cam.position.lerp(want,1-Math.exp(-6*dt));
   const gc=gh(cam.position.x,cam.position.z);if(!TUNIN&&gc!==null&&cam.position.y<gc+2)cam.position.y=gc+2;if(TUNIN)tunCam();
   cam.lookAt(st.x+fx*8*look.k,st.y+1.5,st.z+fz*8*look.k)}
- if(shake>.02){cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake*.6;cam.position.z+=(Math.random()-.5)*shake}
+ if(shake>.02&&!EDP.rm){cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake*.6;cam.position.z+=(Math.random()-.5)*shake}
  shake*=Math.exp(-4*dt);
  {_SR.crossVectors(_UPV,SUN).normalize();_SU.crossVectors(SUN,_SR).normalize();const sc=sun.shadow.camera,ts=(sc.right-sc.left)/sun.shadow.mapSize.x,a=st.x*_SR.x+st.y*_SR.y+st.z*_SR.z,b2=st.x*_SU.x+st.y*_SU.y+st.z*_SU.z,da=Math.round(a/ts)*ts-a,db=Math.round(b2/ts)*ts-b2,tx=st.x+_SR.x*da+_SU.x*db,ty=st.y+_SR.y*da+_SU.y*db,tz=st.z+_SR.z*da+_SU.z*db;sun.position.set(tx+SUN.x*400,ty+SUN.y*400,tz+SUN.z*400);sun.target.position.set(tx,ty,tz)}skyM.position.copy(cam.position);WN.offset.x+=dt*.02;WN.offset.y+=dt*.012;
- cam.fov=62+Math.min(40,Math.abs(st.v)*.25);cam.near=walk.on?.25:camMode===1?.8:camMode===0?1.5:3;/* v60: bigger near plane = far better depth precision, stops road layers / terrain z-fighting at distance */cam.updateProjectionMatrix();
+ cam.fov=EDP.fov+(EDP.rm?0:Math.min(40,Math.abs(st.v)*.25));cam.near=walk.on?.25:camMode===1?.8:camMode===0?1.5:3;/* v60: bigger near plane = far better depth precision, stops road layers / terrain z-fighting at distance */cam.updateProjectionMatrix();
  {const nf=.15+.85*(1-dayF);if(ckAmb){ckAmb.intensity=.3+.55*dayF;dl.intensity=.15+.55*dayF}for(const m of STRIPS)m.color.copy(LC(ACC)).multiplyScalar(nf)}
  fxTick(dt,t);updCuts();ren.clear();if(OPT&&(++shN%(DRS>.9?2:3)===0))ren.shadowMap.needsUpdate=true;FX.render(()=>{ren.render(scene,cam);if(camMode===1&&!walk.on){ren.clearDepth();ren.render(ckS,ckC)}})
  if(t-hudT>(OPT?200:120)){hudT=t;if(OPT)casterSync();if(GM)$('gb').classList.toggle('o',RPM>.88);
   const lat=Math.atan(Math.sinh(pmy()/R))*180/Math.PI;let lon=pmx()/R*180/Math.PI;lon=((lon+540)%360)-180;
   let ready=0;chunks.forEach(c=>{if(c.mesh)ready++});
-  $('spd').firstChild.nodeValue=Math.round(Math.abs(st.v)*(mph?2.237:3.6));$('spd').lastChild.textContent=mph?'mph':'km/h';updLim(Math.abs(st.v)*(mph?2.237:3.6));{const fc=fuel>.25?'#7cfc9a':fuel>.1?'#ffb020':'#ff4b4b';$('fi').style.width=Math.round(fuel*100)+'%';$('fi').style.background=fc;$('ft').textContent=Math.round(fuel*100)+'% · '+clkTxt()}
+  $('spd').firstChild.nodeValue=Math.round(Math.abs(st.v)*(ugD()?2.237:3.6));$('spd').lastChild.textContent=ugD()?'mph':'km/h';updLim(Math.abs(st.v)*(mph?2.237:3.6));{const fc=fuel>.25?CB.ok:fuel>.1?CB.warn:CB.bad;$('fi').style.width=Math.round(fuel*100)+'%';$('fi').style.background=fc;$('ft').textContent=Math.round(fuel*100)+'% · '+clkTxt()}
   $('info').innerHTML=`${lat.toFixed(4)}°, ${lon.toFixed(4)}°<br>Altitude ${Math.round(st.y)} m<br>${STYN[style]} · tiles ${ready}/${chunks.size} · Cars ${npcs.length}/${npcN} · Walkers ${peds.filter(q=>q.m.visible).length}/${pedN} · Trams ${trams.filter(q=>q.m.visible).length} · Damage ${Math.round(dmg)}%<br>${WX[wxT].n} · ${mph?Math.round(wxTemp*1.8+32)+'°F':wxTemp+'°C'}${walk.on?' · on foot':''}`;updWarn();updMini(lat,lon);geoTick(lat,lon);shadowGate();townTick();if(camMode===1)updSpeedo();if(t-retryT>8000){retryT=t;updChunks(true);updCells(true)}}}
 /* ---------- day/night, street lamps, traffic lights, police ---------- */
 const LWARM=new THREE.Color(0xffe3a0),LAMPH=new Set(['primary','secondary','tertiary','minor']),TLH=new Set(['primary','secondary','tertiary','minor']);
@@ -4807,6 +4996,7 @@ function closeMenu(){
  try{if(au&&SND.on)au.resume()}catch(_){}
  try{if(RDO.el)RDO.el.play().catch(()=>{})}catch(_){}}
 addEventListener('keydown',e=>{
+ if(window.edEsc&&edEsc(e))return;
  if(menuOpen){if(e.code==='Escape'&&document.activeElement.tagName!=='INPUT'){closeMenu()}else if(e.code==='Escape'){document.activeElement.blur()}e.stopImmediatePropagation();return}
  if(e.code==='Escape'&&started&&!mapOpen&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){openMenu();e.stopImmediatePropagation()}},true);
 {let mx=0,my=0;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
@@ -4861,7 +5051,7 @@ applyPR=function(){const d=Math.min(devicePixelRatio,1.5);ren.setPixelRatio(OPT?
 const blurIn=()=>{const a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))a.blur()};
 tc.querySelectorAll('[data-hold]').forEach(b=>{
  const code=b.dataset.hold;let pid=null;
- const down=e=>{e.preventDefault();blurIn();pid=e.pointerId;try{b.setPointerCapture(pid)}catch(_){}keys[code]=1;b.classList.add('on');if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}};
+ const down=e=>{e.preventDefault();blurIn();pid=e.pointerId;try{b.setPointerCapture(pid)}catch(_){}keys[code]=1;b.classList.add('on');window.HAP&&HAP(8);};
  const up=e=>{if(pid!==null&&e&&e.pointerId!==undefined&&e.pointerId!==pid)return;pid=null;keys[code]=0;b.classList.remove('on')};
  b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);
  b.addEventListener('contextmenu',e=>e.preventDefault())});
@@ -4869,7 +5059,7 @@ tc.querySelectorAll('[data-hold]').forEach(b=>{
 function fire(code){blurIn();const key={KeyE:'e',KeyQ:'q',KeyC:'c',KeyF:'f',KeyX:'x',KeyT:'t',KeyM:'m',KeyG:'g',KeyR:'r',KeyP:'p',KeyN:'n'}[code]||code;
  window.dispatchEvent(new KeyboardEvent('keydown',{code,key,bubbles:true,cancelable:true}));
  window.dispatchEvent(new KeyboardEvent('keyup',{code,key,bubbles:true,cancelable:true}))}
-const tap=(id,code)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');fire(code)});const off=()=>b.classList.remove('on');b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off)};
+const tap=(id,code)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('on');window.HAP&&HAP(10);fire(code)});const off=()=>b.classList.remove('on');b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off)};
 tap('tcam','KeyC');tap('trep','KeyX');tap('twalk','KeyF');tap('tuse','KeyE');tap('tgup','KeyE');tap('tgdn','KeyQ');
 const more=$('tmore');
 $('tmb').addEventListener('pointerdown',e=>{e.preventDefault();more.classList.toggle('open')});
@@ -4880,7 +5070,7 @@ $('tfs').addEventListener('click',()=>{fsToggle();more.classList.remove('open')}
 {const cv=ren.domElement;let pid=null,lx=0,ly=0;
  cv.addEventListener('pointerdown',e=>{if(pid!==null||e.pointerType==='mouse')return;pid=e.pointerId;lx=e.clientX;ly=e.clientY;look.on=true;more.classList.remove('open')});
  cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
-  if(walk.on){st.h+=dx*.006;walk.p=Math.max(-1.2,Math.min(1.2,walk.p+dy*.006))}else{look.yaw+=dx*.006;look.pitch=Math.max(-1.2,Math.min(1,look.pitch+dy*.006))}});
+  if(walk.on){st.h+=dx*.006*EDP.sens;walk.p=Math.max(-1.2,Math.min(1.2,walk.p+dy*.006*EDP.sens*(EDP.inv?-1:1)))}else{look.yaw+=dx*.006*EDP.sens;look.pitch=Math.max(-1.2,Math.min(1,look.pitch+dy*.006*EDP.sens*(EDP.inv?-1:1)))}});
  const end=e=>{if(e.pointerId!==pid)return;pid=null;look.on=false};
  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end)}
 /* start: try fullscreen + landscape lock (Android), keep the screen awake */
@@ -6083,5 +6273,445 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.code!=='KeyB
 renderSP();
 })();
 </script>
+<script>
+/* ---------- First-visit interactive tutorial (new players only) ---------- */
+(function(){
+const $=id=>document.getElementById(id),touch=!!window.IS_TOUCH,KEY='ed_tutorial_done';
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(_){return null}};
+const css=document.createElement('style');css.textContent=`
+#edtut{left:16px;bottom:150px;width:min(330px,88vw);z-index:7;display:none;box-sizing:border-box;padding:12px 14px 12px;color:#fff;font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;transition:border-color .3s,box-shadow .3s}
+#edtut.ok{border-color:#7cfc9a;box-shadow:0 0 0 2px rgba(124,252,154,.45),0 14px 40px rgba(0,0,0,.28)}
+#edtut .th{display:flex;align-items:center;gap:8px}
+#edtut .ti{font-size:24px;line-height:1}
+#edtut .tt{font-weight:750;font-size:15px;flex:1}
+#edtut .tc{opacity:.7;font-size:11px;font-variant-numeric:tabular-nums}
+#edtut .tb{margin:8px 0 6px;font-size:13.5px}
+#edtut .tb b{color:#ffd166}
+#edtut kbd{font:700 11px system-ui,sans-serif;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:5px;padding:1px 6px}
+#edtut .tp{height:4px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;margin:8px 0}
+#edtut .tp i{display:block;height:100%;width:0;background:#ffd166;transition:width .35s}
+#edtut.ok .tp i{background:#7cfc9a}
+#edtut .tf{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#edtut .tw{font-size:12px;opacity:.85}
+#edtut button{background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 14px;font:600 12px system-ui,sans-serif;cursor:pointer}
+#edtut button.pri{background:#ffd166;color:#14202e;border-color:#ffd166}
+#edtut button:hover{filter:brightness(1.15)}
+html.touch #edtut{bottom:auto;top:calc(58px + var(--sat,0px));left:calc(10px + var(--sal,0px));width:min(250px,46vw);padding:8px 10px;font-size:11px}
+html.touch #edtut .tt{font-size:12.5px}html.touch #edtut .tb{font-size:11.5px;margin:5px 0 4px}html.touch #edtut .ti{font-size:18px}
+html.touch #edtut button{padding:5px 10px;font-size:11px}
+`;document.head.appendChild(css);
+document.body.insertAdjacentHTML('beforeend','<div id="edtut" class="p" role="dialog" aria-live="polite" aria-label="Tutorial"></div>');
+const box=$('edtut');
+const D=(kb,tc)=>touch?tc:kb;
+const STEPS=[
+ {ic:'👋',t:'Welcome, driver!',d:'You are driving on a 1:1 map of the real Earth. This quick tour takes about a minute and checks that you can do each thing. You can skip it any time.',info:1},
+ {ic:'🚗',t:'Drive',d:D('Hold <kbd>W</kbd> (or <kbd>↑</kbd>) to accelerate.','Hold the green <b>GAS</b> button on the right.'),ok:()=>Math.abs(st.v)>5},
+ {ic:'↔️',t:'Steer',d:D('Steer with <kbd>A</kbd> and <kbd>D</kbd> (or <kbd>←</kbd> <kbd>→</kbd>) while moving.','Use the <b>◀ ▶</b> buttons on the left while moving.'),ok:()=>hit('KeyA','KeyD','ArrowLeft','ArrowRight')&&Math.abs(st.v)>2},
+ {ic:'🛑',t:'Brake, handbrake, turbo',d:D('<kbd>S</kbd> brakes and reverses, <kbd>Space</kbd> is the handbrake, hold <kbd>Shift</kbd> for turbo. Try one.','<b>BRAKE</b> stops and reverses, <b>HANDBRAKE</b> drifts, <b>TURBO</b> boosts. Try one.'),ok:()=>hit('KeyS','ArrowDown','Space','ShiftLeft','ShiftRight')},
+ {ic:'📷',t:'Change camera',d:D('Press <kbd>C</kbd> to cycle chase, far and cockpit cameras.','Tap the <b>📷</b> button to cycle cameras.'),ok:()=>hit('KeyC')},
+ {ic:'👀',t:'Look around',d:D('Hold the <b>right mouse button</b> and drag to look around the car.','Drag one finger over the scene to look around.'),ok:()=>look.on||Math.abs(look.yaw)>.25},
+ {ic:'🗺️',t:'Maps & GPS',d:D('<kbd>N</kbd> opens the big map: click a spot, then <b>Drive here</b> to teleport or <b>Navigate here</b> for a GPS route. <kbd>M</kbd> switches the ground between game map and satellite. Press <kbd>N</kbd> to try it.','Open <b>…</b> → <b>Big map</b> to pick a spot, teleport or get a GPS route. <b>Map / satellite</b> switches the ground view. Try the big map.'),ok:()=>hit('KeyN','KeyM')||(typeof mapOpen!=='undefined'&&mapOpen)},
+ {ic:'📻',t:'Car radio',d:D('Press <kbd>R</kbd> for the next station. Real radio stations of the country you are in are played live (<kbd>Alt</kbd>+<kbd>R</kbd> goes back).','Open <b>…</b> → <b>Radio</b> to tune the next station. Real local stations play live.'),ok:()=>hit('KeyR')},
+ {ic:'🚶',t:'Get out and walk',d:D('Slow down and press <kbd>F</kbd> to step out. Walk with <kbd>WASD</kbd>, <kbd>Shift</kbd> runs, <kbd>Space</kbd> jumps. Press <kbd>F</kbd> next to the car to get back in.','Slow down and tap <b>🚶</b> to step out; tap it next to the car to get back in.'),ok:()=>hit('KeyF')||walk.on},
+ {ic:'⛽',t:'Fuel & gas stations',d:D('Your fuel gauge is bottom-left. Stop at a gas station pump and press <kbd>E</kbd> to fill up, or walk into the shop with <kbd>F</kbd>. (Infinite fuel can be turned on in the menu.)','Your fuel gauge is at the bottom. Stop at a gas station pump and tap <b>E / USE</b> to fill up.'),info:1},
+ {ic:'🚔',t:'Police & borders',d:D('Stay under the speed limit sign (next to the speedometer) and stop at red lights or police pull you over. At border checkpoints stop at the barrier, press <kbd>E</kbd> and answer the officer carefully.','Watch the speed limit sign next to the speedometer and stop at red lights. At border checkpoints stop at the barrier, tap <b>E / USE</b> and answer the officer.'),info:1},
+ {ic:'🎒',t:'You are ready!',d:D('<kbd>Esc</kbd> opens the menu (settings, teleport, car color). <kbd>O</kbd> shows your passport and stats, <kbd>B</kbd> saves a spot, <kbd>T</kbd> changes weather, <kbd>X</kbd> repairs the car. Press <kbd>J</kbd> any time to replay this tutorial.','The <b>Menu</b> button has settings and teleport, <b>Stats</b> opens your passport, <b>…</b> has weather, repair and more. The <b>Tutorial</b> button in the menu replays this tour.'),info:1,last:1}];
+const S=new Set();let idx=-1,active=false,advT=0,pend=false,autoTried=false,okAt=0;
+addEventListener('keydown',e=>{if(!e.repeat)S.add(e.code)},true);
+function hit(...c){return c.some(x=>S.has(x)||(typeof keys!=='undefined'&&keys[x]))}
+function render(){
+ const s=STEPS[idx],n=STEPS.length,done=!!okAt;
+ box.classList.toggle('ok',done);
+ box.innerHTML=`<div class="th"><span class="ti">${s.ic}</span><span class="tt">${s.t}</span><span class="tc">${idx+1}/${n}</span></div>
+ <div class="tb">${done?'✅ <b>Nice!</b> Moving on…':s.d}</div>
+ <div class="tp"><i style="width:${(idx+(done||s.info?1:0))/n*100}%"></i></div>
+ <div class="tf">${s.last?'<span></span>':'<button type="button" data-a="skip">Skip tutorial</button>'}<span>${!s.info&&!done?'<span class="tw">Try it…&nbsp;</span>':''}<button type="button" class="pri" data-a="next">${s.last?'Let\'s drive!':s.info?'Next ▸':'Skip step ▸'}</button></span></div>`}
+function go(i){clearTimeout(advT);okAt=0;S.clear();idx=i;if(idx>=STEPS.length){finish();return}render()}
+function finish(){active=false;idx=-1;clearTimeout(advT);box.style.display='none';LS(KEY,'1');}
+function start(){active=true;pend=false;autoTried=true;go(0)}
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='skip')finish();else if(b.dataset.a==='next')go(idx+1);b.blur()});
+/* watch: show only while driving, check the current goal */
+setInterval(()=>{
+ if(typeof started==='undefined'||!started)return;
+ const hide=menuOpen||mapOpen||PASS.open;
+ if(!active){
+  if(!autoTried&&!hide&&st.ok&&!LS(KEY)){autoTried=true;setTimeout(()=>{if(!active&&!menuOpen)start()},1800)}
+  else if(pend&&!hide&&st.ok)start();
+  return}
+ box.style.display=hide?'none':'block';
+ const s=STEPS[idx];
+ if(s&&s.ok&&!okAt&&!hide&&s.ok()){okAt=1;render();advT=setTimeout(()=>go(idx+1),1100)}
+},150);
+})();
+</script>
+<style id="edcss">
+.edov{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.18),rgba(20,30,48,.38));backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#101c28;text-shadow:none}
+#edst{z-index:31}.edov.on{display:flex}.edov.on{animation:edF .25s ease both}
+@keyframes edF{from{opacity:0}}@keyframes edIn{from{opacity:0;transform:translateY(18px) scale(.94)}}
+.edc{--mx:30%;--my:0%;width:min(540px,92vw);max-height:88vh;overflow:auto;box-sizing:border-box;padding:24px 22px 18px;border-radius:38px;scrollbar-width:none;
+ background:radial-gradient(420px 280px at var(--mx) var(--my),rgba(255,255,255,.7),rgba(255,255,255,0) 70%),linear-gradient(128deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.2) 34%,rgba(255,255,255,.14) 62%,rgba(255,255,255,.42) 100%);
+ backdrop-filter:blur(26px) saturate(1.9) brightness(1.1);-webkit-backdrop-filter:blur(26px) saturate(1.9) brightness(1.1);border:1px solid rgba(255,255,255,.8);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 3px 3px 7px rgba(255,255,255,.95),inset -3px -4px 9px rgba(255,255,255,.5),inset 0 0 70px rgba(255,255,255,.28),0 30px 70px rgba(20,35,60,.32),0 3px 12px rgba(20,35,60,.16)}
+.edc::-webkit-scrollbar{display:none}.edov.on .edc{animation:edIn .55s cubic-bezier(.2,.9,.25,1.12) both}
+.edc h2{margin:0 4px 14px;font-size:30px;font-weight:800;letter-spacing:-.04em;background:linear-gradient(180deg,#0c1620,#3b4a5a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.edb{display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box;padding:14px 18px;margin:0 0 9px;border-radius:20px;border:1px solid rgba(255,255,255,.95);color:#101c28;font:650 14px system-ui,sans-serif;cursor:pointer;text-align:left;
+ background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,255,255,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 6px rgba(255,255,255,.35),0 4px 14px rgba(30,50,80,.12);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}
+.edb:hover{background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.45))}.edb:active{transform:scale(.97)}
+.edb:focus-visible,.edr select:focus-visible,.edr .kb:focus-visible{outline:0;box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 0 4px rgba(255,159,10,.6)}
+.edb.pri{background:linear-gradient(180deg,#ffe08a,#ffc13d);border-color:rgba(255,255,255,.9);color:#14202e}.edb.dg{color:#c4382d}
+.edt{display:flex;gap:4px;padding:4px;margin-bottom:12px;border-radius:999px;background:rgba(16,28,40,.1);box-shadow:inset 0 1px 4px rgba(16,28,40,.15)}
+.edt .edb{margin:0;justify-content:center;padding:9px 6px;border-radius:999px;border-color:transparent;background:none;box-shadow:none}
+.edt{position:relative}.edt .edb{position:relative;z-index:1;transition:color .3s,transform .25s cubic-bezier(.3,1.6,.5,1)}.edt .edb:hover{background:rgba(255,255,255,.3)}
+.edt .edb.on,.edt .edb.on:hover{background:none;box-shadow:none}
+.edpill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;pointer-events:none;background:linear-gradient(180deg,#fff,rgba(255,255,255,.72));box-shadow:0 2px 10px rgba(30,50,80,.22),inset 0 1px 0 #fff,inset 0 -2px 5px rgba(255,255,255,.5);transition:left .55s cubic-bezier(.3,1.45,.5,1),width .55s cubic-bezier(.3,1.45,.5,1),transform .3s ease}
+.edpill.mv{transform:scale(1.05,.88)}
+#mptabs{position:relative}#mptabs button{position:relative;z-index:1;background:transparent!important;transition:color .3s,opacity .3s}
+#mptabs .edpill{border-radius:11px;background:linear-gradient(180deg,#ffe08a,#ffc13d);box-shadow:0 3px 10px rgba(255,170,30,.4),inset 0 1px 0 rgba(255,255,255,.8)}
+@keyframes edSw{from{opacity:0;transform:translateX(calc(var(--d,1)*28px)) scale(.98);filter:blur(8px)}}.edsw{animation:edSw .5s cubic-bezier(.2,.9,.25,1.05) both}
+@keyframes edUp{from{opacity:0;transform:translateY(10px) scale(.98);filter:blur(6px)}}#mpbox{animation:edUp .45s cubic-bezier(.2,.9,.25,1.05) both}
+.edr{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;padding:6px 6px;border-bottom:1px solid rgba(16,28,40,.09);font-weight:550}
+.edr:last-of-type{border-bottom:0}
+.edr select,.edr .kb{appearance:none;-webkit-appearance:none;color:#101c28;border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:8px 14px;font:600 13px system-ui,sans-serif;min-width:116px;max-width:200px;cursor:pointer;
+ background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.35));box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(30,50,80,.1)}
+.edr select{padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23101c28' stroke-opacity='.6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"),linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.35));background-repeat:no-repeat;background-position:right 11px center,0 0}
+.edr select option{color:#101c28;background:#fff}.edr b{font-variant-numeric:tabular-nums;font-weight:750}
+.edr .kb.cap{background:linear-gradient(180deg,#ffe08a,#ffc13d)}
+.edr input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:50px;height:30px;border-radius:999px;position:relative;cursor:pointer;background:rgba(16,28,40,.2);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 2px 5px rgba(16,28,40,.25);transition:background .25s}
+.edr input[type=checkbox]::before{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:999px;background:linear-gradient(180deg,#fff,#eef2f6);box-shadow:0 2px 6px rgba(16,28,40,.35);transition:transform .35s cubic-bezier(.3,1.5,.5,1),width .2s}
+.edr input[type=checkbox]:active::before{width:30px}.edr input[type=checkbox]:checked{background:linear-gradient(180deg,#5fe08a,#2fc063)}
+.edr input[type=checkbox]:checked::before{transform:translateX(20px)}.edr input[type=checkbox]:checked:active::before{transform:translateX(14px)}
+.edr input[type=range]{appearance:none;-webkit-appearance:none;width:170px;height:30px;background:transparent;margin:0;cursor:pointer}
+.edr input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:rgba(16,28,40,.2);box-shadow:inset 0 1px 3px rgba(16,28,40,.28)}
+.edr input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:linear-gradient(180deg,#fff,#e9eef3);border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(16,28,40,.4)}
+.edr input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:rgba(16,28,40,.2)}
+.edr input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid #fff;box-shadow:0 2px 8px rgba(16,28,40,.4)}
+.edn{font-size:12px;color:#3b4a5a;margin:4px 6px 6px}
+html[data-ts] :is(#hud,#help,#top,#rd,#dlg,#cn,#mpl,#polb,#msg,#gpb,#edtut,#side,.edc){zoom:var(--ts)}
+html.edhc .p{background:rgba(0,0,0,.93)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:#fff!important}
+html.edhc .edc{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.edrm *{animation-duration:.01s!important;transition-duration:.01s!important}
+#edsb{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid var(--gl-edge);color:#fff;border-radius:999px;padding:6px 10px;cursor:pointer;
+ box-shadow:inset 1px 1px 2px rgba(255,255,255,.55),inset -1px -1px 2px rgba(255,255,255,.15),0 4px 12px rgba(0,0,0,.2);transition:transform .18s,background .18s,box-shadow .18s}
+#edsb:hover{transform:translateY(-1px) scale(1.04);background:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,.14))}#edsb:active{transform:scale(.97)}
+#edsb svg{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}#edsb:hover svg{transform:rotate(60deg)}
+</style>
+<script id="edui">(function(){
+var $=function(i){return document.getElementById(i)},E=EDP,A=EDA,EN='Settings|Paused|Resume|Map, car & world|Stats & passport|Save game|Save and quit|Quit without saving|Click again to confirm|Game saved|Back|General|Controls|Accessibility|Language|Units|Automatic (by country)|km/h|mph|Mouse sensitivity|Field of view|Invert mouse look (Y)|Pause when the window loses focus|Autosave every 30 s|Colour-blind palette|Off|Red-green (deuteranopia)|Red-green (protanopia)|Blue-yellow (tritanopia)|Text size|Normal|Large|Extra large|High-contrast panels|Reduce motion (no shake or speed zoom)|Press a key… (Esc cancels)|Reset to defaults|Arrow keys always work as a backup for driving. Click a key, then press the new one. Esc cannot be rebound.|Continue|Online: the world keeps running while this menu is open.|Accelerate|Brake / reverse|Steer left|Steer right|Turbo / run|Handbrake / jump|Camera|Interact / gear up|Gear down|Get out / in|Radio|Big map|Map / satellite|Repair car|Weather|Change driver|Graphics|Stats|Save spot|Search|Your car|Game|World|Sound|Saved places|Transmission|Preset|Custom|Base quality|Render resolution|Draw distance|Short|Far|Shadows|Low|Medium|High|Post-processing effects|Brightness|Auto|Optimized'.split('|'),L={};
+[['es','Ajustes|En pausa|Reanudar|Mapa, coche y mundo|Estadísticas y pasaporte|Guardar partida|Guardar y salir|Salir sin guardar|Pulsa de nuevo para confirmar|Partida guardada|Atrás|General|Controles|Accesibilidad|Idioma|Unidades|Automático (según el país)|km/h|mph|Sensibilidad del ratón|Campo de visión|Invertir mirada del ratón (Y)|Pausar al perder el foco de la ventana|Autoguardado cada 30 s|Paleta para daltonismo|Desactivada|Rojo-verde (deuteranopía)|Rojo-verde (protanopía)|Azul-amarillo (tritanopía)|Tamaño del texto|Normal|Grande|Muy grande|Paneles de alto contraste|Reducir movimiento (sin sacudidas ni zoom de velocidad)|Pulsa una tecla… (Esc cancela)|Restablecer valores|Las flechas siempre sirven como respaldo para conducir. Haz clic en una tecla y pulsa la nueva. Esc no se puede reasignar.|Continuar|En línea: el mundo sigue en marcha mientras este menú está abierto.|Acelerar|Frenar / marcha atrás|Girar a la izquierda|Girar a la derecha|Turbo / correr|Freno de mano / saltar|Cámara|Interactuar / subir marcha|Bajar marcha|Salir / entrar|Radio|Mapa grande|Mapa / satélite|Reparar coche|Clima|Cambiar conductor|Gráficos|Estadísticas|Guardar lugar|Buscar|Tu coche|Juego|Mundo|Sonido|Lugares guardados|Transmisión|Preajuste|Personalizado|Calidad base|Resolución de render|Distancia de dibujado|Corta|Lejana|Sombras|Baja|Media|Alta|Efectos de posprocesado|Brillo|Auto|Optimizado'],['de','Einstellungen|Pause|Fortsetzen|Karte, Auto & Welt|Statistik & Reisepass|Spiel speichern|Speichern und beenden|Ohne Speichern beenden|Zur Bestätigung erneut klicken|Spiel gespeichert|Zurück|Allgemein|Steuerung|Barrierefreiheit|Sprache|Einheiten|Automatisch (nach Land)|km/h|mph|Mausempfindlichkeit|Sichtfeld|Mausblick umkehren (Y)|Pausieren, wenn das Fenster den Fokus verliert|Autospeichern alle 30 s|Farbenblind-Palette|Aus|Rot-Grün (Deuteranopie)|Rot-Grün (Protanopie)|Blau-Gelb (Tritanopie)|Textgröße|Normal|Groß|Sehr groß|Hochkontrast-Felder|Weniger Bewegung (kein Wackeln, kein Tempo-Zoom)|Taste drücken… (Esc bricht ab)|Standard wiederherstellen|Die Pfeiltasten funktionieren beim Fahren immer als Reserve. Klicke eine Taste und drücke die neue. Esc lässt sich nicht belegen.|Weiter|Online: Die Welt läuft weiter, solange dieses Menü offen ist.|Gas geben|Bremsen / Rückwärts|Links lenken|Rechts lenken|Turbo / Rennen|Handbremse / Springen|Kamera|Interagieren / Hochschalten|Runterschalten|Aussteigen / Einsteigen|Radio|Große Karte|Karte / Satellit|Auto reparieren|Wetter|Fahrer wechseln|Grafik|Statistik|Ort speichern|Suche|Dein Auto|Spiel|Welt|Ton|Gespeicherte Orte|Getriebe|Voreinstellung|Benutzerdefiniert|Basisqualität|Render-Auflösung|Sichtweite|Kurz|Weit|Schatten|Niedrig|Mittel|Hoch|Nachbearbeitungseffekte|Helligkeit|Auto|Optimiert'],['fr',"Paramètres|En pause|Reprendre|Carte, voiture et monde|Stats et passeport|Sauvegarder|Sauvegarder et quitter|Quitter sans sauvegarder|Cliquez encore pour confirmer|Partie sauvegardée|Retour|Général|Commandes|Accessibilité|Langue|Unités|Automatique (selon le pays)|km/h|mph|Sensibilité de la souris|Champ de vision|Inverser la vue à la souris (Y)|Pause quand la fenêtre perd le focus|Sauvegarde auto toutes les 30 s|Palette daltonisme|Désactivée|Rouge-vert (deutéranopie)|Rouge-vert (protanopie)|Bleu-jaune (tritanopie)|Taille du texte|Normale|Grande|Très grande|Panneaux à fort contraste|Réduire les mouvements (sans secousses ni zoom de vitesse)|Appuyez sur une touche… (Échap annule)|Réinitialiser|Les flèches restent toujours disponibles pour conduire. Cliquez une touche puis appuyez sur la nouvelle. Échap ne peut pas être réassignée.|Continuer|En ligne : le monde continue de tourner pendant que ce menu est ouvert.|Accélérer|Freiner / marche arrière|Tourner à gauche|Tourner à droite|Turbo / courir|Frein à main / sauter|Caméra|Interagir / monter un rapport|Rétrograder|Sortir / monter|Radio|Grande carte|Carte / satellite|Réparer la voiture|Météo|Changer de conducteur|Graphismes|Stats|Sauver le lieu|Recherche|Votre voiture|Jeu|Monde|Son|Lieux sauvegardés|Transmission|Préréglage|Personnalisé|Qualité de base|Résolution du rendu|Distance d'affichage|Courte|Lointaine|Ombres|Basse|Moyenne|Élevée|Effets de post-traitement|Luminosité|Auto|Optimisé"]].forEach(function(p){var v=p[1].split('|');L[p[0]]={};EN.forEach(function(s,i){L[p[0]][s]=v[i]})});
+var t=function(s){return L[E.lang]&&L[E.lang][s]||s};
+var GEAR='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:8px;flex:none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+document.body.insertAdjacentHTML('beforeend','<div id="edpz" class="edov" role="dialog" aria-modal="true"><div class="edc"></div></div><div id="edst" class="edov" role="dialog" aria-modal="true"><div class="edc"></div></div>');
+var PT=0,PZ=0,TAB='g',FROM='t',NS=0,LM=null,QQ=0;
+try{navigator.keyboard.getLayoutMap().then(function(m){LM=m})}catch(_){}
+var kl=function(c){var k=LM&&LM.get(c);return k?k.toUpperCase():c==='Space'?'Space':c.replace(/^Key|^Digit/,'').replace(/(Left|Right)$/,function(m){return ' '+m[0]})};
+var cin=function(){try{return !!cine}catch(_){return false}},mpOn=function(){try{return !!MP.on}catch(_){return false}};
+var SCH=[['g','lang','s','Language',[['en','English'],['es','Español'],['de','Deutsch'],['fr','Français']]],['g','gm','x','Transmission'],['g','units','s','Units',[['auto','Automatic (by country)'],['kmh','km/h'],['mph','mph']]],['g','sens','r','Mouse sensitivity',.2,3,.1],['g','fov','r','Field of view',50,100,1],['g','inv','c','Invert mouse look (Y)'],['g','ap','c','Pause when the window loses focus'],['g','as','c','Autosave every 30 s'],['a','cb','s','Colour-blind palette',[['off','Off'],['deut','Red-green (deuteranopia)'],['prot','Red-green (protanopia)'],['trit','Blue-yellow (tritanopia)']]],['a','ts','s','Text size',[['1','Normal'],['1.25','Large'],['1.5','Extra large']]],['a','hc','c','High-contrast panels'],['a','rm','c','Reduce motion (no shake or speed zoom)'],['q','gp','x','Preset',[['a','Auto'],['0','Low'],['1','Medium'],['2','High'],['o','Optimized'],['c','Custom']]],['q','gb','x','Base quality',[['0','Low'],['1','Medium'],['2','High'],['o','Optimized']]],['q','gres','r','Render resolution',50,120,5],['q','gdd','s','Draw distance',[['2','Short'],['3','Normal'],['4','Far']]],['q','gsh','s','Shadows',[['0','Off'],['1024','Low'],['2048','Medium'],['4096','High']]],['q','gfx','c','Post-processing effects'],['q','gbr','r','Brightness',70,140,5],['q','fps','c','Show FPS counter'],['q','pvw','c','Graphics preset preview'],['m','tgy','c','Gyro steering (tilt like a wheel)'],['m','tsn','r','Gyro sensitivity',50,200,10],['m','tcal','b','Calibrate gyro','Calibrate'],['m','hap','c','Haptic feedback'],['m','tled','b','Touch control layout','Edit layout'],['m','tres','b','Reset touch layout','Reset']];
+var fmt=function(k,v){return k==='sens'?(+v).toFixed(1)+'×':k==='fov'?v+'°':v+'%'};
+window.edRender=function(anim){var h='',cp=edCapId();
+ if(TAB==='c')h+='<div class="edn">'+t(EN[37])+'</div>'+A.map(function(a){return '<div class="edr"><span>'+t(a[1])+'</span><button class="kb'+(cp===a[0]?' cap':'')+'" data-a="bind" data-v="'+a[0]+'">'+(cp===a[0]?t(EN[35]):kl(E.bind[a[0]]||a[2]))+'</button></div>'}).join('')+'<button class="edb" style="margin-top:12px" data-a="rst">'+t(EN[36])+'</button>';
+ else SCH.forEach(function(r){if(r[0]!==TAB||(r[0]==='q'&&r[1]!=='gp'&&r[1]!=='fps'&&r[1]!=='pvw'&&E.gp!=='c'))return;var l=t(r[3]),v=E[r[1]],i;
+  if(r[2]==='x'){var se=r[4]?null:$(r[1]),cv=r[1]==='gp'?(E.gp==='c'?'c':$('gq').value):r[1]==='gb'?$('gq').value:se.value,op=r[4]||[].map.call(se.options,function(o){return [o.value,o.text.replace(/ \(.*\)/,'')]});i='<select data-x="'+r[1]+'" aria-label="'+l+'">'+op.map(function(o){return '<option value="'+o[0]+'"'+(cv===o[0]?' selected':'')+'>'+t(o[1])+'</option>'}).join('')+'</select>'}
+  else if(r[2]==='s')i='<select data-k="'+r[1]+'" aria-label="'+l+'">'+r[4].map(function(o){return '<option value="'+o[0]+'"'+(String(v)===o[0]?' selected':'')+'>'+t(o[1])+'</option>'}).join('')+'</select>';
+  else if(r[2]==='r')i='<input type="range" data-k="'+r[1]+'" min="'+r[4]+'" max="'+r[5]+'" step="'+r[6]+'" value="'+v+'" aria-label="'+l+'">';
+  else if(r[2]==='b')i='<button class="kb" data-xb="'+r[1]+'">'+t(r[4])+'</button>';
+  else i='<input type="checkbox" data-k="'+r[1]+'"'+(v?' checked':'')+' aria-label="'+l+'">';
+  h+='<div class="edr"><span>'+l+(r[2]==='r'?' <b>'+fmt(r[1],v)+'</b>':'')+'</span>'+i+'</div>'});
+ var c=$('edst').firstChild,TB=[['g','General'],['q','Graphics'],['c','Controls'],['a','Accessibility']].concat(window.IS_TOUCH?[['m','Touch']]:[]).filter(function(x){return !(window.IS_TOUCH&&x[0]==='c')}),act=null,ti=0;
+ if(!c.querySelector('.edt'))c.innerHTML='<h2></h2><div class="edt">'+TB.map(function(x){return '<button class="edb" data-a="tab" data-v="'+x[0]+'"></button>'}).join('')+'</div><div id="edbody"></div>';
+ c.querySelector('h2').textContent=t('Settings');
+ c.querySelectorAll('.edt .edb').forEach(function(b,i){b.textContent=t(TB[i][1]);b.classList.toggle('on',TAB===TB[i][0]);if(TAB===TB[i][0]){act=b;ti=i}});
+ var bd=$('edbody');bd.innerHTML=h+'<button class="edb" style="margin-top:14px" data-a="back">‹ '+t('Back')+'</button>';
+ mv(c.querySelector('.edt'),act);
+ if(anim&&ti!==PT){bd.style.setProperty('--d',ti>PT?1:-1);bd.classList.remove('edsw');void bd.offsetWidth;bd.classList.add('edsw')}
+ PT=ti};
+function mv(bar,act){if(!act||!act.offsetWidth)return;var q=bar.querySelector('.edpill'),l=act.offsetLeft+'px',w=act.offsetWidth+'px';
+ if(!q){q=document.createElement('i');q.className='edpill';q.style.transition='none';bar.insertBefore(q,bar.firstChild);q.style.left=l;q.style.width=w;void q.offsetWidth;q.style.transition='';return}
+ if(q.style.left!==l||q.style.width!==w){q.style.left=l;q.style.width=w;q.classList.add('mv');clearTimeout(q._t);q._t=setTimeout(function(){q.classList.remove('mv')},300)}}
+var PAL={off:['#7cfc9a','#ffb020','#ff4b4b'],deut:['#56b4e9','#f0e442','#ff7a1a'],prot:['#56b4e9','#f0e442','#ff9d2e'],trit:['#3de0c0','#ffa6c0','#ff4b4b']};
+function apply(){var p=PAL[E.cb]||PAL.off,r=document.documentElement;CB.ok=p[0];CB.warn=p[1];CB.bad=p[2];r.style.setProperty('--cbb',E.cb==='off'?'#ff6b6b':p[2]);
+ if(E.ts>1){r.dataset.ts=1;r.style.setProperty('--ts',E.ts)}else delete r.dataset.ts;
+ r.classList.toggle('edhc',!!E.hc);r.classList.toggle('edrm',!!E.rm);r.lang=E.lang;
+ document.querySelectorAll('#side .st').forEach(function(n){if(!n.dataset.en)n.dataset.en=n.textContent;n.textContent=t(n.dataset.en)});
+ $('edsetm').innerHTML=GEAR+t('Settings');lab();edSave();if(PZ===1)pRender()}
+function sv(){try{var p=curLL();localStorage.setItem('ed_save',JSON.stringify({la:p[0],lo:p[1],h:st.h,f:fuel,d:dmg,g:gameH,c:camMode,t:Date.now()}))}catch(_){}}
+function lab(){var s=null,b=$('edcont');try{s=JSON.parse(localStorage.getItem('ed_save'))}catch(_){}
+ b.style.display=s&&!started?'block':'none';if(s){var m=(Date.now()-s.t)/6e4;b.textContent='▶ '+t('Continue')+' · '+s.la.toFixed(3)+', '+s.lo.toFixed(3)+' · '+(m<60?Math.round(m)+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' d')}}
+function pRender(){QQ=0;$('edpz').firstChild.innerHTML='<h2>'+t('Paused')+'</h2>'+[['res','Resume','pri'],['set','Settings'],['world','Map, car & world'],['stats','Stats & passport'],['sav','Save game'],['sq','Save and quit'],['qq','Quit without saving','dg']].map(function(b){return '<button class="edb '+(b[2]||'')+'" data-a="'+b[0]+'">'+(b[0]==='set'?GEAR:'')+t(b[1])+'</button>'}).join('')+(mpOn()?'<div class="edn">'+t(EN[39])+'</div>':'')}
+function pOpen(){if(!started||menuOpen||mapOpen)return;menuOpen=true;PZ=1;for(var k in keys)keys[k]=0;look.on=false;
+ try{if(au&&au.state==='running')au.suspend()}catch(_){}try{if(RDO.el)RDO.el.pause()}catch(_){}
+ pRender();$('edpz').classList.add('on');var f=$('edpz').querySelector('.edb');f&&f.focus()}
+function pClose(){$('edpz').classList.remove('on');$('edst').classList.remove('on');if(!PZ)return;PZ=0;menuOpen=false;last=performance.now();
+ try{if(au&&SND.on)au.resume()}catch(_){}try{if(RDO.el)RDO.el.play().catch(function(){})}catch(_){}}
+function sOpen(f){FROM=f;TAB='g';if(f==='p')$('edpz').classList.remove('on');$('edst').classList.add('on');edRender()}
+function sClose(){edCap(null);$('edst').classList.remove('on');if(FROM==='p'&&PZ===1){pRender();$('edpz').classList.add('on')}}
+window.edPause=pOpen;window.edSet=function(){if(started&&!menuOpen)pOpen();sOpen(PZ===1?'p':'t')};
+var cm=closeMenu;closeMenu=function(){var w=PZ===3;cm();if(w)PZ=0};
+window.edEsc=function(e){if(e.code!=='Escape')return false;
+ if($('edst').classList.contains('on')){e.stopImmediatePropagation();sClose();return true}
+ if(PZ===1){e.stopImmediatePropagation();pClose();return true}
+ if(PZ===3&&menuOpen&&document.activeElement.tagName!=='INPUT'){e.stopImmediatePropagation();cm();PZ=0;pOpen();return true}
+ if(started&&!menuOpen&&!mapOpen&&!(typeof PASS!=='undefined'&&PASS.open)&&!cin()&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.stopImmediatePropagation();pOpen();return true}
+ return false};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,v=b.dataset.v;
+ if(edCapId()&&a!=='bind'){edCap(null);edRender()}
+ if(a==='tab'){TAB=v;edRender(1)}else if(a==='bind'){edCap(v);edRender()}
+ else if(a==='rst'){E.bind={};edMap();edSave();edRender()}else if(a==='back')sClose();
+ else if(a==='res')pClose();else if(a==='set')sOpen('p');
+ else if(a==='world'){$('edpz').classList.remove('on');PZ=3;menuOpen=false;openMenu()}
+ else if(a==='stats'){pClose();passOpen()}
+ else if(a==='sav'){sv();flash(t('Game saved'))}
+ else if(a==='sq'){sv();NS=1;setTimeout(function(){location.reload()},80)}
+ else if(a==='qq'){if(!QQ){QQ=1;b.textContent=t('Click again to confirm')}else{NS=1;location.reload()}}});
+document.addEventListener('input',function(e){var el=e.target,x=el.dataset&&el.dataset.x,k=el.dataset&&el.dataset.k;
+ if(x){if(x==='gp'||x==='gb'){var q=$('gq');if(x==='gp'){E.gp=el.value;q.value=el.value==='c'?(E.gb||'1'):el.value}else{E.gb=el.value;q.value=el.value}q.dispatchEvent(new Event('change',{bubbles:true}));try{localStorage.setItem('ed_gq',q.value)}catch(_){}gfx();edSave();if(x==='gp')edRender();return}
+  var s=$(x);s.value=el.value;s.dispatchEvent(new Event('change',{bubbles:true}));try{var o=JSON.parse(localStorage.getItem('ed_set'))||{};o.gm=s.value;localStorage.setItem('ed_set',JSON.stringify(o))}catch(_){}return}
+ if(!k)return;
+ var v=el.type==='checkbox'?(el.checked?1:0):el.type==='range'?+el.value:el.value;if(k==='ts')v=+v;E[k]=v;apply();if(k[0]==='g'){if(k==='gres'){try{applyPR();resize()}catch(_){}}gfx()}
+ if(el.type==='range'){var b=el.closest('.edr').querySelector('b');if(b)b.textContent=fmt(k,v)}else edRender()});
+var BS='padding:13px;border-radius:20px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.6);color:#14202e;font:650 14px system-ui,sans-serif;cursor:pointer;margin-top:4px';
+$('edppm').insertAdjacentHTML('beforebegin','<button id="edcont" type="button" style="'+BS+';display:none;background:#ffd166"></button><button id="edsetm" type="button" style="'+BS+'"></button>');
+$('edsetm').onclick=function(){sOpen('t')};
+$('edcont').onclick=function(){var s;try{s=JSON.parse(localStorage.getItem('ed_save'))}catch(_){}if(!s)return;
+ setSpawn(s.la,s.lo);$('go').click();fuel=s.f;dmg=s.d||0;st.h=s.h||0;camMode=s.c||0;if(s.g!=null)gameH=s.g};
+setInterval(function(){if(E.as&&started&&!menuOpen&&!NS)sv()},3e4);
+addEventListener('pagehide',function(){if(started&&E.as&&!NS)sv()});
+function ap(){if(E.ap&&started&&!menuOpen&&!mapOpen&&!cin()&&!mpOn())pOpen()}
+addEventListener('blur',ap);document.addEventListener('visibilitychange',function(){if(document.hidden)ap()});
+[['gb','1'],['gres',100],['gdd','3'],['gsh','2048'],['gfx',1],['gbr',100]].forEach(function(d){if(E[d[0]]==null)E[d[0]]=d[1]});
+var gl=$('gq').closest('label');if(gl)gl.style.display='none';
+if(E.gp==='c')$('gq').value=E.gb;else E.gp=$('gq').value;
+var wasC=0;
+function gfx(){try{
+ if(E.gp!=='c'){if(wasC){wasC=0;ren.toneMappingExposure=1.05;FX.off=false;if(started){applyPR();resize()}}return}
+ wasC=1;ren.toneMappingExposure=1.05*E.gbr/100;FX.off=!E.gfx;if(!started)return;
+ var v=+E.gdd;if(RAD!==v&&QL>0){RAD=v;setK();updChunks(true);if(st.ok)updCells(true)}
+ var sz=+E.gsh;if(!sz)sun.castShadow=false;else{sun.castShadow=true;if(sun.shadow.mapSize.x!==sz){sun.shadow.mapSize.set(sz,sz);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}}
+ ren.shadowMap.needsUpdate=true}catch(_){}}
+var sq0=setQ;setQ=function(l,o){sq0(l,o);gfx()};
+var ap0=applyPR;applyPR=function(){ap0();if(E.gp==='c'&&E.gres!==100)ren.setPixelRatio(ren.getPixelRatio()*E.gres/100)};
+gfx();
+document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.edc');if(c){var b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')}});
+var mt=$('mptabs');
+function mpPill(){var a=[$('mpts'),$('mptm')].filter(function(b){return /209/.test(b.style.background)})[0];mv(mt,a)}
+if(mt){new MutationObserver(mpPill).observe(mt,{subtree:true,attributes:true,attributeFilter:['style']});if(window.ResizeObserver)new ResizeObserver(mpPill).observe(mt);mpPill()}
+apply();
+})()</script>
+<style id="edxcss">
+#fpsc{display:none;left:18px;top:92px;padding:5px 10px;border-radius:12px;font:600 12px/1.25 ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;pointer-events:none;z-index:6;white-space:nowrap}
+#fpsc b{font-size:15px}#fpsc small{display:block;opacity:.7;font-size:10px}
+html.fpson #fpsc{display:block}
+html.touch #fpsc{left:calc(10px + var(--sal,0px));top:calc(66px + var(--sat,0px));padding:3px 10px}
+html.touch.fpson #att{top:calc(104px + var(--sat,0px))}
+#ldr{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 0,#2b4d78,#0e1620 70%);color:#fff;font:14px/1.45 system-ui,-apple-system,sans-serif;opacity:0;transition:opacity .5s}
+#ldr.show{display:flex}#ldr.on{opacity:1}
+#ldr .lc{width:min(440px,90vw);text-align:center}
+#ldr h2{margin:0 0 2px;font-size:28px;letter-spacing:-.03em}
+#ldr .lw{opacity:.65;font-size:12px;margin-bottom:16px;font-variant-numeric:tabular-nums}
+#ldr .lb{height:10px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden}
+#ldr .lb i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#4aa3f0,#ffd166)}
+#ldr .ls{display:flex;justify-content:space-between;margin:8px 2px 10px;font-size:13px}
+#ldr ul{list-style:none;margin:0 0 16px;padding:0;display:flex;justify-content:center;gap:14px;font-size:12px;opacity:.85;flex-wrap:wrap}
+#ldr li:before{content:"○ ";opacity:.6}#ldr li.d:before{content:"✓ ";color:#7cfc9a;opacity:1}
+#ldr .lt{min-height:66px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);transition:opacity .35s}
+#ldr .lt small{display:block;letter-spacing:.14em;font-size:10px;color:#ffd166;margin-bottom:3px}
+#ldr .lt.f{opacity:0}
+#ldsk{display:none;margin-top:14px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 16px;font:600 13px system-ui,sans-serif;cursor:pointer}
+@media (max-height:520px){#ldr h2{font-size:22px}#ldr .lw{margin-bottom:8px}#ldr ul{margin-bottom:8px}#ldr .lt{min-height:48px;padding:8px 12px;font-size:13px}}
+.xpv{margin:6px 0 10px;padding:10px;border-radius:20px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.8)}
+.xpv canvas{display:block;width:100%;height:auto;border-radius:12px;aspect-ratio:8/3;background:#9cc}
+.xpv .xh{display:flex;justify-content:space-between;align-items:baseline;margin:8px 4px 4px}.xpv .xh span{font-size:12px;color:#3b4a5a}
+.xpv dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:4px;font-size:12.5px}.xpv dt{color:#3b4a5a}.xpv dd{margin:0;font-weight:650;text-align:right}
+.xpc{display:flex;gap:6px;margin-top:8px}.xpc button,.xpv .xa{flex:1;padding:8px 4px;border-radius:999px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.55);color:#101c28;font:650 12px system-ui,sans-serif;cursor:pointer}
+.xpc button.on{background:linear-gradient(180deg,#ffe08a,#ffc13d)}.xpv .xa{display:block;width:100%;margin-top:8px;background:#5fe08a}
+@media (max-height:520px){.xpv canvas{aspect-ratio:3/1;max-height:90px}}
+#tc .tb{translate:var(--dx,0px) var(--dy,0px);scale:var(--s,1);opacity:var(--to,1)}
+#tgy{display:none}html.gyro #tgy{display:flex}html.gyro #tl [data-hold]{display:none}html.gyro #tgy svg{width:40px;height:40px}
+#xbg,#xbar{display:none}
+html.tled #tc{display:block!important;z-index:26}
+html.tled #tgy,html.tled #tl [data-hold]{display:flex!important}
+html.tled #tgdn,html.tled #tgup,html.tled #tuse{display:flex!important}
+html.tled #xbg{display:block;position:fixed;inset:0;z-index:25;background:rgba(8,14,22,.55)}
+html.tled #xbar{display:block;position:fixed;z-index:27;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,48vw);padding:12px 14px;font:13px/1.35 system-ui,sans-serif;color:#fff;text-align:center}
+#xbar small{display:block;opacity:.75;margin:2px 0 8px}#xbar label{display:flex;align-items:center;gap:8px;margin:5px 0;text-align:left}#xbar label span{flex:none;width:92px}#xbar input{flex:1;min-width:0}
+#xbar button{margin:8px 4px 0;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;font:700 13px system-ui,sans-serif}#xbar button.pri{background:#ffd166;color:#14202e}
+#tc .tb.xsel{outline:3px solid #ffd166;outline-offset:3px}
+</style>
+<style id="edxcss2">
+/* iOS-style liquid glass for the new UI */
+:root{--lg:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.07) 42%,rgba(255,255,255,.16));--lge:rgba(255,255,255,.5);--lgs:inset 1.5px 1.5px 2px rgba(255,255,255,.65),inset -1px -1.5px 3px rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.28)}
+#fpsc,#xbar,#ldr .lt,#ldr .lb,#ldr li,#ldsk,#tgy{background:var(--lg),rgba(22,32,48,.38)!important;-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border:1px solid var(--lge)!important;box-shadow:var(--lgs)!important}
+#fpsc{font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;border-radius:18px;padding:6px 12px}
+#fpsc b{letter-spacing:-.01em}
+#ldr{background:radial-gradient(60% 50% at 20% 15%,rgba(74,163,240,.55),transparent 70%),radial-gradient(55% 45% at 85% 85%,rgba(255,170,90,.35),transparent 70%),#0c1420;font-family:-apple-system,"SF Pro Display",system-ui,sans-serif}
+#ldr .lc{padding:24px 22px 20px;border-radius:36px;background:var(--lg),rgba(22,32,48,.3);-webkit-backdrop-filter:blur(28px) saturate(1.9);backdrop-filter:blur(28px) saturate(1.9);border:1px solid var(--lge);box-shadow:var(--lgs)}
+#ldr h2{font-weight:800}
+#ldr .lb{height:12px;border-radius:99px;padding:0;overflow:hidden}
+#ldr .lb i{border-radius:99px;background:linear-gradient(180deg,#8fd0ff,#2f8cf0);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 12px rgba(80,170,255,.7)}
+#ldr li{padding:4px 11px;border-radius:99px;opacity:1}
+#ldr .lt{border-radius:22px}
+#ldsk{border-radius:99px;color:#fff}
+#xbar{border-radius:30px}
+#xbar button{background:var(--lg),rgba(255,255,255,.1)!important;border:1px solid var(--lge)!important}
+#xbar button.pri{background:linear-gradient(180deg,#ffe08a,#ffc13d)!important;color:#14202e;border-color:rgba(255,255,255,.9)!important}
+#xbar input[type=range]{-webkit-appearance:none;appearance:none;height:28px;background:transparent}
+#xbar input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:7px;background:rgba(255,255,255,.28)}
+#xbar input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:linear-gradient(180deg,#fff,#e9eef3);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#xbar input[type=range]::-moz-range-track{height:7px;border-radius:7px;background:rgba(255,255,255,.28)}
+#xbar input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff}
+.xpv{border-radius:26px;background:var(--lg),rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.85);box-shadow:inset 1px 1px 2px #fff,0 6px 18px rgba(30,50,80,.14)}
+.xpv canvas{border-radius:18px;box-shadow:0 2px 10px rgba(20,35,60,.25)}
+.xpc button,.xpv .xa{background:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.35));box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(30,50,80,.1)}
+.xpc button.on{background:linear-gradient(180deg,#ffe08a,#ffc13d)}
+.xpv .xa{background:linear-gradient(180deg,#7cf0a0,#34c765);color:#06280f}
+html.touch #tc .tb{background:var(--lg),rgba(22,32,48,.36);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);border:1px solid var(--lge);box-shadow:var(--lgs)}
+html.touch #tc .tb.big{background:var(--lg),rgba(52,199,101,.5)}
+html.touch #tc .tb.sm.t{background:var(--lg),rgba(255,159,10,.5)}
+html.touch #tc .tb.on{background:var(--lg),rgba(255,209,102,.62)}
+#q::placeholder{color:rgba(255,255,255,.88);opacity:1}#q::-webkit-input-placeholder{color:rgba(255,255,255,.88);opacity:1}
+</style>
+<style id="edxcss3">
+#xrow{display:flex;gap:8px;margin-top:4px}#xrow>button{flex:1;margin:0!important;display:flex;align-items:center;justify-content:center}
+@media (max-height:520px),(max-width:700px){
+ #scr>*{order:6}#scr>.brand{order:0}#scr>#mpwrap{order:1}#scr>.xo2{order:2}#scr>#cars{order:3}#scr>#ms,#scr>#msgo,#scr>#pl,#scr>#mw{order:4}
+ #xrow>button{padding:8px 6px!important;font-size:13px!important;border-radius:16px!important}
+ #edcont{padding:8px 10px!important;font-size:13px!important;border-radius:16px!important;margin-top:2px!important}
+ #side .brand p{margin-top:2px!important;font-size:11px!important}
+ #side h1{font-size:22px!important;line-height:1.05!important}#side h1 .logo{width:34px!important;height:34px!important}
+ #mptabs{margin:0 0 2px!important}#mpts,#mptm{padding:7px 8px!important;font-size:13px!important}
+ #go{padding:11px!important;font-size:15px!important;border-radius:18px!important;margin-top:2px!important}
+ #side{padding-bottom:10px!important}#scr{gap:6px!important;padding-bottom:8px!important}
+}
+</style>
+<style id="edxcss4">
+#xsrch{display:none}
+html.xsm #xsrch{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid var(--gl-edge,rgba(255,255,255,.5));color:#fff;border-radius:999px;padding:6px 10px;box-shadow:inset 1px 1px 2px rgba(255,255,255,.55),inset -1px -1px 2px rgba(255,255,255,.15),0 4px 12px rgba(0,0,0,.2)}
+html.xsm #top #q{display:none}
+html.xsm #top.xs #q{display:block;width:min(46vw,260px)}
+html.xsm #top.xs>:not(#q):not(#xsrch){display:none}
+</style>
+<div id="fpsc" class="p"><b>-- FPS</b><small>-- ms</small></div>
+<div id="ldr"><div class="lc"><h2>🌍 Earth Drive</h2><div class="lw" id="ldw"></div><div class="lb"><i id="ldb"></i></div><div class="ls"><span id="ldl">Starting…</span><b id="ldp">0%</b></div><ul><li id="ld1">Terrain</li><li id="ld2">Roads &amp; buildings</li><li id="ld3">Your car</li></ul><div class="lt" id="ldt"><small>TIP</small><span id="ldtx"></span></div><button id="ldsk" type="button">Hide this screen</button></div></div>
+<div id="xbg"></div><div id="xbar" class="p"><b>Touch layout</b><small id="xh">Drag a button to move it. Tap one to select and resize it.</small><label><span id="xl">Selected size</span><input type="range" id="xs" min="60" max="170" value="100"></label><label><span>All buttons</span><input type="range" id="xg" min="60" max="140" step="5" value="100"></label><label><span>Opacity</span><input type="range" id="xo" min="30" max="100" step="5" value="100"></label><button id="xrs" type="button">Reset</button><button id="xdn" class="pri" type="button">Done</button></div>
+<script id="edx">(function(){
+var $=function(i){return document.getElementById(i)},E=window.EDP,touch=!!window.IS_TOUCH,R=document.documentElement,GY={v:0,t:0,on:0,cal:0,raw:0,n:0,msg:''};window.GYRO=GY;
+
+/* ---------- haptics (Android vibrates; iPhone Safari only buzzes on button taps via the switch trick) ---------- */
+var sw=document.createElement('label');sw.innerHTML='<input type="checkbox" switch>';sw.style.cssText='position:fixed;left:-90px;top:-90px;opacity:0;pointer-events:none';document.body.appendChild(sw);
+window.HAP=function(p){if(!E.hap)return;try{if(navigator.vibrate)navigator.vibrate(p);else sw.click()}catch(_){}};
+var cp0=crashP;crashP=function(){var r=cp0.apply(this,arguments);if(r>2.5)HAP(Math.min(240,40+r*12));return r};
+var rp0=repairCar;repairCar=function(){var r=rp0.apply(this,arguments);HAP([20,40,20]);return r};
+
+/* ---------- FPS counter ---------- */
+var fc=$('fpsc'),fr=0,t0=performance.now(),lt=t0,mx=0;
+function fl(t){requestAnimationFrame(fl);var d=t-lt;lt=t;if(d>0&&d<500){fr++;if(d>mx)mx=d}
+ if(touch&&GY.on){var gi=$('tgy');if(gi&&gi.firstElementChild)gi.firstElementChild.style.transform='rotate('+(GY.v*50)+'deg)'}
+ if(t-t0<500)return;var f=fr*1000/(t-t0),on=!!(E.fps&&started&&!menuOpen);fr=0;t0=t;
+ R.classList.toggle('fpson',on);if(on){var c=f>=50?CB.ok:f>=30?CB.warn:CB.bad;
+  fc.innerHTML='<b style="color:'+c+'">'+Math.round(f)+' FPS</b><small>worst '+Math.round(mx)+' ms · '+(OPT?'Opt '+Math.round(DRS*100)+'%':['Low','Med','High'][QL])+'</small>'}mx=0}
+requestAnimationFrame(fl);
+
+/* ---------- graphics preset preview ---------- */
+var PV={'0':{n:'Low',tag:'Fastest',v:.4,sh:0,dd:2,rs:'70% of screen',sw:'Off',dw:'Short',x:'Mini-map hidden'},'1':{n:'Medium',tag:'Balanced',v:.7,sh:1,dd:3,rs:'Up to 125%',sw:'Standard',dw:'Normal'},'2':{n:'High',tag:'Sharpest',v:1,sh:2,dd:3,rs:'Up to 200%',sw:'Sharp',dw:'Normal'},'o':{n:'Optimized',tag:'Smooth',v:.85,sh:1,dd:3,rs:'Adaptive 80–130%',sw:'Standard, updated less often',dw:'Normal'}},PK=null;
+function cur(){var k;if(E.gp==='c'){var s=+E.gsh,m={n:'Custom',tag:'Your mix',v:Math.max(.35,Math.min(1,.35+.65*(E.gres-50)/70)),sh:!s?0:s<2048?1:2,dd:+E.gdd,fx:E.gfx,br:E.gbr,rs:E.gres+'%',sw:s?s+' px':'Off',dw:['','','Short','Normal','Far'][E.gdd]};return m}
+ k=E.gp==='a'?(OPT?'o':String(QL)):E.gp;var m=Object.assign({},PV[k]||PV['1']);if(E.gp==='a')m.n='Auto · now '+m.n;return m}
+function draw(cv,m){var W=320,H=120,s=m.v,iw=Math.round(W*s),ih=Math.round(H*s),g,q,i,x,n;cv.width=iw;cv.height=ih;cv.style.imageRendering=s<.6?'pixelated':'auto';g=cv.getContext('2d');g.scale(iw/W,ih/H);
+ q=g.createLinearGradient(0,0,0,70);q.addColorStop(0,'#5fa8f0');q.addColorStop(1,'#d9ecff');g.fillStyle=q;g.fillRect(0,0,W,H);
+ var fx=m.fx!==0;if(fx){q=g.createRadialGradient(250,26,2,250,26,60);q.addColorStop(0,'rgba(255,240,190,.9)');q.addColorStop(1,'rgba(255,240,190,0)');g.fillStyle=q;g.fillRect(150,0,170,90)}
+ g.fillStyle='#fff6c8';g.beginPath();g.arc(250,26,10,0,7);g.fill();
+ n=m.dd===2?2:m.dd===3?3:4;for(i=0;i<n;i++){var t=i/n;g.fillStyle='hsl('+(210-t*80)+' '+(28+t*14)+'% '+(72-t*30)+'%)';g.beginPath();g.moveTo(0,72);for(x=0;x<=W;x+=8)g.lineTo(x,64-(n-i)*7*(.55+.45*Math.sin(x*.035*(i+1)+i*2.1))+i*4);g.lineTo(W,72);g.fill()}
+ q=g.createLinearGradient(0,40,0,72);q.addColorStop(0,'rgba(217,236,255,0)');q.addColorStop(1,'rgba(217,236,255,'+(m.dd===2?.85:m.dd===3?.45:.18)+')');g.fillStyle=q;g.fillRect(0,40,W,32);
+ q=g.createLinearGradient(0,70,0,H);q.addColorStop(0,'#7fb15b');q.addColorStop(1,'#4d7f3a');g.fillStyle=q;g.fillRect(0,70,W,H-70);
+ g.fillStyle='#3b4048';g.beginPath();g.moveTo(152,70);g.lineTo(168,70);g.lineTo(250,H);g.lineTo(70,H);g.fill();g.fillStyle='#e8e8e8';for(i=0;i<5;i++){var w=.8+i*.9;g.fillRect(160-w/2,72+i*i*2.3,w,2+i)}
+ var N=m.dd===2?5:m.dd===3?8:11;for(i=N-1;i>=0;i--){var sd=i%2?1:-1,d=(Math.floor(i/2)+1)/(N/2+.5),y=70+d*d*50,px=160+sd*(16+d*d*125),sc=.3+d*1.2;
+  if(m.sh){g.fillStyle='rgba(0,0,0,'+(m.sh>1?.34:.2)+')';g.beginPath();g.ellipse(px+9*sc,y,(m.sh>1?10:13)*sc,2.6*sc,0,0,7);g.fill()}
+  g.fillStyle='#5b3d27';g.fillRect(px-1.2*sc,y-9*sc,2.4*sc,9*sc);g.fillStyle='#2f7a3a';g.beginPath();g.arc(px,y-14*sc,8*sc,0,7);g.fill();
+  if(s>.8){g.fillStyle='#4aa04f';g.beginPath();g.arc(px-2*sc,y-16*sc,5*sc,0,7);g.fill()}}
+ if(m.sh){g.fillStyle='rgba(0,0,0,'+(m.sh>1?.38:.22)+')';g.beginPath();g.ellipse(166,116,32,4,0,0,7);g.fill()}
+ g.fillStyle='#e5483b';g.fillRect(136,98,48,12);g.fillStyle='#c93a2f';g.beginPath();g.moveTo(144,98);g.lineTo(150,89);g.lineTo(172,89);g.lineTo(178,98);g.fill();g.fillStyle='#bfe3ff';g.fillRect(151,91,20,6);g.fillStyle='#1c1c1c';g.beginPath();g.arc(146,111,5,0,7);g.arc(174,111,5,0,7);g.fill();
+ if(fx){q=g.createRadialGradient(160,60,60,160,60,190);q.addColorStop(0,'rgba(10,20,40,0)');q.addColorStop(1,'rgba(10,20,40,.35)');g.fillStyle=q;g.fillRect(0,0,W,H)}
+ if(m.br&&m.br!==100){g.fillStyle=m.br>100?'rgba(255,255,255,'+(m.br-100)/200+')':'rgba(0,0,0,'+(100-m.br)/150+')';g.fillRect(0,0,W,H)}}
+function card(){var c=$('xpv');if(!c)return;var m=PK?PV[PK]:cur(),h='<canvas></canvas><div class="xh"><b>'+m.n+'</b><span>'+(PK?'Preview, not applied yet':m.tag)+'</span></div><dl><dt>Resolution</dt><dd>'+m.rs+'</dd><dt>Shadows</dt><dd>'+m.sw+'</dd><dt>Draw distance</dt><dd>'+m.dw+'</dd><dt>Effects</dt><dd>'+(m.fx===0?'Off':'On')+'</dd>'+(m.x?'<dt>Note</dt><dd>'+m.x+'</dd>':'')+'</dl><div class="xpc">';
+ ['0','1','2','o'].forEach(function(k){h+='<button type="button" data-xpv="'+k+'" class="'+((PK||(E.gp==='a'?'':E.gp))===k?'on':'')+'">'+PV[k].n+'</button>'});
+ c.innerHTML=h+'</div>'+(PK&&PK!==E.gp?'<button type="button" class="xa" data-xpa="'+PK+'">Apply '+PV[PK].n+'</button>':'');draw(c.querySelector('canvas'),m)}
+var er0=window.edRender;window.edRender=function(){er0.apply(this,arguments);try{var bd=$('edbody'),sel=bd&&bd.querySelector('select[data-x="gp"]');
+ if(sel&&E.pvw){sel.closest('.edr').insertAdjacentHTML('afterend','<div class="xpv" id="xpv"></div>');card()}else PK=null;
+ if(bd&&bd.querySelector('[data-xb="tled"]'))bd.insertAdjacentHTML('afterbegin','<div class="edn">'+(GY.msg||(E.tgy?(GY.on?'Gyro is on. Hold the phone like a wheel; the arrow buttons are replaced by a wheel you can tap to recentre.':'Starting gyro…'):'Turn on gyro steering to tilt the phone like a wheel. Needs a motion sensor.'))+'</div>')}catch(_){}};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-xpv],[data-xpa],[data-xb]');if(!a)return;
+ if(a.dataset.xpv){PK=PK===a.dataset.xpv?null:a.dataset.xpv;card()}
+ else if(a.dataset.xpa){var s=document.querySelector('select[data-x="gp"]');PK=null;if(s){s.value=a.dataset.xpa;s.dispatchEvent(new Event('input',{bubbles:true}))}}
+ else if(a.dataset.xb==='tcal'){GY.cal=GY.raw;HAP(15);GY.msg='Centred. Straight wheel = this position.';window.edRender()}
+ else if(a.dataset.xb==='tled'&&window.XLAY)XLAY.open();else if(a.dataset.xb==='tres'&&window.XLAY){XLAY.reset();HAP(15)}});
+document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.k;if(k==='tgy'){GY.msg='';E.tgy?gyOn():gyOff()}});
+
+/* ---------- loading screen: progress + tips ---------- */
+var K=function(a,b){return touch?b:a},TIPS=[K('Press P to cycle graphics quality if the game feels slow.','Tap … then Graphics to change quality if the game feels slow.'),K('At a gas station, stand by a pump and press E to fill up, F to walk into the shop.','At a gas station, stop by a pump and tap USE to fill up.'),K('Press F to get out of the car and explore on foot.','Tap the walking figure to get out of the car and explore on foot.'),K('Press N for the big map, pin a spot and choose Navigate here for turn-by-turn GPS.','Open Map, pin a spot and choose Navigate here for turn-by-turn GPS.'),'Police are on the lookout. Watch the speed limit in towns, or switch police off in the menu.',K('Press R to tune the radio to real stations from the country you are driving in.','Tap … then Radio to tune real stations from the country you are driving in.'),K('Press B to save a favourite spot and teleport back to it from the menu.','Open … then Save this spot to keep a favourite place.'),K('Press T to change the weather. Rain and snow reduce grip.','Tap … then Weather. Rain and snow reduce grip.'),K('Crashed? Press X to repair the car.','Crashed? Tap the wrench to repair the car.'),'Try the Matterhorn, Grand Canyon or Mount Fuji from the place list in the menu.','Optimized graphics adapts the resolution on the fly to hold a steady frame rate.',K('Hold Shift for turbo and Space for the handbrake.','Hold TURBO on the straights and HANDBRAKE for drifts.'),'Your passport collects stats and border stamps as you cross countries.','Terrain and roads stream in from the web, so a slow connection means a longer wait.'].concat(touch?['Turn on gyro steering in Settings → Touch and tilt your phone like a wheel.','You can move and resize every on-screen button in Settings → Touch → Edit layout.']:['Right-drag to look around while you drive.']),
+ L={on:0,hid:0,p:0,d:0,t:0,ti:-1},ld=$('ldr');
+function tip(){var i,t=$('ldt');t.classList.add('f');setTimeout(function(){do{i=Math.floor(Math.random()*TIPS.length)}while(i===L.ti&&TIPS.length>1);L.ti=i;$('ldtx').textContent=TIPS[i];t.classList.remove('f')},350)}
+function ldShow(){if(!L.on||L.vis||L.hid||st.ok)return;L.vis=1;ld.classList.add('show');void ld.offsetWidth;ld.classList.add('on');$('ldsk').style.display='none';tip();L.tt=setInterval(tip,5000);L.sk=setTimeout(function(){$('ldsk').style.display='inline-block'},6000)}
+function ldEnd(){L.on=0;clearInterval(L.tt);clearTimeout(L.sk);if(!L.vis)return;L.vis=0;L.p=1;ld.classList.remove('on');setTimeout(function(){if(!L.vis)ld.classList.remove('show')},520);HAP([15,40,15])}
+function ldTick(){if(!L.on)return;var tn=0,td=0,cn=0,cd=0;chunks.forEach(function(c){tn++;if(c.mesh)td++});cells.forEach(function(c){cn++;if(c.Ls)cd++});
+ var tdn=tn>0&&td>=tn,cdn=cn===0||cd>=cn,tg=.06+.44*(tn?td/tn:0)+.44*(cdn?1:cn?cd/cn:1);if(st.ready)tg=Math.max(tg,.93);if(st.ok){tg=1;}L.p=Math.max(L.p,tg);L.d+=(L.p-L.d)*.2;
+ if(L.vis){$('ldb').style.width=(L.d*100).toFixed(1)+'%';$('ldp').textContent=Math.round(L.d*100)+'%';$('ldl').textContent=!tdn?'Streaming terrain… '+td+'/'+tn:!cdn?'Building roads and buildings… '+cd+'/'+cn:st.ok?'Ready!':'Placing your car…';
+  $('ld1').className=tdn?'d':'';$('ld2').className=tdn&&cdn?'d':'';$('ld3').className=st.ok?'d':''}
+ if(st.ok)ldEnd()}
+setInterval(ldTick,100);
+var tp0=tp;tp=function(la,lo){var r=tp0.apply(this,arguments);try{clearTimeout(L.st);clearInterval(L.tt);clearTimeout(L.sk);L.on=1;L.hid=0;L.p=L.d=0;L.vis=0;$('ldw').textContent=Math.abs(la).toFixed(3)+'°'+(la<0?'S':'N')+'  '+Math.abs(lo).toFixed(3)+'°'+(lo<0?'W':'E');L.st=setTimeout(ldShow,250)}catch(_){}return r};
+$('ldsk').onclick=function(){L.hid=1;L.vis=0;ld.classList.remove('on');setTimeout(function(){ld.classList.remove('show')},520);clearInterval(L.tt)};
+
+/* ---------- touch: gyro steering + layout editor ---------- */
+if(touch){
+ function gyH(e){if(e.beta==null)return;GY.n++;var D=Math.PI/180,b=e.beta*D,g=e.gamma*D,ux=-Math.sin(g)*Math.cos(b),uy=Math.sin(b),a=(((screen.orientation&&screen.orientation.angle)!=null?screen.orientation.angle:window.orientation)||0)%360,sx,sy;
+  if(a===90||a===-270){sx=-uy;sy=ux}else if(a===270||a===-90){sx=uy;sy=-ux}else if(a===180){sx=-ux;sy=-uy}else{sx=ux;sy=uy}
+  if(Math.hypot(sx,sy)<.35){GY.t=0;GY.v*=.8;return}
+  var phi=Math.atan2(-sx,sy)/D,d=((phi-GY.cal+540)%360)-180,rg=42/((E.tsn||100)/100),ab=Math.abs(d);GY.raw=phi;
+  GY.t=ab<3?0:Math.sign(d)*Math.pow(Math.min(1,(ab-3)/(rg-3)),1.25);GY.v+=(GY.t-GY.v)*.4}
+ function gyFail(m){E.tgy=0;edSave();gyOff();GY.msg=m;if($('edst').classList.contains('on'))window.edRender()}
+ function gyOff(){removeEventListener('deviceorientation',gyH);GY.on=0;GY.v=GY.t=0;R.classList.remove('gyro')}
+ async function gyOn(){try{if(typeof DeviceOrientationEvent==='undefined')return gyFail('This device has no motion sensor.');
+   if(DeviceOrientationEvent.requestPermission){var r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return gyFail('Motion access was denied. On iPhone allow it in Settings → Safari → Motion & Orientation Access.')}
+   if(GY.on)return;GY.n=0;addEventListener('deviceorientation',gyH);GY.on=1;R.classList.add('gyro');
+   setTimeout(function(){if(E.tgy&&!GY.n)gyFail('No motion data received. Gyro steering needs a phone with a motion sensor and a secure (https) page.');else if($('edst').classList.contains('on'))window.edRender()},1500)}catch(_){gyFail('Could not start the motion sensor.')}}
+ $('tgy').addEventListener('pointerdown',function(e){if(R.classList.contains('tled'))return;e.preventDefault();GY.cal=GY.raw;HAP(12)});
+ var need=typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission;
+ if(E.tgy){if(need)addEventListener('pointerdown',function(){if(E.tgy&&!GY.on)gyOn()},{once:true});else gyOn()}
+ $('go').addEventListener('click',function(){if(E.tgy&&!GY.on)gyOn()});
+ var tc=$('tc'),LK='ed_tlay',LY={b:{},o:1,g:1},ED=0,sl=null,dr=null;
+ try{var j=JSON.parse(localStorage.getItem(LK));if(j&&j.b)LY=Object.assign(LY,j)}catch(_){}
+ var all=function(){return tc.querySelectorAll('.tb')};all().forEach(function(b){if(!b.id)b.id='tb_'+b.dataset.hold});
+ var save=function(){try{localStorage.setItem(LK,JSON.stringify(LY))}catch(_){}};
+ function put(b){var l=LY.b[b.id]||[0,0,1];b.style.setProperty('--dx',l[0]+'px');b.style.setProperty('--dy',l[1]+'px');b.style.setProperty('--s',LY.g*l[2])}
+ function fit(b){var l=LY.b[b.id];if(!l)return;put(b);var r=b.getBoundingClientRect();if(!r.width)return;var ax=0,ay=0;if(r.left<4)ax=4-r.left;else if(r.right>innerWidth-4)ax=innerWidth-4-r.right;if(r.top<4)ay=4-r.top;else if(r.bottom>innerHeight-4)ay=innerHeight-4-r.bottom;if(ax||ay){l[0]+=ax;l[1]+=ay;put(b)}}
+ function apply(){tc.style.setProperty('--to',LY.o);all().forEach(put)}apply();addEventListener('resize',function(){all().forEach(fit)});
+ function bar(){var l=sl&&(LY.b[sl.id]||[0,0,1]);$('xs').disabled=!sl;$('xs').value=sl?l[2]*100:100;$('xl').textContent=sl?(sl.getAttribute('aria-label')||sl.id.replace('tb_','')):'Selected size';$('xg').value=LY.g*100;$('xo').value=LY.o*100}
+ function pick(b){all().forEach(function(x){x.classList.toggle('xsel',x===b)});sl=b;bar()}
+ window.XLAY={open:function(){ED=1;sl=null;R.classList.add('tled');$('edst').classList.remove('on');all().forEach(function(b){b.classList.remove('xsel')});bar()},
+  close:function(){ED=0;R.classList.remove('tled');save();$('edst').classList.add('on');window.edRender()},
+  reset:function(){LY={b:{},o:1,g:1};apply();save();bar()}};
+ ['pointerdown','pointermove','pointerup','pointercancel'].forEach(function(n){tc.addEventListener(n,function(e){if(!ED)return;e.stopImmediatePropagation();e.preventDefault();
+  if(n==='pointerdown'){var b=e.target.closest('.tb');if(!b)return;pick(b);dr={b:b,id:e.pointerId,x:e.clientX,y:e.clientY,l:(LY.b[b.id]||[0,0,1]).slice()};try{b.setPointerCapture(e.pointerId)}catch(_){}}
+  else if(dr&&e.pointerId===dr.id){if(n==='pointermove'){LY.b[dr.b.id]=[dr.l[0]+e.clientX-dr.x,dr.l[1]+e.clientY-dr.y,dr.l[2]];fit(dr.b)}else{dr=null;save()}}},true)});
+ $('xs').oninput=function(){if(!sl)return;var l=LY.b[sl.id]||(LY.b[sl.id]=[0,0,1]);l[2]=this.value/100;fit(sl);put(sl)};
+ $('xg').oninput=function(){LY.g=this.value/100;all().forEach(fit);apply()};$('xo').oninput=function(){LY.o=this.value/100;apply()};
+ $('xrs').onclick=function(){XLAY.reset()};$('xdn').onclick=function(){XLAY.close()};
+ addEventListener('keydown',function(e){if(ED&&e.code==='Escape'){e.stopImmediatePropagation();e.preventDefault();XLAY.close()}},true)}
+
+})()</script>
+<script id="edxs">(function(){var $=function(i){return document.getElementById(i)};
+/* ---------- title menu: Settings + Stats share one row, car picker comes first on small screens ---------- */
+try{var sa=$('edsetm'),sb=$('edppm'),cr=$('cars');if(sa&&sb&&sa.parentNode===sb.parentNode){var rw=document.createElement('div');rw.id='xrow';sb.parentNode.insertBefore(rw,sa);rw.appendChild(sa);rw.appendChild(sb)}
+ if(cr&&cr.previousElementSibling)cr.previousElementSibling.classList.add('xo2')}catch(_){}
+
+/* ---------- phone: search is a magnifier button that expands the box ---------- */
+{try{var tq=$('q'),tt=$('top'),xb=document.createElement('button');xb.id='xsrch';xb.type='button';xb.setAttribute('aria-label','Search a place');
+ xb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';tt.insertBefore(xb,tt.firstChild);
+ var xc=function(){tt.classList.remove('xs')};
+ xb.addEventListener('pointerdown',function(e){if(tt.classList.contains('xs'))e.preventDefault()});
+ xb.addEventListener('click',function(){if(!tt.classList.contains('xs')){tt.classList.add('xs');tq.focus();return}
+  if(tq.value.trim())tq.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));else{tq.blur();xc()}});
+ tq.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement!==tq)xc()},200)})}catch(_){}}
+
+var mq=matchMedia("(max-width:700px),(max-height:520px)"),R=document.documentElement;function m(){R.classList.toggle("xsm",!!window.IS_TOUCH||mq.matches)}m();if(mq.addEventListener)mq.addEventListener("change",m);else mq.addListener(m);
+})()</script>
+
 </body>
 </html>
