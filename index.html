@@ -6659,7 +6659,7 @@ var $=function(i){return document.getElementById(i)},E=window.EDP,touch=!!window
 var sw=document.createElement('label');sw.innerHTML='<input type="checkbox" switch>';sw.style.cssText='position:fixed;left:-90px;top:-90px;opacity:0;pointer-events:none';document.body.appendChild(sw);
 window.HSTAT={n:0,f:0,e:''};
 window.HAP=function(p){if(!E.hap)return;try{if(navigator.vibrate){/* Pixel motors barely register pulses under ~20 ms, so stretch short ones */
- if(typeof p==='number')p=Math.max(45,p);else p=p.map(function(v,i){return i%2?v:Math.max(45,v)});var vr0=navigator.vibrate(p);HSTAT.n++;if(!vr0)HSTAT.f++}else sw.click()}catch(e){HSTAT.e=String(e)}};
+ if(typeof p==='number')p=Math.max(100,p);else p=p.map(function(v,i){return i%2?v:Math.max(100,v)});var vr0=navigator.vibrate(p);HSTAT.n++;if(!vr0)HSTAT.f++}else sw.click()}catch(e){HSTAT.e=String(e)}};
 /* Chrome only allows vibration after a touch "activation": prime it on the first tap/click anywhere */
 var hapPrimed=0;function hapPrime(){if(hapPrimed)return;hapPrimed=1;try{if(E.hap&&navigator.vibrate)navigator.vibrate(1)}catch(_){}}
 addEventListener('touchend',hapPrime,{passive:true});addEventListener('pointerup',hapPrime,{passive:true});addEventListener('click',hapPrime,{passive:true});
@@ -6668,14 +6668,14 @@ var hz={n:0,c:0,rough:false,g:0,tb:false};
 (function hl(){requestAnimationFrame(hl);try{
  if(!E.hap||!navigator.vibrate||typeof started==='undefined'||!started||menuOpen||document.hidden||walk.on||!st.ok)return;
  var now=performance.now(),v=Math.abs(st.v),tb=!!(keys.ShiftLeft||keys.ShiftRight)&&v>8;
- if(tb&&!hz.tb){HAP([80,50,80]);hz.n=now+260}hz.tb=tb;
- if(typeof GM!=='undefined'&&GM&&gear!==hz.g){hz.g=gear;HAP(60);hz.n=now+140}
+ if(tb&&!hz.tb){HAP([130,60,130]);hz.n=now+380}hz.tb=tb;
+ if(typeof GM!=='undefined'&&GM&&gear!==hz.g){hz.g=gear;HAP(100);hz.n=now+220}
  if(now<hz.n)return;
- if((keys.Space||keys.KeyS||keys.ArrowDown)&&st.v>14){HAP(55);hz.n=now+130;return}
+ if((keys.Space||keys.KeyS||keys.ArrowDown)&&st.v>14){HAP(100);hz.n=now+220;return}
  if(now>hz.c){hz.c=now+120;hz.rough=v>3&&!TUNIN&&!onRoad(st.x,st.z,st.y)}
- if(hz.rough){HAP(45+Math.min(25,v*.4));hz.n=now+Math.max(115,210-v*2)}
+ if(hz.rough){HAP(110);hz.n=now+Math.max(220,320-v*2)}
 }catch(_){}})();
-var cp0=crashP;crashP=function(){var r=cp0.apply(this,arguments);if(r>2.5)HAP(Math.min(420,120+r*18));return r};
+var cp0=crashP;crashP=function(){var r=cp0.apply(this,arguments);if(r>2.5)HAP(Math.min(700,300+r*20));return r};
 var rp0=repairCar;repairCar=function(){var r=rp0.apply(this,arguments);HAP([20,40,20]);return r};
 
 /* ---------- FPS counter ---------- */
