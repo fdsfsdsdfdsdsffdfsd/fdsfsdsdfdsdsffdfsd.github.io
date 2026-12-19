@@ -5216,6 +5216,9 @@ window.v69Tick=function(dt,t){
 */
 
 
+/* Public servers run on Cloudflare Durable Objects when this is filled in (the address of the earthdrive-rooms Worker).
+   Leave it empty ('') to go back to the old way: a player's browser hosts the public server through the TURN relay. Private rooms never use it. */
+const MP_WS_URL='https://earthdrive-rooms.towtikmail.workers.dev/';
 const MP_RELAY_URL='https://plain-silence-11a8.towtikmail.workers.dev/';
 const MP_DEF={sh:'r',tod:'c',pol:false,inf:false,npc:true,nn:30,ped:true,pn:40,trm:true}; /* the "everything default" world */
 const MP_PUB=Object.assign({},MP_DEF,{npc:false,ped:false,trm:true}); /* public servers: no NPC cars or people, trams allowed */
@@ -5225,6 +5228,7 @@ const mpLS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStor
 const MP={peer:null,isHost:false,conns:new Map(),hostConn:null,peers:new Map(),t:0,room:'',myId:'',on:false,jn:0,kind:'p',pub:1,retry:0,lock:0,saved:null,seq:0,pseq:0,probe:null,cnt:['?','?','?'],
  name:(mpLS('ed_mpn')||'Driver'+(100+Math.random()*900|0)).slice(0,14),CAP:[50,5,5],MAXR:8,PUBN:3,bt:0,cr:new Map()};
 MP.pub=Math.max(1,Math.min(3,+mpLS('ed_mps')||1));
+MP.muted=new Set();MP.kicked=new Set();MP.locked=false;MP.seen=new Set();MP.ar=new Map();MP.al=0;MP.apw='';
 const mpHasRelay=()=>!!MP_RELAY_URL;
 const mpCap=(kind,n)=>kind==='p'?(MP.CAP[(n||1)-1]||5):MP.MAXR;
 /* fetch short-lived relay logins; throws rather than ever falling back to a direct (IP-revealing) connection */
@@ -5238,7 +5242,7 @@ async function mpIce(kind){
  finally{clearTimeout(to)}}
 function mpStatus(t){const e=$('mps');if(e)e.textContent=t}
 function mpPubView(){return $('mpm').value==='m'&&$('mpt').value==='p'}
-function mpMayShowIp(kind){return(kind==='p'&&mpHasRelay())||$('mpip').checked}
+function mpMayShowIp(kind){return(kind==='p'&&(MP_WS_URL||mpHasRelay()))||$('mpip').checked}
 function mpBtn(){const b=$('mpgo');b.textContent=MP.on?'Disconnect':'Connect';b.style.display=(mpPubView()&&!MP.on)?'none':'';mpList()}
 /* ---- the 3 public servers ---- */
 function mpList(){const box=$('mpsl');if(!box)return;box.textContent='';
@@ -5253,6 +5257,10 @@ function mpProbeStop(){MP.pseq++;try{if(MP.probe)MP.probe.destroy()}catch(_){}MP
 /* ask each server how many are on it (connects, reads one number, leaves) */
 async function mpProbe(){
  mpProbeStop();
+ if(MP_WS_URL&&mpPubView()){const seq=MP.pseq;MP.cnt=['…','…','…'];mpList();
+  try{const r=await fetch(MP_WS_URL.replace(/\/$/,'')+'/counts',{cache:'no-store'}),j=await r.json();if(seq!==MP.pseq)return;
+   MP.cnt=[0,1,2].map(i=>{const v=j.c&&+j.c[i];return(v>=0&&isFinite(v))?Math.min(MP.CAP[i],v|0):'?'})}catch(_){if(seq!==MP.pseq)return;MP.cnt=['?','?','?']}
+  mpList();return}
  if(!mpPubView()||!mpMayShowIp('p')||typeof Peer==='undefined'){MP.cnt=['?','?','?'];mpList();return}
  const seq=MP.pseq;MP.cnt=['…','…','…'];mpList();
  const set=(i,v)=>{if(seq!==MP.pseq||MP.cnt[i]!=='…')return;MP.cnt[i]=v;mpList();if(!MP.cnt.includes('…'))mpProbeStop()};
@@ -5305,8 +5313,8 @@ function mpSync(){
  /* lock as soon as the public list is on screen, not only after joining */
  if(mpPubView()){if(MP.lock!=='p')mpLockOn('p')}else if(MP.lock==='p')mpLockOff();
  mpBtn();
- $('mpipl').style.display=(m==='m'&&(t==='r'||!mpHasRelay()))?'flex':'none';
- $('mpipn').textContent=m==='s'?'':t==='r'?'🔓 Private rooms connect directly (no relay): the host and the other players can see your IP address. Only share the code with people you trust.':mpHasRelay()?'🔒 IP protection ON: public servers go through a relay, nobody sees your IP.':'🔓 IP protection OFF: players you connect to can see your IP address.';
+ $('mpipl').style.display=(m==='m'&&(t==='r'||!(mpHasRelay()||MP_WS_URL)))?'flex':'none';
+ $('mpipn').textContent=m==='s'?'':t==='r'?'🔓 Private rooms connect directly (no relay): the host and the other players can see your IP address. Only share the code with people you trust.':MP_WS_URL?'🔒 IP protection ON: public servers run on Cloudflare, nobody sees your IP.':mpHasRelay()?'🔒 IP protection ON: public servers go through a relay, nobody sees your IP.':'🔓 IP protection OFF: players you connect to can see your IP address.';
  if(!MP.on)mpStatus(m==='s'?'Singleplayer: you drive alone.':t==='p'?'Public: pick a server (Server 1: up to 50 players, Servers 2 and 3: up to 5), then press Start driving.':'Private: up to 8 players with the same room code, direct connection (IPs visible). Press Connect, then Start driving.')}
 (function(){
  const n=$('mpn'),r=$('mpr'),b=$('mpgo'),t=$('mpt');
@@ -5328,10 +5336,11 @@ function mpConnect(){
  mpStart(k,k==='p'?'':$('mpr').value,$('mpn').value,MP.pub)}
 function mpLeave(msg){mpStop(true);mpLockOff();mpSync();mpStatus(msg||'Disconnected. You are driving alone.');mpBtn();mpHud()}
 async function mpStart(kind,room,name,n){
- if(typeof Peer==='undefined'){mpStatus('Could not load the online library (PeerJS). Check your internet or ad blocker.');return}
+ if(typeof Peer==='undefined'&&!(kind==='p'&&MP_WS_URL)){mpStatus('Could not load the online library (PeerJS). Check your internet or ad blocker.');return}
  if(kind==='r'){room=mpClean(room);if(!room){mpStatus('Type a room code first (letters and numbers).');return}mpLS('ed_mpr',room)}
  else{n=n||1;room='pub'+n}
  MP.name=mpName(String(name||'').trim()||MP.name);mpLS('ed_mpn',MP.name);$('mpn').value=MP.name;
+ if(kind==='p'&&MP_WS_URL){mpStartWS(n||1);return}
  mpStop(true);MP.kind=kind;MP.pub=n||1;MP.room=room;MP.on=true;mpBtn();
  if(kind==='p')mpLockOn('p');
  mpStatus('Connecting…');
@@ -5346,15 +5355,41 @@ async function mpStart(kind,room,name,n){
   mpBtn();mpHud()});
  pr.on('connection',c=>{
   if(c.metadata&&c.metadata.probe){c.on('open',()=>{c.send({t:'info',n:MP.conns.size+1});setTimeout(()=>c.close(),1500)});return}
-  if(MP.conns.size>=mpCap(MP.kind,MP.pub)-1){c.on('open',()=>{c.send({t:'full'});setTimeout(()=>c.close(),300)});return}
+  if(MP.locked||MP.kicked.has(c.peer)||MP.conns.size>=mpCap(MP.kind,MP.pub)-1){c.on('open',()=>{c.send({t:'full'});setTimeout(()=>c.close(),300)});return}
   c.on('open',()=>{MP.conns.set(c.peer,c);if(MP.kind==='r')c.send({t:'cfg',c:mpCfgRead()});mpHud()});
-  c.on('data',d=>{if(!d)return;if(d.t==='c'){mpChatIn(c.peer,d.m);return}if(d.t!=='s')return;d.id=c.peer;mpRecv(d)});
+  c.on('data',d=>{if(!d)return;if(d.t==='c'){mpChatIn(c.peer,d.m);return}if(d.t==='adm'){mpAdmIn(c.peer,d,true);return}if(d.t!=='s')return;d.id=c.peer;mpRecv(d)});
   const gone=()=>{if(MP.conns.get(c.peer)===c){MP.conns.delete(c.peer);mpDrop(c.peer);for(const o of MP.conns.values())if(o.open)o.send({t:'bye',id:c.peer});mpHud()}};
   c.on('close',gone);c.on('error',gone)});
  pr.on('error',e=>{if(seq!==MP.seq)return;
   if(e.type==='unavailable-id'){ /* that server already exists -> join it as a guest */
    try{pr.destroy()}catch(_){}MP.peer=null;mpJoin(hid,ice);return}
   mpLeave('Connection problem ('+e.type+'). Try again in a moment.')})}
+/* ---- public servers on Cloudflare: one WebSocket to the Room object, which is the hub (nobody hosts in a browser) ---- */
+function mpStartWS(n){
+ const keep=MP.retry;mpStop(true);MP.retry=keep;
+ MP.kind='p';MP.pub=n;MP.room='pub'+n;MP.on=true;MP.isHost=false;mpBtn();mpLockOn('p');mpStatus('Connecting…');
+ const seq=MP.seq;let opened=false,ws;
+ try{ws=MP.ws=new WebSocket(MP_WS_URL.replace(/\/$/,'').replace(/^http/,'ws')+'/ws/pub'+n+'?n='+encodeURIComponent(MP.name))}catch(_){mpLeave('Could not connect.');return}
+ const to=setTimeout(()=>{if(!opened){try{ws.close()}catch(_){}}},12000);
+ ws.onmessage=ev=>{
+  if(seq!==MP.seq||typeof ev.data!=='string'||ev.data.length>60000)return;
+  let d;try{d=JSON.parse(ev.data)}catch(_){return}if(!d||typeof d!=='object')return;
+  if(d.t==='hello'){opened=true;clearTimeout(to);MP.retry=0;MP.myId=String(d.id||'');if(d.own===true)MP.ownExp=Date.now()+864e5;
+   mpStatus('Connected: '+mpLabel()+'.');mpChatShow('','You joined '+mpLabel()+'. Click the chat box to talk.',1);flash('Online: '+mpLabel());mpBtn();mpHud()}
+  else if(d.t==='b'){if(Array.isArray(d.a))for(const e of d.a.slice(0,100))if(e&&typeof e==='object'&&e.id!==MP.myId)mpRecv(e)}
+  else if(d.t==='c'){if(typeof d.m==='string'&&!MP.muted.has(String(d.i||'')))mpChatShow(mpName(d.n),mpChatSan(d.m),0,String(d.i||''))}
+  else if(d.t==='bye')mpDrop(String(d.id||''));
+  else if(d.t==='say'&&typeof d.m==='string')mpAdmRun({a:'say',m:d.m},'');
+  else if(d.t==='lock')mpAdmRun({a:'lock',on:!!d.on},'');
+  else if(d.t==='auth'){mpAdm.un=d.ok===true;mpAdmNote(d.ok===true?'Unlocked.':'Refused: wrong password, or this is not your network.');mpAdmFill()}};
+ ws.onclose=ev=>{clearTimeout(to);if(seq!==MP.seq)return;
+  if(ev.code===4001){mpLeave('You were removed from the server by the owner.');return}
+  if(ev.code===4004){mpLeave('You are temporarily blocked from this server.');return}
+  if(ev.code===4002){MP.cnt[n-1]=MP.CAP[n-1];mpLeave('Server '+n+' is full or locked. Pick another one.');return}
+  if(MP.retry<6&&mpPubView()){MP.retry++;mpStatus('Connection lost, reconnecting…');[...MP.peers.keys()].forEach(mpDrop);
+   setTimeout(()=>{if(seq===MP.seq)mpStartWS(n)},800+Math.random()*1500)}
+  else mpLeave('Could not reach the server. Try again.')};
+ ws.onerror=()=>{}}
 function mpJoin(hid,ice){
  const seq=MP.seq,kind=MP.kind,n=MP.pub,pr=MP.peer=new Peer(undefined,ice);let opened=false;
  if(kind==='r')mpLockOn('g');
@@ -5368,8 +5403,8 @@ function mpJoin(hid,ice){
   const to=setTimeout(()=>{if(!opened)again('Server is slow, retrying…')},12000);
   c.on('open',()=>{opened=true;clearTimeout(to);MP.retry=0;mpStatus('Connected: '+mpLabel()+'.');mpHud();flash('Online: '+mpLabel());mpChatShow('','You joined '+mpLabel()+'. Click the chat box to talk.',1)});
   c.on('data',d=>{if(!d||seq!==MP.seq)return;
-   if(d.t==='bye')mpDrop(d.id);else if(d.t==='c'){if(typeof d.m==='string')mpChatShow(mpName(d.n),mpChatSan(d.m),0,String(d.i||''))}else if(d.t==='b'){if(Array.isArray(d.a))for(const e of d.a.slice(0,100))if(e&&typeof e==='object'&&e.id!==MP.myId)mpRecv(e)}
-   else if(d.t==='cfg'){if(MP.lock==='g')mpCfgApply(mpCfgSan(d.c))}
+   if(d.t==='bye')mpDrop(d.id);else if(d.t==='c'){if(typeof d.m==='string'&&!MP.muted.has(String(d.i||'')))mpChatShow(mpName(d.n),mpChatSan(d.m),0,String(d.i||''))}else if(d.t==='b'){if(Array.isArray(d.a))for(const e of d.a.slice(0,100))if(e&&typeof e==='object'&&e.id!==MP.myId)mpRecv(e)}
+   else if(d.t==='adm'){mpAdmIn('',d,false)}else if(d.t==='cfg'){if(MP.lock==='g')mpCfgApply(mpCfgSan(d.c))}
    else if(d.t==='full'){
     if(kind==='p'){MP.cnt[n-1]=MP.CAP[n-1];mpLeave('Server '+n+' is full. Pick another one.')}
     else mpLeave('Room is full (max '+MP.MAXR+' players).')}});
@@ -5379,11 +5414,11 @@ function mpJoin(hid,ice){
   if(e.type==='peer-unavailable'){again('Server just closed, retrying…');return}
   mpLeave('Connection problem ('+e.type+').')})}
 function mpStop(quiet){
- MP.seq++;MP.on=false;MP.isHost=false;MP.tok='';MP.ownExp=0;MP.hit=null;
+ try{if(MP.ws)MP.ws.close()}catch(_){}MP.ws=null;MP.seq++;MP.on=false;MP.isHost=false;MP.tok='';MP.ownExp=0;MP.hit=null;MP.muted=new Set();MP.kicked=new Set();MP.locked=false;MP.apw='';
  try{MP.conns.forEach(c=>c.close())}catch(_){}try{if(MP.hostConn)MP.hostConn.close()}catch(_){}try{if(MP.peer)MP.peer.destroy()}catch(_){}
  MP.conns.clear();MP.hostConn=null;MP.peer=null;[...MP.peers.keys()].forEach(mpDrop);
  mpBtn();mpHud()}
-function mpHud(){mpList();const e=$('mpl'),ch=$('mpc');if(ch)ch.style.display=MP.on?'block':'none';if(!MP.on){e.style.display='none';mpChatReset();return}
+function mpHud(){mpAdmUi();mpList();const e=$('mpl'),ch=$('mpc');if(ch)ch.style.display=MP.on?'block':'none';if(!MP.on){e.style.display='none';mpChatReset();return}
  const tg=id=>mpTags(id).map(t=>'<b style="color:'+t[1]+'">'+t[0]+'</b> ').join('');
  const a=['<b>'+mpLabel()+'</b>','• '+tg(MP.myId)+MP.name+' (you)'];
  let li=0;for(const [id,q] of MP.peers){if(li++<10)a.push('• '+tg(id)+(q.n||'Driver'))}if(li>10)a.push('+ '+(li-10)+' more');e.innerHTML=a.join('<br>');e.style.display='block'}
@@ -5393,7 +5428,7 @@ function mpTags(id){const o=[],p=MP.peers.get(id),now=Date.now();
  if(MP.kind==='r'&&id===MP_ID+MP.room)o.push(['[Host]','#ffd166']);
  return o}
 async function mpAsk(q){const r=await fetch(MP_RELAY_URL+(MP_RELAY_URL.includes('?')?'&':'?')+q,{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
-async function mpClaim(){if(!MP.on||!MP.myId||!mpHasRelay())return;const id=MP.myId,seq=MP.seq;
+async function mpClaim(){if(!MP.on||!MP.myId||!mpHasRelay()||MP.ws)return;const id=MP.myId,seq=MP.seq;
  try{const j=await mpAsk('claim='+encodeURIComponent(id));if(seq!==MP.seq||typeof j.tok!=='string')return;MP.tok=j.tok;MP.ownExp=+j.tok.split('.')[0];mpHud()}catch(_){}}
 async function mpVerify(id,p,tok){
  if(!mpHasRelay()||p.tok===tok||Date.now()-(p.ckAt||0)<20000)return;p.ckAt=Date.now();
@@ -5413,7 +5448,8 @@ function mpSend(dt){
  const L=car&&car.userData.dl;if(L){m.ep=L.ep;m.dl=L.a}
  if(MP.hit&&performance.now()-MP.hitT<1500)m.ht=MP.hit;
  if(MP.ownExp>Date.now())m.ow=MP.tok;
- if(MP.isHost){m.id=MP.myId;mpBatch(m)}
+ if(MP.ws){if(MP.ws.readyState===1)MP.ws.send(JSON.stringify(m))}
+ else if(MP.isHost){m.id=MP.myId;mpBatch(m)}
  else if(MP.hostConn&&MP.hostConn.open)MP.hostConn.send(m)}
 /* host: one packet per guest per tick. The 15 nearest players every tick (10/s), everyone else once a second (enough for the map dots) */
 function mpBatch(me){
@@ -5437,6 +5473,7 @@ function mpRecv(m){
  p.mx=m.mx;p.my=m.my;p.h=m.h;p.v=m.v;p.ty=m.y;p.w=m.w;p.rt=performance.now();
  p.px=m.px;p.py=m.py;p.pz=m.pz;p.ph=m.ph;p.ep=m.ep|0;p.dl=m.dl;
  if(m.ow)mpVerify(m.id,p,m.ow);
+ if(MP.ws&&m.so===1){if(!(p.ownExp>Date.now()))setTimeout(mpHud,0);p.ownExp=Date.now()+15000}
  const h=m.ht;if(Array.isArray(h)&&h[1]===MP.myId&&h[0]!==p.hs){p.hs=h[0];mpGotHit(p,+h[2],+h[3],+h[4])}}
 /* someone says they rammed us: react too, unless our own screen already registered that crash */
 function mpGotHit(p,nx,nz,imp){
@@ -5550,7 +5587,7 @@ function mpChatShow(name,text,sys,id){
 function mpChatReset(){const l=$('mpcl');if(l)l.textContent='';MP.cr=new Map();mpChatClose()}
 /* host: check, rate-limit (1 message per 0.8 s per player), then send to everybody */
 function mpChatIn(id,raw){
- const t=mpChatSan(raw);if(!t)return;
+ const t=mpChatSan(raw);if(!t||MP.muted.has(id))return;
  const now=performance.now(),last=MP.cr.get(id)||0;if(now-last<800)return;MP.cr.set(id,now);
  let name;if(id===MP.myId)name=MP.name;else{const p=MP.peers.get(id);if(!p)return;name=p.n}
  name=mpName(name);const m={t:'c',n:name,m:mpBad(t),i:id};
@@ -5558,6 +5595,7 @@ function mpChatIn(id,raw){
  mpChatShow(name,t,0,id)}
 function mpChatSend(text){
  const t=mpChatSan(text);if(!t||!MP.on)return;
+ if(MP.ws){if(MP.ws.readyState===1)MP.ws.send(JSON.stringify({t:'c',m:t}));return}
  if(MP.isHost)mpChatIn(MP.myId,t);else if(MP.hostConn&&MP.hostConn.open)MP.hostConn.send({t:'c',m:t})}
 function mpChatOpen(){if(MP.on&&started)$('mpci').focus()}
 function mpChatClose(){const b=$('mpc');if(!b)return;b.classList.remove('open');const i=$('mpci');i.value='';i.blur()}
@@ -5576,6 +5614,95 @@ function mpChatClose(){const b=$('mpc');if(!b)return;b.classList.remove('open');
   if((e.code!=='Enter'&&e.code!=='NumpadEnter')||e.repeat||!started||!MP.on||menuOpen||mapOpen||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
   if((typeof DL!=='undefined'&&DL)||(typeof POL!=='undefined'&&POL.st===2))return;
   e.preventDefault();mpChatOpen()})})();
+/* ---- owner admin panel ----
+   Safety: the panel button only appears after your relay Worker has confirmed you as the owner (your network), and you must also type
+   the OWNER_PASS password. Every action is signed by the Worker for 60 seconds. Other players (and the host) check that signature with the
+   Worker themselves, so a copied, edited or console-opened panel does nothing for anybody else. The password is never stored. */
+const mpAdm={box:null,btn:null,open:false,un:false,note:null,list:null,lk:null,ct:null,lockBtn:null};
+const mpE=(t,s,x)=>{const e=document.createElement(t);if(s)e.style.cssText=s;if(x!=null)e.textContent=x;return e};
+const mpB=(x,f)=>{const b=mpE('button','padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;font:600 12px system-ui,sans-serif;cursor:pointer',x);b.type='button';b.onclick=f;return b};
+const mpI=(ph,type)=>{const i=mpE('input','flex:1;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font:13px system-ui,sans-serif');i.placeholder=ph;i.type=type||'text';i.autocomplete='off';i.maxLength=120;
+ i.addEventListener('keydown',e=>e.stopPropagation());i.addEventListener('focus',()=>{try{for(const q in keys)keys[q]=0}catch(_){}});return i};
+function mpAdmNote(t){if(mpAdm.note)mpAdm.note.textContent=t}
+async function mpAdmSign(cmd){
+ const c=JSON.stringify(Object.assign({n:Math.random().toString(36).slice(2,10)},cmd));
+ const j=await mpAsk('acmd='+encodeURIComponent(c)+'&pw='+encodeURIComponent(MP.apw));
+ if(typeof j.sig!=='string')throw 0;return{c:c,s:j.sig}}
+/* owner: sign a command with the Worker, run it here, send it to the host (or to everybody if you are the host) */
+async function mpAdmDo(cmd){
+ if(MP.ws){if(!mpAdm.un){mpAdmNote('Unlock first.');return}
+  if(MP.ws.readyState===1){MP.ws.send(JSON.stringify({t:'adm',c:cmd}));mpAdmRun(cmd,MP.myId);mpAdmNote('Done.')}
+  mpAdmFill();return}
+ if(!MP.on||MP.ownExp<=Date.now()||!MP.apw){mpAdmNote('Unlock first.');return}
+ try{const m=await mpAdmSign(cmd);m.t='adm';
+  mpAdmRun(cmd,MP.myId);
+  if(MP.isHost){for(const c of MP.conns.values())if(c.open)c.send(m)}
+  else if(MP.hostConn&&MP.hostConn.open)MP.hostConn.send(m);
+  mpAdmNote('Done.')}catch(_){mpAdmNote('Refused: wrong password, or this is not your network.')}
+ mpAdmFill()}
+/* everyone else: only believe a command if the Worker confirms its signature */
+async function mpAdmIn(from,d,atHost){
+ if(!d||typeof d.c!=='string'||typeof d.s!=='string'||d.c.length>300||!/^\d{10,16}\.[0-9a-f]{64}$/.test(d.s)||MP.seen.has(d.s))return;
+ const now=performance.now();
+ if(atHost){if(now-(MP.ar.get(from)||0)<700)return;MP.ar.set(from,now)}else{if(now-MP.al<300)return;MP.al=now}
+ MP.seen.add(d.s);if(MP.seen.size>200)MP.seen.delete(MP.seen.values().next().value);
+ const seq=MP.seq;
+ try{const j=await mpAsk('vcmd='+encodeURIComponent(d.c)+'&sig='+encodeURIComponent(d.s));
+  if(seq!==MP.seq||j.ok!==true)return;
+  const c=JSON.parse(d.c);
+  if(atHost){for(const [id,q] of MP.conns)if(id!==from&&q.open)q.send({t:'adm',c:d.c,s:d.s})} /* relay only what the Worker confirmed */
+  mpAdmRun(c,from)}catch(_){}}
+function mpAdmRun(c,from){
+ if(!c||typeof c!=='object')return;
+ const id=typeof c.id==='string'?c.id.slice(0,64):'';
+ if(c.a==='say'&&typeof c.m==='string'){const m=mpChatSan(c.m);if(m){mpChatShow('','📢 [Owner] '+m,1);flash('📢 '+m.slice(0,80))}}
+ else if(c.a==='kick'&&id&&id!==from){
+  if(id===MP.myId){mpLeave('You were removed from the server by the owner.');return}
+  if(MP.isHost){MP.kicked.add(id);const cc=MP.conns.get(id);
+   if(cc){MP.conns.delete(id);for(const o of MP.conns.values())if(o.open)o.send({t:'bye',id});setTimeout(()=>{try{cc.close()}catch(_){}},400)}}
+  mpDrop(id);mpChatShow('','The owner removed a player.',1)}
+ else if(c.a==='mute'&&id&&id!==from){
+  if(c.on){MP.muted.add(id);if(id===MP.myId)mpChatShow('','The owner muted you.',1)}else MP.muted.delete(id)}
+ else if(c.a==='lock'){MP.locked=!!c.on;mpChatShow('',MP.locked?'The owner locked the server: no new players can join.':'The owner unlocked the server.',1)}
+ mpAdmFill()}
+function mpAdmUi(){
+ const owner=!!(MP.on&&MP.ownExp>Date.now());
+ if(!owner){MP.apw='';mpAdm.un=false;mpAdm.open=false;if(mpAdm.box)mpAdm.box.style.display='none';if(mpAdm.btn)mpAdm.btn.style.display='none';return}
+ if(!mpAdm.btn)mpAdmBuild();
+ mpAdm.btn.style.display='block';
+ if(mpAdm.open){mpAdm.box.style.display='flex';mpAdmFill()}}
+function mpAdmFill(){
+ if(!mpAdm.list)return;
+ mpAdm.lk.style.display=mpAdm.un?'none':'flex';mpAdm.ct.style.display=mpAdm.un?'flex':'none';
+ mpAdm.lockBtn.textContent=MP.locked?'🔓 Unlock server (allow new players)':'🔒 Lock server (no new players)';
+ const L=mpAdm.list;L.textContent='';if(!mpAdm.un)return;
+ let n=0;
+ for(const [id,p] of MP.peers){n++;
+  const r=mpE('div','display:flex;gap:6px;align-items:center'),nm=mpE('span','flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap',p.n||'Driver');
+  const mu=MP.muted.has(id);
+  r.append(nm,mpB(mu?'Unmute':'Mute',()=>mpAdmDo({a:'mute',id:id,on:!mu})),mpB('Kick',()=>{if(confirm('Remove '+(p.n||'this player')+'?'))mpAdmDo({a:'kick',id:id})}));
+  L.appendChild(r)}
+ if(!n)L.appendChild(mpE('div','opacity:.7','Nobody else is here.'))}
+function mpAdmBuild(){
+ const btn=mpAdm.btn=mpE('button','position:fixed;right:16px;top:40%;z-index:9;display:none;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(14,22,32,.7);color:#ff6b6b;font:700 13px system-ui,sans-serif;cursor:pointer','🛡 Admin');btn.type='button';
+ const box=mpAdm.box=mpE('div','position:fixed;right:16px;top:calc(40% + 44px);width:min(300px,88vw);max-height:50vh;overflow:auto;z-index:9;display:none;flex-direction:column;gap:8px;font:13px system-ui,sans-serif;color:#fff');box.className='p';
+ const hd=mpE('div','display:flex;justify-content:space-between;align-items:center'),ti=mpE('b','color:#ff6b6b','Owner admin');
+ hd.append(ti,mpB('✕',()=>{mpAdm.open=false;box.style.display='none'}));
+ const lk=mpAdm.lk=mpE('div','display:flex;gap:6px'),pw=mpI('Admin password','password');
+ lk.append(pw,mpB('Unlock',async()=>{const v=pw.value;pw.value='';if(!v)return;
+  if(MP.ws){if(MP.ws.readyState===1)MP.ws.send(JSON.stringify({t:'auth',pw:v}));mpAdmNote('Checking…');return}
+  MP.apw=v;mpAdmNote('Checking…');
+  try{await mpAdmSign({a:'ping'});mpAdm.un=true;mpAdmNote('Unlocked.')}catch(_){MP.apw='';mpAdmNote('Refused: wrong password, or this is not your network.')}mpAdmFill()}));
+ const ct=mpAdm.ct=mpE('div','display:none;flex-direction:column;gap:8px'),sy=mpE('div','display:flex;gap:6px'),si=mpI('Announcement to everyone');
+ const send=()=>{const t=mpChatSan(si.value);si.value='';if(t)mpAdmDo({a:'say',m:t})};
+ si.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send()}});sy.append(si,mpB('Send',send));
+ const lb=mpAdm.lockBtn=mpB('',()=>mpAdmDo({a:'lock',on:!MP.locked}));lb.style.textAlign='left';
+ const ls=mpAdm.list=mpE('div','display:flex;flex-direction:column;gap:6px');
+ ct.append(sy,lb,mpE('b','margin-top:2px','Players'),ls);
+ const nt=mpAdm.note=mpE('div','opacity:.75;font-size:12px','');
+ box.append(hd,lk,ct,nt);
+ btn.onclick=()=>{mpAdm.open=!mpAdm.open;box.style.display=mpAdm.open?'flex':'none';mpAdmFill()};
+ document.body.append(btn,box)}
 /* ---- players on the minimap and big map ---- */
 const mpLL=p=>[p.mx/R*180/Math.PI,Math.atan(Math.sinh(p.my/R))*180/Math.PI];
 function mpDotsClear(p){if(p.dot){p.dot.remove();p.dot=null}if(p.mk){p.mk.remove();p.mk=null}}
