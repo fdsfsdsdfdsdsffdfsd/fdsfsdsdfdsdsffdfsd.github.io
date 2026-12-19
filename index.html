@@ -521,7 +521,7 @@ u.sun.value.z=si;go(FN,null)},
 run=f=>{size();ren.setRenderTarget(rt);ren.clear();f();ren.setRenderTarget(null);post()};
 addEventListener('keydown',e=>{if(e.key==='F8'){o.off=!o.off;e.preventDefault()}});
 o.on=true;
-o.render=f=>{if(!o.on||o.off||(typeof QL!=='undefined'&&QL===0))return f();
+o.render=f=>{if(!o.on||o.off||(typeof QL!=='undefined'&&(QL===0||(window.IS_TOUCH&&OPT))))return f();
 try{run(f);if(!o.v){o.v=1;const bad=[BR,BL,FN].some(m=>{const p=ren.properties.get(m).currentProgram;return !p||gl.getProgramParameter(p.program,gl.LINK_STATUS)===false});
 if(bad){o.on=false;ren.setRenderTarget(null);f()}else{ren.domElement.style.filter='';const e=document.getElementById('edvg');if(e)e.remove()}}}
 catch(e){o.on=false;ren.setRenderTarget(null);console.warn('FX disabled',e);f()}};
@@ -4159,8 +4159,8 @@ const DRSX=()=>devicePixelRatio>=1.5?1:1.3;
 function applyPR(){ren.setPixelRatio(OPT?Math.min(devicePixelRatio,2)*DRS:[.7,Math.min(devicePixelRatio,1.25),Math.min(devicePixelRatio,2)][QL])}
 /* Optimized: adaptive resolution keeps the frame rate near 60 on weak GPUs; everything else stays on */
 function drsTick(rd){if(!OPT||rd>.25||rd<=0)return;drsA+=rd;drsN++;if(drsA<.8)return;const ms=drsA/drsN*1000;drsA=drsN=0;
- const now=performance.now(),l=drsTick._l||0;if(now-l<4000)return;let n=DRS;
- if(ms>20&&DRS>.8)n=Math.max(.8,Math.round((DRS-.1)*10)/10);
+ const now=performance.now(),l=drsTick._l||0;if(now-l<2500)return;let n=DRS;const FL=.8;
+ if(ms>20&&DRS>FL)n=Math.max(FL,Math.round((DRS-.1)*10)/10);
  else if(ms<12.5&&DRS<1&&now-l>15000)n=Math.min(1,Math.round((DRS+.1)*10)/10);
  if(n!==DRS){DRS=n;drsTick._l=now;applyPR()}}
 function setQ(l,opt){QL=l;OPT=!!opt&&l>0;DRS=1;drsA=drsN=drsG=0;applyPR();resize();
@@ -4168,7 +4168,7 @@ function setQ(l,opt){QL=l;OPT=!!opt&&l>0;DRS=1;drsA=drsN=drsG=0;applyPR();resize
  ren.shadowMap.autoUpdate=false;try{casterSync()}catch(_){}ren.shadowMap.needsUpdate=true;
  {const sc=sun.shadow.camera,e=window.IS_TOUCH?100:OPT?135:150;if(sc.right!==e){Object.assign(sc,{left:-e,right:e,top:e,bottom:-e});sc.updateProjectionMatrix()}}
  if(typeof mini!=='undefined'&&mini&&mini.setPixelRatio){try{mini.setPixelRatio(window.IS_TOUCH?.6:Math.min(devicePixelRatio,1))}catch(_){}}
- const sz=l===0?1024:(l>=2&&!OPT)?4096:2048;if(sun.shadow.mapSize.x!==sz){sun.shadow.mapSize.set(sz,sz);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
+ const sz=l===0?1024:(l>=2&&!OPT&&!window.IS_TOUCH)?4096:2048;if(sun.shadow.mapSize.x!==sz){sun.shadow.mapSize.set(sz,sz);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
  sun.castShadow=l>0;$('mini').style.display=l===0?'none':'block'}
 function applyGq(){const gv=$('gq').value;QAUTO=gv==='a';try{localStorage.setItem('ed_gq',gv)}catch(_){}
  if(gv==='o')setQ(1,true);else setQ(QAUTO?1:+gv)}
@@ -4678,7 +4678,7 @@ function gasIco(g,cx,cy){
 /* ---------- loop ---------- */
 let last=performance.now(),hudT=0,retryT=0;
 function frame(t){
- requestAnimationFrame(frame);
+ requestAnimationFrame(frame);const _u0=performance.now();
  if(mapOpen||menuOpen||PASS.open){last=t;return}
  const rawDt=(t-last)/1000,dt=Math.min(.05,rawDt);last=t;drsTick(rawDt);autoQ(dt);wxTick(dt,t);TWND.value=t*.001;try{v69Tick(dt,t)}catch(_){}GSTYU.value=style===0?1:0;
  const gasK=fuel>0&&(keys.KeyW||keys.ArrowUp),brkK=keys.KeyS||keys.ArrowDown,thr=GM?((gasK&&gear!==0)?1:0)-(brkK?.6:0):(gasK?1:0)-(brkK?.6:0),
@@ -4748,7 +4748,7 @@ function frame(t){
  {_SR.crossVectors(_UPV,SUN).normalize();_SU.crossVectors(SUN,_SR).normalize();const sc=sun.shadow.camera,ts=(sc.right-sc.left)/sun.shadow.mapSize.x,a=st.x*_SR.x+st.y*_SR.y+st.z*_SR.z,b2=st.x*_SU.x+st.y*_SU.y+st.z*_SU.z,da=Math.round(a/ts)*ts-a,db=Math.round(b2/ts)*ts-b2,tx=st.x+_SR.x*da+_SU.x*db,ty=st.y+_SR.y*da+_SU.y*db,tz=st.z+_SR.z*da+_SU.z*db;sun.position.set(tx+SUN.x*400,ty+SUN.y*400,tz+SUN.z*400);sun.target.position.set(tx,ty,tz)}skyM.position.copy(cam.position);skyO.position.copy(cam.position);skyS.position.copy(cam.position);WN.offset.x+=dt*.02;WN.offset.y+=dt*.012;
  cam.fov=EDP.fov+(EDP.rm?0:Math.min(40,Math.abs(st.v)*.25));cam.near=walk.on?.25:camMode===1?.8:camMode===0?1.5:3;/* v60: bigger near plane = far better depth precision, stops road layers / terrain z-fighting at distance */cam.updateProjectionMatrix();
  {const nf=.15+.85*(1-dayF);if(ckAmb){ckAmb.intensity=.3+.55*dayF;dl.intensity=.15+.55*dayF}for(const m of STRIPS)m.color.copy(LC(ACC)).multiplyScalar(nf)}
- fxTick(dt,t);updCuts();ren.clear();if(++shN%(OPT&&DRS<=.9?3:2)===0)ren.shadowMap.needsUpdate=true;FX.render(()=>{ren.render(scene,cam);if(camMode===1&&!walk.on){ren.clearDepth();ren.render(ckS,ckC)}})
+ window.UPDMS=(window.UPDMS||0)+performance.now()-_u0;fxTick(dt,t);updCuts();ren.clear();if(++shN%(Math.abs(st.v)<1.5&&!walk.on?6:OPT?(DRS<=.9?4:3):window.IS_TOUCH?3:2)===0)ren.shadowMap.needsUpdate=true;FX.render(()=>{ren.render(scene,cam);if(camMode===1&&!walk.on){ren.clearDepth();ren.render(ckS,ckC)}})
  if(t-hudT>(OPT?200:120)){hudT=t;if(OPT)casterSync();if(GM)$('gb').classList.toggle('o',RPM>.88);
   const lat=Math.atan(Math.sinh(pmy()/R))*180/Math.PI;let lon=pmx()/R*180/Math.PI;lon=((lon+540)%360)-180;
   let ready=0;chunks.forEach(c=>{if(c.mesh)ready++});
@@ -6465,7 +6465,7 @@ var PT=0,PZ=0,TAB='g',FROM='t',NS=0,LM=null,QQ=0;
 try{navigator.keyboard.getLayoutMap().then(function(m){LM=m})}catch(_){}
 var kl=function(c){var k=LM&&LM.get(c);return k?k.toUpperCase():c==='Space'?'Space':c.replace(/^Key|^Digit/,'').replace(/(Left|Right)$/,function(m){return ' '+m[0]})};
 var cin=function(){try{return !!cine}catch(_){return false}},mpOn=function(){try{return !!MP.on}catch(_){return false}};
-var SCH=[['g','lang','s','Language',[['en','English'],['es','Español'],['de','Deutsch'],['fr','Français']]],['g','gm','x','Transmission'],['g','units','s','Units',[['auto','Automatic (by country)'],['kmh','km/h'],['mph','mph']]],['g','sens','r','Mouse sensitivity',.2,3,.1],['g','fov','r','Field of view',50,100,1],['g','inv','c','Invert mouse look (Y)'],['g','ap','c','Pause when the window loses focus'],['g','as','c','Autosave every 30 s'],['a','cb','s','Colour-blind palette',[['off','Off'],['deut','Red-green (deuteranopia)'],['prot','Red-green (protanopia)'],['trit','Blue-yellow (tritanopia)']]],['a','ts','s','Text size',[['1','Normal'],['1.25','Large'],['1.5','Extra large']]],['a','hc','c','High-contrast panels'],['a','rm','c','Reduce motion (no shake or speed zoom)'],['q','gp','x','Preset',[['a','Auto'],['0','Low'],['1','Medium'],['2','High'],['o','Optimized'],['c','Custom']]],['q','gb','x','Base quality',[['0','Low'],['1','Medium'],['2','High'],['o','Optimized']]],['q','gres','r','Render resolution',50,120,5],['q','gdd','s','Draw distance',[['2','Short'],['3','Normal'],['4','Far']]],['q','gsh','s','Shadows',[['0','Off'],['1024','Low'],['2048','Medium'],['4096','High']]],['q','gfx','c','Post-processing effects'],['q','gbr','r','Brightness',70,140,5],['q','fps','c','Show FPS counter'],['q','pvw','c','Graphics preset preview'],['m','tgy','c','Gyro steering (tilt like a wheel)'],['m','tsn','r','Gyro sensitivity',50,200,10],['m','tcal','b','Calibrate gyro','Calibrate'],['m','hap','c','Haptic feedback'],['m','tled','b','Touch control layout','Edit layout'],['m','tres','b','Reset touch layout','Reset']];
+var SCH=[['g','lang','s','Language',[['en','English'],['es','Español'],['de','Deutsch'],['fr','Français']]],['g','gm','x','Transmission'],['g','units','s','Units',[['auto','Automatic (by country)'],['kmh','km/h'],['mph','mph']]],['g','sens','r','Mouse sensitivity',.2,3,.1],['g','fov','r','Field of view',50,100,1],['g','inv','c','Invert mouse look (Y)'],['g','ap','c','Pause when the window loses focus'],['g','as','c','Autosave every 30 s'],['a','cb','s','Colour-blind palette',[['off','Off'],['deut','Red-green (deuteranopia)'],['prot','Red-green (protanopia)'],['trit','Blue-yellow (tritanopia)']]],['a','ts','s','Text size',[['1','Normal'],['1.25','Large'],['1.5','Extra large']]],['a','hc','c','High-contrast panels'],['a','rm','c','Reduce motion (no shake or speed zoom)'],['q','gp','x','Preset',[['a','Auto'],['0','Low'],['1','Medium'],['2','High'],['o','Optimized'],['c','Custom']]],['q','gb','x','Base quality',[['0','Low'],['1','Medium'],['2','High'],['o','Optimized']]],['q','gres','r','Render resolution',50,120,5],['q','gdd','s','Draw distance',[['2','Short'],['3','Normal'],['4','Far']]],['q','gsh','s','Shadows',[['0','Off'],['1024','Low'],['2048','Medium'],['4096','High']]],['q','gfx','c','Post-processing effects'],['q','gbr','r','Brightness',70,140,5],['q','fps','c','Show FPS counter'],['q','pvw','c','Graphics preset preview'],['m','tgy','c','Gyro steering (tilt like a wheel)'],['m','tsn','r','Gyro sensitivity',50,200,10],['m','tcal','b','Calibrate gyro','Calibrate'],['m','hap','c','Haptic feedback'],['m','htest','b','Test vibration','Test'],['m','tled','b','Touch control layout','Edit layout'],['m','tres','b','Reset touch layout','Reset']];
 var fmt=function(k,v){return k==='sens'?(+v).toFixed(1)+'×':k==='fov'?v+'°':v+'%'};
 window.edRender=function(anim){var h='',cp=edCapId();
  if(TAB==='c')h+='<div class="edn">'+t(EN[37])+'</div>'+A.map(function(a){return '<div class="edr"><span>'+t(a[1])+'</span><button class="kb'+(cp===a[0]?' cap':'')+'" data-a="bind" data-v="'+a[0]+'">'+(cp===a[0]?t(EN[35]):kl(E.bind[a[0]]||a[2]))+'</button></div>'}).join('')+'<button class="edb" style="margin-top:12px" data-a="rst">'+t(EN[36])+'</button>';
@@ -6678,12 +6678,13 @@ var cp0=crashP;crashP=function(){var r=cp0.apply(this,arguments);if(r>2.5)HAP(Ma
 var rp0=repairCar;repairCar=function(){var r=rp0.apply(this,arguments);HAP([20,40,20]);return r};
 
 /* ---------- FPS counter ---------- */
+ren.info.autoReset=false;var RC={ms:0},rr0=ren.render;ren.render=function(){var t=performance.now(),r=rr0.apply(this,arguments);RC.ms+=performance.now()-t;return r};
 var fc=$('fpsc'),fr=0,t0=performance.now(),lt=t0,mx=0;
 function fl(t){requestAnimationFrame(fl);var d=t-lt;lt=t;if(d>0&&d<500){fr++;if(d>mx)mx=d}
  if(touch&&GY.on){var gi=$('tgy');if(gi&&gi.firstElementChild)gi.firstElementChild.style.transform='rotate('+(GY.v*50)+'deg)'}
- if(t-t0<500)return;var f=fr*1000/(t-t0),on=!!(E.fps&&started&&!menuOpen);fr=0;t0=t;
+ if(t-t0<500)return;var f=fr*1000/(t-t0),on=!!(E.fps&&started&&!menuOpen);var nfr=fr||1;fr=0;t0=t;
  R.classList.toggle('fpson',on);if(on){var c=f>=50?CB.ok:f>=30?CB.warn:CB.bad;
-  fc.innerHTML='<b style="color:'+c+'">'+Math.round(f)+' FPS</b><small>worst '+Math.round(mx)+' ms · '+(OPT?'Opt '+Math.round(DRS*100)+'%':['Low','Med','High'][QL])+'</small>'}mx=0}
+  fc.innerHTML='<b style="color:'+c+'">'+Math.round(f)+' FPS</b><small>worst '+Math.round(mx)+' ms · '+(OPT?'Opt '+Math.round(DRS*100)+'%':['Low','Med','High'][QL])+' · '+Math.round(ren.info.render.calls/nfr)+' calls · '+Math.round(ren.info.render.triangles/nfr/1000)+'k tris · render CPU '+(RC.ms/nfr).toFixed(1)+' ms · JS update '+((window.UPDMS||0)/nfr).toFixed(1)+' ms</small>'}mx=0;ren.info.reset();RC.ms=0;window.UPDMS=0}
 requestAnimationFrame(fl);
 
 /* ---------- graphics preset preview ---------- */
@@ -6716,6 +6717,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  if(a.dataset.xpv){PK=PK===a.dataset.xpv?null:a.dataset.xpv;card()}
  else if(a.dataset.xpa){var s=document.querySelector('select[data-x="gp"]');PK=null;if(s){s.value=a.dataset.xpa;s.dispatchEvent(new Event('input',{bubbles:true}))}}
  else if(a.dataset.xb==='tcal'){GY.cal=GY.raw;HAP(15);GY.msg='Centred. Straight wheel = this position.';window.edRender()}
+ else if(a.dataset.xb==='htest'){var vr='this browser has no vibration support';try{if(navigator.vibrate)vr=navigator.vibrate([250,120,250])?'sent - you should feel two buzzes':'BLOCKED by the browser (tap the screen once more and retry)'}catch(_){vr='error'}
+  GY.msg='Vibration test: '+vr+(location.protocol==='file:'?'. (opened as a local file)':'')+(window.top!==window?'. This page is inside a frame - open it directly in Chrome':'')+(!E.hap?'. Note: Haptic feedback is switched OFF above':'')+'.';window.edRender()}
  else if(a.dataset.xb==='tled'&&window.XLAY)XLAY.open();else if(a.dataset.xb==='tres'&&window.XLAY){XLAY.reset();HAP(15)}});
 document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.k;if(k==='tgy'){GY.msg='';E.tgy?gyOn():gyOff()}});
 
@@ -6797,5 +6800,66 @@ html.touch .p{background-color:rgba(18,24,32,.74)!important}
 #fpsc{background-color:rgba(22,32,48,.72)!important}
 html.touch #tc .tb{background-color:rgba(22,32,48,.58)}
 </style>
+<script id="edtile">/* ===== perf v6: split big per-cell meshes into spatial tiles, so frustum culling works for the camera AND the shadow pass =====
+   Each map cell used to be a few huge meshes (about 1.7 km wide), so every frame the GPU processed whole cells, and the shadow pass
+   (which only needs ~270 m around the car) re-drew them completely. Tiles keep identical vertices, so the picture does not change. */
+(function(){
+ if(typeof placeCell!=='function'||typeof cells==='undefined')return;
+ const MINT=5000,MINI=150,TQ=[];
+ const tsz=()=>(window.IS_TOUCH?520:440)/k;
+ const NGS=()=>{const s=new Set();try{for(const n of NGL)if(n.mesh)s.add(n.mesh)}catch(_){}return s};
+ function tilesOf(m){
+  const g=m.geometry;if(!g||Array.isArray(m.material)||m.frustumCulled===false||(m.material&&m.material.transparent))return null;
+  const pos=g.attributes&&g.attributes.position;if(!pos||pos.isInterleavedBufferAttribute)return null;
+  if(g.groups&&g.groups.length>1)return null;if(g.morphAttributes&&Object.keys(g.morphAttributes).length)return null;
+  const names=Object.keys(g.attributes);for(const n of names){const a=g.attributes[n];if(a.isInterleavedBufferAttribute||a.isInstancedBufferAttribute)return null}
+  const idx=g.index,nT=((idx?idx.count:pos.count)/3)|0;if(nT<MINT)return null;
+  const ts=tsz(),P=pos.array,I=idx?idx.array:null,grp=new Map();
+  for(let t=0;t<nT;t++){const a=I?I[t*3]:t*3,b=I?I[t*3+1]:t*3+1,c=I?I[t*3+2]:t*3+2;
+   const x=(P[a*3]+P[b*3]+P[c*3])/3,z=(P[a*3+2]+P[b*3+2]+P[c*3+2])/3,key=(Math.floor(x/ts)+2048)*4096+Math.floor(z/ts)+2048;
+   let l=grp.get(key);if(!l)grp.set(key,l=[]);l.push(t)}
+  if(grp.size<2)return null;
+  const nv=pos.count,stamp=new Int32Array(nv).fill(-1),remap=new Int32Array(nv),out=[];let tid=0;
+  for(const l of grp.values()){
+   const ni=new Uint32Array(l.length*3),vs=[];let n=0;
+   for(let q=0;q<l.length;q++){const t=l[q];for(let j=0;j<3;j++){const o=I?I[t*3+j]:t*3+j;if(stamp[o]!==tid){stamp[o]=tid;remap[o]=n++;vs.push(o)}ni[q*3+j]=remap[o]}}
+   const ng=new THREE.BufferGeometry();
+   for(const nm of names){const a=g.attributes[nm],s=a.itemSize,arr=new a.array.constructor(n*s);
+    for(let j=0;j<n;j++){const o=vs[j]*s;for(let e=0;e<s;e++)arr[j*s+e]=a.array[o+e]}
+    ng.setAttribute(nm,new THREE.BufferAttribute(arr,s,a.normalized))}
+   ng.setIndex(new THREE.BufferAttribute(n>65535?ni:new Uint16Array(ni),1));
+   ng.computeBoundingSphere();ng.boundingSphere.radius+=6/k;
+   const t=new THREE.Mesh(ng,m.material);out.push(t);tid++}
+  return out}
+ function instOf(m){
+  const n=m.count,g=m.geometry;if(n<MINI||(m.material&&m.material.transparent))return null;
+  if(!g.boundingSphere)g.computeBoundingSphere();const ia=m.instanceMatrix.array,ic=m.instanceColor?m.instanceColor.array:null,ts=tsz(),grp=new Map();
+  for(let i=0;i<n;i++){const key=(Math.floor(ia[i*16+12]/ts)+2048)*4096+Math.floor(ia[i*16+14]/ts)+2048;let l=grp.get(key);if(!l)grp.set(key,l=[]);l.push(i)}
+  if(grp.size<2)return null;
+  const gr=g.boundingSphere.radius,out=[];
+  for(const l of grp.values()){
+   const g2=new THREE.BufferGeometry();g2.index=g.index;for(const nm in g.attributes)g2.setAttribute(nm,g.attributes[nm]);
+   const t=new THREE.InstancedMesh(g2,m.material,l.length);let mx=1e9,my=1e9,mz=1e9,Mx=-1e9,My=-1e9,Mz=-1e9,ms=0;
+   if(ic)t.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(l.length*3),3);
+   for(let j=0;j<l.length;j++){const o=l[j]*16;t.instanceMatrix.array.set(ia.subarray(o,o+16),j*16);if(ic)t.instanceColor.array.set(ic.subarray(l[j]*3,l[j]*3+3),j*3);
+    const x=ia[o+12],y=ia[o+13],z=ia[o+14];if(x<mx)mx=x;if(x>Mx)Mx=x;if(y<my)my=y;if(y>My)My=y;if(z<mz)mz=z;if(z>Mz)Mz=z;
+    const s=Math.max(Math.hypot(ia[o],ia[o+1],ia[o+2]),Math.hypot(ia[o+4],ia[o+5],ia[o+6]),Math.hypot(ia[o+8],ia[o+9],ia[o+10]));if(s>ms)ms=s}
+   g2.boundingSphere=new THREE.Sphere(new THREE.Vector3((mx+Mx)/2,(my+My)/2,(mz+Mz)/2),Math.hypot(Mx-mx,My-my,Mz-mz)/2+gr*ms+2/k);
+   t.userData.sh=1;t.dispose=function(){THREE.InstancedMesh.prototype.dispose.call(this);g2.dispose()};out.push(t)}
+  return out}
+ function job(c,m){
+  if(!c.alive||!c.meshes)return;const at=c.meshes.indexOf(m);if(at<0||!m.visible||(c.tlm&&c.tlm.indexOf(m)>=0)||NGS().has(m))return;
+  const r=m.isInstancedMesh?instOf(m):(m.isMesh?tilesOf(m):null);if(!r)return;
+  for(const t of r){t.castShadow=m.castShadow;t.receiveShadow=m.receiveShadow;t.renderOrder=m.renderOrder;t.userData=Object.assign({},m.userData,{tiled:1});
+   t.position.copy(m.position);t.scale.copy(m.scale);scene.add(t);if(m.isInstancedMesh){t.frustumCulled=true;t.userData.sh=1}}
+  scene.remove(m);if(m.isInstancedMesh){m.dispose()}else{m.geometry.dispose()}
+  c.meshes.splice(at,1,...r)}
+ const pl0=placeCell;
+ placeCell=function(c){pl0(c);try{for(const m of c.meshes)if(!m.userData.tiled&&!m.userData.tq&&(m.isMesh)){m.userData.tq=1;TQ.push([c,m])}}catch(_){}};
+ (function pump(){requestAnimationFrame(pump);if(!TQ.length)return;const t0=performance.now();
+  while(TQ.length&&performance.now()-t0<4){const[c,m]=TQ.shift();try{job(c,m)}catch(e){console.warn('tile',e)}}})();
+ window.__tileQ=()=>TQ.length;
+})();
+</script>
 </body>
 </html>
