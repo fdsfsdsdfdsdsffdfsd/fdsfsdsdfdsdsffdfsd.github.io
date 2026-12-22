@@ -4772,20 +4772,24 @@ function smN(ge,crease){
    const l=Math.hypot(x,y,z)||1,q=f*9+j*3;o[q]=x/l;o[q+1]=y/l;o[q+2]=z/l}}
  na.needsUpdate=true;return ge}
 /* merge a group's direct Mesh children that share a material into one mesh (big draw-call saver) */
+const VCM=new THREE.MeshLambertMaterial({vertexColors:true});
+const plainM=m=>m.isMeshLambertMaterial&&!m.map&&!m.vertexColors&&!m.transparent&&!m.envMap&&!m.emissiveMap&&!m.skinning&&m.side===THREE.FrontSide&&m.emissive.getHex()===0;
 function mergeByMat(g,skip){
  const by=new Map();
- for(const o of g.children){if(!o.isMesh||(skip&&skip(o)))continue;let a=by.get(o.material);if(!a)by.set(o.material,a=[]);a.push(o)}
+ for(const o of g.children){if(!o.isMesh||(skip&&skip(o)))continue;const key=plainM(o.material)?VCM:o.material;let a=by.get(key);if(!a)by.set(key,a=[]);a.push(o)}
  const nm=new THREE.Matrix3(),v=new THREE.Vector3();
- for(const[m,a]of by){if(a.length<2)continue;const P=[],N=[],U=[];
+ for(const[m,a]of by){if(a.length<2)continue;const P=[],N=[],U=[],C=[];
   for(const o of a){o.updateMatrix();const ge=o.geometry.index?o.geometry.toNonIndexed():o.geometry,pos=ge.attributes.position,nor=ge.attributes.normal,uv=ge.attributes.uv;
    nm.getNormalMatrix(o.matrix);
    for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(o.matrix);P.push(v.x,v.y,v.z);
     if(nor){v.fromBufferAttribute(nor,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z)}else N.push(0,1,0);
-    if(uv)U.push(uv.getX(i),uv.getY(i));else U.push(0,0)}}
+    if(uv)U.push(uv.getX(i),uv.getY(i));else U.push(0,0);
+    if(m===VCM){const c=o.material.color;C.push(c.r,c.g,c.b)}}}
   const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(P,3));ng.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));ng.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));
+  if(m===VCM)ng.setAttribute('color',new THREE.Float32BufferAttribute(C,3));
   const mm=new THREE.Mesh(ng,m);mm.castShadow=a[0].castShadow;mm.receiveShadow=a[0].receiveShadow;
   for(const o of a)g.remove(o);g.add(mm)}}
-function mergePerson(G){if(DETAIL()<1)return;const hd=G.userData.hd;if(hd)mergeByMat(hd);mergeByMat(G);
+function mergePerson(G){const hd=G.userData.hd;if(hd)mergeByMat(hd);mergeByMat(G);
  if(G.userData.arms)for(const ar of G.userData.arms){mergeByMat(ar);for(const c of ar.children)if(c.isGroup)mergeByMat(c)}}
 const TGC=new Map();
 function tireG(r){let g=TGC.get(r);if(!g){const pts=[[.62,-.12],[.8,-.135],[.93,-.13],[.985,-.1],[1,-.06],[1,.06],[.985,.1],[.93,.13],[.8,.135],[.62,.12]].map(p=>new THREE.Vector2(r*p[0],p[1]));
@@ -5091,7 +5095,7 @@ function buildCar(d){
   Object.assign(o.userData,{p0:c.clone(),q0:o.rotation.clone(),m0:o.material,o:q.attributes.position.array.slice(),lm:TRM&&(o.material===HL||o.material===TL||o.material===TRM.h||o.material===TRM.r)?1:0});return o});
  g.userData.wh=wh;g.userData.bm=bm;g.userData.base=bm.color.clone();
  if(d.beta&&window.ED_BETA)ED_BETA.swap(g,d,{ENV,GL,smN});
- if(!d.me&&!d.beta&&DETAIL()>0)mergeByMat(g);g.scale.setScalar(1.1);g.traverse(o=>{if(o.isMesh)o.castShadow=true});addCrew(g,P,d);const cw=g.userData.crew;if(cw){g.updateMatrixWorld(true);for(const q of[cw.d,cw.p])if(q){const over=new THREE.Box3().setFromObject(q).max.y/1.1-(P.cab[1][1]-.1);if(over>0)q.position.y-=over}}return g}
+ if(!d.me&&!d.beta)mergeByMat(g);g.scale.setScalar(1.1);g.traverse(o=>{if(o.isMesh)o.castShadow=true});addCrew(g,P,d);const cw=g.userData.crew;if(cw){g.updateMatrixWorld(true);for(const q of[cw.d,cw.p])if(q){const over=new THREE.Box3().setFromObject(q).max.y/1.1-(P.cab[1][1]-.1);if(over>0)q.position.y-=over}}return g}
 function spinCar(g,dist,steer){const w=g.userData.wh;if(!w)return;const cw=g.userData.crew;if(cw){cw.hd.rotation.y=-steer*.4;cw.w.rotation.z=-steer*1.4}for(const q of w){q.sp.rotation.x-=dist/q.r;if(q.front)q.wg.rotation.y=-steer*.45}}
 /* ---------- first-person cockpit (own scene, drawn over the world) ---------- */
 const ckS=new THREE.Scene(),ckG=new THREE.Group(),dl=new THREE.DirectionalLight(0xffffff,.7);
@@ -5239,7 +5243,7 @@ const STK={'-1':[1.8,1],0:[0,0],1:[-1,1],2:[-1,-1],3:[0,1],4:[0,-1],5:[1,1],6:[1
 function updStick(dt){if(!ckSt)return;const p=GM?STK[gear]:STK[0],k=Math.min(1,dt*16);ckSt.rotation.x+=(-p[1]*.16-ckSt.rotation.x)*k;ckSt.rotation.z+=(-p[0]*.12-ckSt.rotation.z)*k}
 /* centre screen: live GPS map on the left, radio panel slides in from the right */
 let MSNAP,msT=0,radA=0,radT=0,radLast=null;
-function grabMap(){const now=performance.now();if(now-msT<90)return;msT=now;try{const c=mini.getCanvas();if(!c.width)return;MSNAP||(MSNAP=document.createElement('canvas'));const k=Math.min(1,640/c.width),w=c.width*k|0,h=c.height*k|0;if(MSNAP.width!==w||MSNAP.height!==h){MSNAP.width=w;MSNAP.height=h}MSNAP.getContext('2d').drawImage(c,0,0,w,h)}catch(_){}}
+function grabMap(){const now=performance.now();if(now-msT<200||(camMode!==1&&MSNAP))return;msT=now;try{const c=mini.getCanvas();if(!c.width)return;MSNAP||(MSNAP=document.createElement('canvas'));const k=Math.min(1,640/c.width),w=c.width*k|0,h=c.height*k|0;if(MSNAP.width!==w||MSNAP.height!==h){MSNAP.width=w;MSNAP.height=h}const x=MSNAP.getContext('2d');x.filter='invert(.9) hue-rotate(180deg) saturate(1.3) contrast(1.15)';x.drawImage(c,0,0,w,h)}catch(_){}}
 function drawScreen(){
  const g=ckX2,now=performance.now(),dt=Math.min(.1,(now-radT)/1000);radT=now;let RC=null,dead=false;try{RC=RDO.cur;dead=RDO.dead}catch(_){}
  if(RC)radLast=RC;radA=Math.max(0,Math.min(1,radA+(RC?dt:-dt)/.45));
@@ -5247,7 +5251,7 @@ function drawScreen(){
   fit=(t,w)=>{t=String(t);if(g.measureText(t).width<=w)return t;while(t.length>2&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
  g.textBaseline='alphabetic';g.fillStyle='#17191d';g.fillRect(0,0,640,304);
  g.save();g.beginPath();g.rect(0,0,MW,304);g.clip();
- if(MSNAP){const k=Math.max(MW/MSNAP.width,304/MSNAP.height);g.filter='invert(.9) hue-rotate(180deg) saturate(1.3) contrast(1.15)';g.drawImage(MSNAP,(MW-MSNAP.width*k)/2,(304-MSNAP.height*k)/2,MSNAP.width*k,MSNAP.height*k);g.filter='none'}
+ if(MSNAP){const k=Math.max(MW/MSNAP.width,304/MSNAP.height);g.drawImage(MSNAP,(MW-MSNAP.width*k)/2,(304-MSNAP.height*k)/2,MSNAP.width*k,MSNAP.height*k)}
  else{g.fillStyle='#8a949e';g.font='18px sans-serif';g.textAlign='center';g.fillText('Loading map…',MW/2,190)}
  g.translate(MW/2,152);g.fillStyle='#2f80ff';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(0,-15);g.lineTo(11,13);g.lineTo(0,6);g.lineTo(-11,13);g.closePath();g.stroke();g.fill();g.restore();
  g.textAlign='left';g.fillStyle='rgba(12,14,18,.78)';g.fillRect(0,0,MW,32);g.fillStyle='#fff';g.font='bold 18px sans-serif';g.fillText(clkTxt()+'   '+(country||'').toUpperCase(),10,22);
@@ -6887,7 +6891,8 @@ function npcDiv(x,z,y,g,ux,uz){
  if(best<.05){const sg=LHT.has(country)?-1:1;wx=-uz*sg;wz=ux*sg}
  else{const l=Math.hypot(bx,by)||1;wx=bx/l;wz=-by/l}
  return[wx*pen,wz*pen]}
-function npcLod(n,d){const c=n.m.userData.crew,w=n.m.userData.wh,a=d>55,b=d>260;
+function npcLod(n,d){const c=n.m.userData.crew,w=n.m.userData.wh,a=d>35,b=d>220,far=d>50;
+ if(n._ls!==far){n._ls=far;if(!n._sc){const big=new Set(n.m.children.filter(o=>o.isMesh));for(const q of w||[])if(q.sp.children[0])big.add(q.sp.children[0]);n._sc=[];n.m.traverse(o=>{if(o.isMesh){o.castShadow=false;if(big.has(o))n._sc.push(o)}})}for(const o of n._sc)o.castShadow=!far}
  if(n._la!==a){n._la=a;if(c){c.d.visible=!a;if(c.p)c.p.visible=!a}}
  if(n._lb!==b){n._lb=b;if(w)for(const q of w)q.wg.visible=!b}}
 /* dent a traffic car: give it its own copy of the geometry, then push in the vertices near the hit */
@@ -6910,10 +6915,10 @@ function npcRepair(g){for(const o of g.userData.dented||[]){o.geometry.dispose()
 const parkedPos=()=>({x:(pk.mx-ox)*k,z:(oy-pk.my)*k,fx:Math.sin(pk.h),fz:-Math.cos(pk.h)});
 function updNpcs(dt){
  for(let q=window.LDNPC?3:1;q--;)if(npcs.length<npcN&&gids.length>8&&(window.LDNPC||(spT-=dt)<=0)){
-  spT=.06;const cd=Object.assign({},CARS[NCI[Math.random()*NCI.length|0]],{c:npcCol(),drv:Math.random()*20|0,pax:Math.random()<.4?Math.random()*20|0:undefined}),n={ln:Math.random()*3|0,cd,m:buildCar(cd),v:0,y:0};
-  if(spawnNpc(n)){scene.add(n.m);npcs.push(n)}}
+  spT=.06;let n=updNpcs.spare;if(!n){const cd=Object.assign({},CARS[NCI[Math.random()*NCI.length|0]],{c:npcCol(),drv:Math.random()*20|0,pax:Math.random()<.4?Math.random()*20|0:undefined}),nn={ln:Math.random()*3|0,cd,m:buildCar(cd),v:0,y:0};n=nn}
+  if(spawnNpc(n)){updNpcs.spare=null;scene.add(n.m);npcs.push(n)}else{updNpcs.spare=n;spT=.5;break}}
  for(const n of npcs){
-  if(!n.m.visible){n.m.visible=spawnNpc(n);continue}
+  if(!n.m.visible){if((n.rt-=dt)>0)continue;n.m.visible=spawnNpc(n);n.rt=n.m.visible?0:.5+Math.random();continue}
   let lim=n.sp;
   if(n.fx!==undefined){let dm=1e9;const chk=(x2,z2,y2)=>{const ex=x2-n.px,ez=z2-n.pz,al=ex*n.fx+ez*n.fz,la=Math.abs(-ex*n.fz+ez*n.fx);if(al>0&&la<2.4&&al<70&&Math.abs(y2-n.y)<3&&al<dm)dm=al};
    chk(st.x,st.z,st.y);
@@ -6997,8 +7002,8 @@ function updTrams(dt){
  if(!trmOn){for(const n of trams)scene.remove(n.m);trams.length=0;return}
  if((tramT-=dt)<=0){tramT=3;tramN=tg.size>5?tramCount():0}
  if(trams.length<tramN&&(tramSp-=dt)<=0){tramSp=1.5;
-  const n={m:mkTram(TRCOL[trams.length%TRCOL.length],1+((Math.random()*40)|0)),v:0,y:0,pax:6+(Math.random()*16|0)};
-  if(tramSpawn(n)){n.m.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial)o.castShadow=false});scene.add(n.m);trams.push(n)}}
+  const n=updTrams.spare||{m:mkTram(TRCOL[trams.length%TRCOL.length],1+((Math.random()*40)|0)),v:0,y:0,pax:6+(Math.random()*16|0)};updTrams.spare=n;
+  if(tramSpawn(n)){updTrams.spare=null;n.m.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial)o.castShadow=false});scene.add(n.m);trams.push(n)}}
  for(let ti=trams.length-1;ti>=0;ti--){const n=trams[ti];
   if(ti>=tramN&&tramN>=0&&trams.length>tramN){scene.remove(n.m);trams.splice(ti,1);continue}
   if(!n.m.visible){n.m.visible=tramSpawn(n);continue}
@@ -7071,7 +7076,8 @@ function bumpPeds(nx,nz,y,run){for(const p of peds){if(!p.on||!p.m.visible)conti
  nx-=ux*push*.5;nz-=uz*push*.5;p.kx=(p.kx||0)+ux*push*(run?2:.6);p.kz=(p.kz||0)+uz*push*(run?2:.6);p.face=Math.atan2(ux,-uz);
  if(run){p.down=2.6;flash('Watch it!')}else{if(!(p.stun>0))flash('Hey!');p.stun=1.2}}
  return[nx,nz]}
-function updPeds(dt){
+const PFR=new THREE.Frustum(),PFM=new THREE.Matrix4(),PFS=new THREE.Sphere(new THREE.Vector3(),3);
+function updPeds(dt){PFR.setFromProjectionMatrix(PFM.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
  const cn=cityAt(pmx(),pmy()),cf=Math.max(0,Math.min(1,(cn-15)/45)),base=Math.min(2,pedN),want=Math.round(base+(pedN-base)*cf);
  if(peds.length<pedN&&(pedT-=dt)<=0){pedT=.1;let ix;do{ix=Math.random()*DRV.length|0}while(['robot','police','santa','helmet','mohawk'].includes(DRV[ix][2]));
   const p={m:mkPed(ix),on:false};p.m.visible=false;scene.add(p.m);peds.push(p)}
@@ -7090,7 +7096,11 @@ function updPeds(dt){
   const fade=Math.exp(-dt*(p.down>0?1.5:.8));p.kx=(p.kx||0)*fade;p.kz=(p.kz||0)*fade;
   p.m.position.set(x+p.kx,g+.17,z+p.kz);p.m.rotation.order='YXZ';p.m.rotation.y=held?p.face:-Math.atan2(fx,-fz);
   if(p.down>0){p.down-=dt;p.m.rotation.x=1.45*Math.max(0,Math.min(1,(2.6-p.down)*4,p.down*1.6))}else p.m.rotation.x=0;if(p.stun>0)p.stun-=dt;
-  p.ph+=dt*p.spd*3.4;const sw=held?0:Math.sin(p.ph)*Math.min(.75,.45*p.spd);gait(p.m,sw);
+  p.ph+=dt*p.spd*3.4;const sw=held?0:Math.sin(p.ph)*Math.min(.75,.45*p.spd);
+  {const pd=Math.hypot(x-st.x,z-st.z),near=pd<30,key=(near?1000:0)+p.m.children.length;
+   if(p._sk!==key){p._sk=key;p.m.traverse(o=>{if(o.isMesh)o.castShadow=near})}
+   PFS.center.copy(p.m.position);PFS.center.y+=1;const see=Math.hypot(p.m.position.x-cam.position.x,p.m.position.z-cam.position.z)<20||PFR.intersectsSphere(PFS);if(p.m.userData.body)p.m.userData.body.visible=see;
+   p._f=(p._f||i)+1;if(see&&(pd<25||p._f%(pd<60?2:4)===0))gait(p.m,sw)}
   const d=Math.hypot(x-st.x,z-st.z);
   if(d>170){p.on=false;p.m.visible=false;continue}
   p.m.visible=true;
@@ -8525,7 +8535,7 @@ qEl.addEventListener('keydown',async e=>{
 /* ---------- graphics quality ---------- */
 let QL=1,QAUTO=true,qT=0,qAcc=0,qN=0,qLow=0,geoT=0,OPT=false,DRS=1,drsA=0,drsN=0,drsG=0,shN=0;
 const PQ=c=>QL===0?1024:window.IS_TOUCH?1536:2048;
-function casterSync(){const v=true,f=o=>{if(o.isMesh)o.castShadow=v};for(const n of npcs)n.m.traverse(f);for(const q of peds)q.m.traverse(f);for(const q of trams)q.m.traverse(f)}
+function casterSync(){const v=true,f=o=>{if(o.isMesh)o.castShadow=v};for(const q of trams)q.m.traverse(f)}
 const CAPN=(n,low,opt)=>QL===0?Math.min(n,low):OPT?Math.min(n,opt):n;
 const DRSX=()=>devicePixelRatio>=1.5?1:1.3;
 function applyPR(){ren.setPixelRatio(OPT?Math.min(devicePixelRatio,2)*DRS:[.7,Math.min(devicePixelRatio,1.25),Math.min(devicePixelRatio,2)][QL])}
@@ -8540,7 +8550,7 @@ function setQ(l,opt){QL=l;OPT=!!opt&&l>0;DRS=1;drsA=drsN=drsG=0;applyPR();resize
  ren.shadowMap.autoUpdate=false;try{casterSync()}catch(_){}ren.shadowMap.needsUpdate=true;
  {const sc=sun.shadow.camera,e=window.IS_TOUCH?100:OPT?135:150;if(sc.right!==e){Object.assign(sc,{left:-e,right:e,top:e,bottom:-e});sc.updateProjectionMatrix()}}
  if(typeof mini!=='undefined'&&mini&&mini.setPixelRatio){try{mini.setPixelRatio(window.IS_TOUCH?.6:Math.min(devicePixelRatio,1))}catch(_){}}
- const sz=l===0?1024:(l>=2&&!OPT&&!window.IS_TOUCH)?4096:2048;if(sun.shadow.mapSize.x!==sz){sun.shadow.mapSize.set(sz,sz);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
+ const sz=l===0?1024:2048;if(sun.shadow.mapSize.x!==sz){sun.shadow.mapSize.set(sz,sz);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
  sun.castShadow=l>0;$('mini').style.display=l===0?'none':'block'}
 function applyGq(){const gv=$('gq').value;QAUTO=gv==='a';try{localStorage.setItem('ed_gq',gv)}catch(_){}
  if(gv==='o')setQ(1,true);else setQ(QAUTO?1:+gv)}
@@ -9570,7 +9580,7 @@ let mini,mmN=0;
 function initMini(){
  mini=new maplibregl.Map({container:'mini',style:OFM,center:[spawn.lng,spawn.lat],zoom:16.3,pitch:55,interactive:false,attributionControl:false});
  mini.on('render',grabMap);
- if(!window.IS_TOUCH)add3d(mini);if(mini.setPixelRatio){try{mini.setPixelRatio(window.IS_TOUCH?.6:Math.min(devicePixelRatio,1))}catch(_){}}
+ if(mini.setPixelRatio){try{mini.setPixelRatio(window.IS_TOUCH?.6:Math.min(devicePixelRatio,1))}catch(_){}}
  mini.on('load',()=>{mini.addSource('npc',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   mini.addLayer({id:'npc',type:'circle',source:'npc',paint:{'circle-radius':4,'circle-color':'#ff3b30','circle-stroke-color':'#fff','circle-stroke-width':1.5}})})}
 function updMini(lat,lon){
@@ -11855,8 +11865,8 @@ if(typeof updMini==='function'){updMini=function(lat,lon){try{
 }catch(_){}}}
 function mfr(now){requestAnimationFrame(mfr);try{
  if(!T.has||typeof mini==='undefined'||!mini||QL===0||mbox.style.display==='none')return;
- if((window.IS_TOUCH||OPT)&&(skip^=1))return;
- if(!prSet&&!window.IS_TOUCH&&mini.setPixelRatio){prSet=true;try{mini.setPixelRatio(Math.min(devicePixelRatio,1.5))}catch(_){}}
+ if(now-(lr||0)<(window.IS_TOUCH||OPT?125:100))return;
+ if(!prSet&&!window.IS_TOUCH&&mini.setPixelRatio){prSet=true;try{mini.setPixelRatio(1)}catch(_){}}
  var dt=Math.min(.1,Math.max(.001,(now-(lr||now-16))/1000));lr=now;
  var k=1-Math.exp(-dt*(window.IS_TOUCH?12:18));
  var dla=T.la-C.la,dlo=T.lo-C.lo,dh=((T.h-C.h+540)%360+360)%360-180;
@@ -11978,5 +11988,44 @@ function close(){box.style.display='none';removeEventListener('keydown',block,tr
 addEventListener('keydown',block,true);
 document.getElementById('chgok').onclick=close;
 })()</script>
+<script>
+/* v42 smoothness: cap render pixels on big screens, stop recomputing matrices of static city meshes */
+(function(){try{
+ const MAXPX=2560*1440,ap=applyPR;
+ applyPR=function(){ap();const cap=Math.sqrt(MAXPX/(innerWidth*innerHeight));if(ren.getPixelRatio()>cap)ren.setPixelRatio(cap)};
+ addEventListener('resize',()=>{applyPR();resize()});
+ applyPR();resize();
+}catch(e){console.warn('v42 res',e)}
+try{
+ const freeze=c=>{for(const m of c.meshes||[]){m.updateMatrix();m.matrixAutoUpdate=false}};
+ const pc=placeCell;placeCell=function(c){pc(c);freeze(c)};
+ setInterval(()=>{for(const c of cells.values())for(const m of c.meshes||[])if(m.matrixAutoUpdate){m.updateMatrix();m.matrixAutoUpdate=false}},1000);
+}catch(e){console.warn('v42 freeze',e)}
+})();
+</script>
+<script>ren.debug.checkShaderErrors=false;</script>
+<script>
+/* v45: traffic further than 40 m no longer casts shadows (same number of cars and drivers) */
+setInterval(()=>{try{for(const n of npcs){const near=Math.hypot(n.m.position.x-st.x,n.m.position.z-st.z)<40;
+ n.m.traverse(o=>{if(!o.isMesh)return;if(o.userData.cs0===undefined)o.userData.cs0=o.castShadow;o.castShadow=near&&o.userData.cs0})}}catch(e){}},500);
+</script>
+<script>
+/* v47: don't draw detailed driver bodies for traffic you can't see; drivers inside cars cast no shadow */
+(function(){
+const fr=new THREE.Frustum(),mx=new THREE.Matrix4(),sp=new THREE.Sphere(new THREE.Vector3(),4);
+(function tick(){requestAnimationFrame(tick);try{
+ cam.updateMatrixWorld();fr.setFromProjectionMatrix(mx.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+ const now=performance.now();
+ for(const n of npcs){const cw=n.m.userData.crew;if(!cw)continue;
+  sp.center.copy(n.m.position);sp.center.y+=1;
+  const see=fr.intersectsSphere(sp);
+  for(const q of[cw.d,cw.p]){if(!q)continue;
+   if(!q.userData.body&&now>(q.userData.look||0)){q.userData.look=now+500;q.traverse(o=>{if(o.userData.body)q.userData.bd=o.userData.body})}
+   const b=q.userData.body||q.userData.bd;if(!b)continue;
+   b.visible=see;
+   if(!b.userData.ns){b.userData.ns=1;b.traverse(o=>{if(o.isMesh){o.castShadow=false;o.userData.cs0=false}})}}}
+}catch(e){}})();
+})();
+</script>
 </body>
 </html>
