@@ -5417,7 +5417,7 @@ const ROOFMAT={roof_tiles:'#9c4f38',metal:'#7d868c',copper:'#5f9484',slate:'#4a5
 function osmStyle(o,hg){const m=o['building:material']||'',t=o.building||'';
  if(m==='glass')return 3;if(m==='brick')return 1;if(/concrete|panel/.test(m))return 7;if(m==='wood')return 5;
  if(/church|cathedral|chapel/.test(t))return 6;if(t==='office')return hg>28?3:2;
- if(t==='apartments'&&hg>=17)return 7;if(/^(house|detached|semidetached_house|terrace)$/.test(t))return 0;
+ if(t==='apartments'&&hg>=14)return 7;if(/^(house|detached|semidetached_house|terrace)$/.test(t))return 0;
  if(/industrial|warehouse/.test(t))return 7;return null}
 
 const FAC=(emi)=>{const c=document.createElement('canvas');c.width=2048;c.height=1536;const g=c.getContext('2d');g.fillStyle=emi?'#000':'#fff';g.fillRect(0,0,2048,1536);
@@ -5453,10 +5453,25 @@ const RFX=col3(['#8a8d90','#a0a3a6','#7a7f84']),BRK=col3(['#a65d4a','#9b5543','#
 function vsel(hg,hr,gp){if(gp==='a')return hg>28?(hr<.12?3:hr<.4?2:hr<.7?7:5):hg>14?(hr<.4?2:4):4;if(hg>28)return hr<.08?3:hr<.28?2:hr<.55?7:hr<.8?5:1;
  if(hg>12){if(gp==='e'||gp==='j')return hr<.5?7:hr<.7?2:hr<.85?1:0;if(gp==='u')return hr<.4?2:hr<.7?5:1;return hr<.25?2:hr<.5?6:hr<.75?1:0}
  if(gp==='u')return hr<.55?5:hr<.8?1:0;if(gp==='b')return hr<.7?1:hr<.85?6:0;if(gp==='s')return hr<.75?0:6;return hr<.35?1:hr<.5?6:0}
+const PHU={};let PHN=0,PHF=0;
+['rough_plaster_brick_04','brick_wall_006','clay_roof_tiles_02'].forEach((id,i)=>{const grey=document.createElement('canvas');grey.width=grey.height=2;const t=new THREE.CanvasTexture(grey);t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ const u=PHU['uT'+i]={value:t},av=PHU['uA'+i]={value:0};
+ const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');g.drawImage(im,0,0,1024,1024);const d=g.getImageData(0,0,1024,1024).data;let sum=0,n=0;for(let p=0;p<d.length;p+=388){sum+=(d[p]+d[p+1]+d[p+2])/765;n++}
+  const nt=new THREE.CanvasTexture(c);nt.wrapS=nt.wrapT=THREE.RepeatWrapping;nt.anisotropy=maxAniso;u.value=nt;av.value=sum/n;osmNote('Photo textures loaded: '+(++PHN)+'/3')};
+ im.onerror=()=>osmNote('Photo textures failed to load: '+(++PHF)+'/3');im.src=`https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/${id}/${id}_diff_1k.jpg`});
+function photoFx(sh){Object.assign(sh.uniforms,PHU);
+ sh.fragmentShader='uniform sampler2D uT0,uT1,uT2;uniform float uA0,uA1,uA2;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+ {vec3 P=vec3(vWP.x*uK,vWP.y,vWP.z*uK);vec3 N=normalize(cross(dFdx(P),dFdy(P)));float up=abs(N.y);
+ vec2 wuv=vec2(abs(N.x)>abs(N.z)?P.z:P.x,P.y);
+ vec3 a=texture2D(uT0,wuv/2.).rgb,br=texture2D(uT1,wuv/3.).rgb,rt=texture2D(uT2,(up<.98?vec2(abs(N.x)>abs(N.z)?P.z:P.x,P.y*1.4):P.xz)/2.5).rgb;
+ float isB=step(.5,vUv.y+vUv.x)*step(abs(floor(mod(vUv.x,2048.)/256.+.001)-1.),.5);
+ float roof=step(.3,up)*step(up,.97)*step(vUv.x+vUv.y,.1);
+ float d=1.;if(uA0>0.)d=dot(a,vec3(.333))/uA0;if(isB>.5&&uA1>0.)d=dot(br,vec3(.333))/uA1;if(roof>.5&&uA2>0.)d=dot(rt,vec3(.333))/uA2;
+ diffuseColor.rgb*=mix(1.,clamp(d,.35,1.7),(1.-gWn)*.9);}`)}
 function winGlow(m){m.emissive=new THREE.Color(0xffffff);m.emissiveMap=WINE;
  m.onBeforeCompile=sh=>{sh.uniforms.uNight=WNIGHT;sh.uniforms.uK={get value(){return k}};sh.vertexShader='varying vec3 vWP,vMV;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=transformed;vMV=-(modelViewMatrix*vec4(transformed,1.)).xyz;');sh.fragmentShader='uniform float uNight,uK;varying vec3 vWP,vMV;float gBl=0.,gWn=0.;\nfloat hn(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}\nfloat vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hn(i),hn(i+vec2(1,0)),f.x),mix(hn(i+vec2(0,1)),hn(i+vec2(1,1)),f.x),f.y);}\nvec2 atl(vec2 u){float sh=step(2048.,u.x);u.x-=2048.*sh;float v=floor(u.x/256.+.001),w=v;if(sh>.5&&u.y<1.)w=8.+mod(v,4.);return vec2(mod(w,4.)*.25,(2.-floor(w/4.))/3.)+(fract(vec2(u.x-v*256.,u.y))*.994+.003)*vec2(.25,1./3.);}\n'+sh.fragmentShader.replace('#include <specularmap_fragment>','#include <specularmap_fragment>\nspecularStrength*=gWn;')
  .replace('#include <map_fragment>','{vec2 d1=dFdx(vUv)*vec2(.25,.3333),d2=dFdy(vUv)*vec2(.25,.3333);vec4 tc=textureGrad(map,atl(vUv),d1,d2);vec4 ec0=textureGrad(emissiveMap,atl(vUv),d1,d2);vec3 tl=mapTexelToLinear(tc).rgb;vec2 wc0=floor(vUv);vec3 q3=fract(vec3(wc0.xyx)*.1031+vec3(.37,.11,.71));q3+=dot(q3,q3.yzx+33.33);float hh=fract((q3.x+q3.y)*q3.z),h2=fract(hh*7.31),h3=fract(hh*13.7);float win=gWn=step(.3,ec0.r),lv=fract(vUv.y);tl*=mix(.9+.18*h2,1.,win);tl*=mix(vec3(1.),mix(vec3(.8,.92,1.1),vec3(1.12,1.03,.88),h3),win*.6);float cov=step(.55,hh)*(.18+.62*h2)*step(1.,vUv.y);float bl=win*step(.8-cov*.54,lv)*step(.01,cov);gBl=bl;vec3 bc=mix(vec3(.82,.78,.68),vec3(.6,.64,.7),step(.5,h3))*(.9+.1*sin(lv*150.));tl=mix(tl,bc*.9,bl);{vec2 pm=vec2((vWP.x+vWP.z)*uK,vWP.y);float wall=(1.-win)*step(.5,vUv.y+vUv.x);float gr=(vn(pm*1.3)-.5)*.2+(vn(pm*11.)-.5)*.18+(vn(vec2(pm.x*2.5,pm.y*.2))-.5)*.2;tl*=1.+gr*wall;tl*=1.-.3*smoothstep(.9,1.,lv)*step(1.,vUv.y);vec3 fn=normalize(cross(dFdx(vMV),dFdy(vMV)));float fr=pow(1.-abs(dot(fn,normalize(vMV))),2.);vec3 sky=mix(vec3(.16,.22,.3),vec3(.55,.68,.85),vn(pm*.18));tl=mix(tl,sky,win*(1.-bl)*(.2+.6*fr)*(1.-uNight));}bool rf=abs(vUv.x-.03)<.004&&abs(vUv.y-.03)<.004;if(rf){vec3 gn=normalize(cross(dFdx(vWP),dFdy(vWP)));float sl=1.-abs(gn.y);float pit=smoothstep(.06,.1,sl)*(1.-smoothstep(.6,.7,sl)),fl=1.-smoothstep(.02,.05,sl);float Y=vWP.y/.32,row=floor(Y),fr=fract(Y);vec2 tg=normalize(vec2(gn.z,-gn.x)+1e-5);float S=dot(vWP.xz,tg)*uK/.25+hn(vec2(row,3.))*4.,cl=fract(S);float sh2=1.-.4*(1.-smoothstep(0.,.16,fr))-.22*(1.-smoothstep(0.,.06,min(cl,1.-cl)));sh2*=.88+.24*hn(vec2(row,floor(S)));float gv=hn(floor(vWP.xz*uK*28.));tl*=mix(1.,sh2,pit);tl*=mix(1.,.86+.26*gv,fl)*(.93+.14*vn(vWP.xz*uK*.6));}else if(win<.5){tl*=.94+.12*vn(vWP.xz*uK*.35+vWP.y*.25);}diffuseColor*=vec4(tl,tc.a);}')
- .replace('#include <emissivemap_fragment>','{vec2 d1=dFdx(vUv)*vec2(.25,.3333),d2=dFdy(vUv)*vec2(.25,.3333);vec4 ec=textureGrad(emissiveMap,atl(vUv),d1,d2);totalEmissiveRadiance*=emissiveMapTexelToLinear(ec).rgb;vec2 wc=floor(vec2(vUv.x,vUv.y));vec3 p3=fract(vec3(wc.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);float h=fract((p3.x+p3.y)*p3.z);totalEmissiveRadiance*=step(.5,h)*uNight*.85*(.65+.5*fract(h*13.))*(1.-gBl*.75);}')}}
+ .replace('#include <emissivemap_fragment>','{vec2 d1=dFdx(vUv)*vec2(.25,.3333),d2=dFdy(vUv)*vec2(.25,.3333);vec4 ec=textureGrad(emissiveMap,atl(vUv),d1,d2);totalEmissiveRadiance*=emissiveMapTexelToLinear(ec).rgb;vec2 wc=floor(vec2(vUv.x,vUv.y));vec3 p3=fract(vec3(wc.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);float h=fract((p3.x+p3.y)*p3.z);totalEmissiveRadiance*=step(.5,h)*uNight*.85*(.65+.5*fract(h*13.))*(1.-gBl*.75);}');photoFx(sh)}}
 const GSTYU={value:1};
 /* open tunnel cuttings: terrain pixels inside a tube are discarded (the 64 nearest cutting segments) */
 const NCUT=64,CUTA={value:Array.from({length:NCUT},()=>new THREE.Vector4())},CUTB={value:Array.from({length:NCUT},()=>new THREE.Vector4())},CUTN={value:0};
@@ -6305,12 +6320,12 @@ async function buildCell(c,Ls){
    const dx=s.x2-s.x1,dy=s.y2-s.y1,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((mx-s.x1)*dx+(my-s.y1)*dy)/l2)),ex=s.x1+dx*t-mx,ey=s.y1+dy*t-my;
    if((ex*ex+ey*ey)*k*k<s.hw*s.hw)return true}}
   return false}
- let BALN=0;
+ let BALN=0,WDN=0;
  function bld(F,pts,om={}){
     const n=pts.length,id=Math.abs(((F.tags.render_height|0)*7+n+Math.floor(pts[0].x*3))|0),lv=+om['building:levels']||0,hg=Math.min(200,parseFloat(om.height)||(lv>0?lv*3.2+1:0)||+F.tags.render_height||5+id%7),ov=overRd(pts,hg>=6),roof=!!(ov&&ov.roof),hh=roof?Math.max(hg,6.2):hg,
    gs=pts.map(p=>H(p.x,p.z)),gmin=Math.min(...gs)-.3,top=Math.max(...gs)+hh;
   let col=null;try{if(F.tags.colour)col=new THREE.Color(F.tags.colour).convertSRGBToLinear()}catch(e){}
-  col=(col||(hg>28?pal.g[id%pal.g.length]:pal.w[id%pal.w.length])).clone().multiplyScalar(.8+(id*37%34)/100);const hr=hsh(id,n,7),vr=roof?0:(osmStyle(om,hg)??vsel(hg,hr,gp)),bt=om.building||'',blank=/^(garage|garages|shed|hangar|silo|barn)$/.test(bt),shop=!roof&&!blank&&[0,1,2,5,6].includes(vr)&&hg>=7&&(/^(retail|commercial)$/.test(bt)||(/^(|yes|apartments)$/.test(bt)&&hsh(id,n,19)<.6&&urbanAt(X0+pts[0].x,Y0-pts[0].z)>=4)),vo=vr*256+(shop?2048:0),fh=Math.max(2.7,(top-gmin)/Math.max(1,Math.round(lv||(top-gmin)/3.2)));if(!F.tags.colour){if(vr===1)col=BRK[id%4].clone();else if(vr===7)col=PNL[id%4].clone();else if(hg>28&&vr!==3&&vr!==2)col=pal.w[id%pal.w.length].clone().multiplyScalar(.85+(id*13%20)/100)}const rf=osmCol(om['roof:colour'])||osmCol(ROOFMAT[om['roof:material']])||roofCol(pts);if(rf&&!F.tags.colour)col.lerp(rf,.12);const oc=osmCol(om['building:colour']);if(oc)col=oc;
+  col=(col||(hg>28?pal.g[id%pal.g.length]:pal.w[id%pal.w.length])).clone().multiplyScalar(.8+(id*37%34)/100);const hr=hsh(id,n,7),vr=roof?0:(osmStyle(om,hg)??vsel(hg,hr,gp)),bt=om.building||'',blank=/^(garage|garages|shed|hangar|silo|barn)$/.test(bt),shop=!roof&&!blank&&[0,1,2,5,6].includes(vr)&&hg>=7&&(/^(retail|commercial)$/.test(bt)||(/^(|yes|apartments)$/.test(bt)&&hsh(id,n,19)<.6&&urbanAt(X0+pts[0].x,Y0-pts[0].z)>=4)),vo=vr*256+(shop?2048:0),fh=Math.max(2.7,(top-gmin)/Math.max(1,Math.round(lv||(top-gmin)/3.2)));if(!F.tags.colour){if(vr===1)col=BRK[id%4].clone();else if(vr===7)col=PNL[id%4].clone();else if(hg>28&&vr!==3&&vr!==2)col=pal.w[id%pal.w.length].clone().multiplyScalar(.85+(id*13%20)/100)}const rf=osmCol(om['roof:colour'])||osmCol(ROOFMAT[om['roof:material']])||roofCol(pts);if(rf&&!F.tags.colour)col.lerp(rf,.12);const oc=osmCol(om['building:colour']);if(oc)col=oc;const cz=country==='cz';if(cz&&!oc&&!F.tags.colour&&[0,4,5,6,7].includes(vr))col=osmCol((vr===7?['#f2c14e','#e8875a','#a9c97e','#8fbcd4','#f0e2b6','#d9777a']:['#f1dca0','#e9b98f','#f4ecd8','#c8d6b0','#e7c3b5','#bcd0d8','#e8cf7a'])[id%(vr===7?6:7)]);
   let ar=0;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];ar+=a.x*b.z-b.x*a.z}ar=Math.abs(ar)/2*k*k;
   const lift=roof?4.6:Math.min(5,hh-1.5);let sa=0;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];sa+=a.x*b.z-b.x*a.z}sa=sa>=0?1:-1;const hid=Math.abs((Math.floor(pts[0].x*k*10)*73856093)^(Math.floor(pts[0].z*k*10)*19349663)^((F.tags.render_height|0)*83492791)^(n*2654435761))%23,eps=(.03+hid*.022)/k*sa;regB(c,pts,top,roof?2:ov?1:false);pts=pts.map((q,i)=>{const a=pts[(i+n-1)%n],b2=pts[(i+1)%n];let d1x=q.x-a.x,d1z=q.z-a.z,l1=Math.hypot(d1x,d1z)||1,d2x=b2.x-q.x,d2z=b2.z-q.z,l2=Math.hypot(d2x,d2z)||1;d1x/=l1;d1z/=l1;d2x/=l2;d2z/=l2;const n1x=d1z,n1z=-d1x,n2x=d2z,n2z=-d2x,sc=eps/Math.max(.5,1+n1x*n2x+n1z*n2z);return{x:q.x+(n1x+n2x)*sc,z:q.z+(n1z+n2z)*sc}});let b=BP.length/3,len=0,uc=0;
   const wq=(ax,az,bx,bz,ya,yb,l,fq)=>{let wn=l<3?l/3.5:Math.max(1,Math.round(l/3.5));wn=Math.min(wn,200);if(uc+wn>250)uc=0;BP.push(ax,ya,az,bx,yb,bz,bx,top,bz,ax,top,az);
@@ -6350,6 +6365,17 @@ async function buildCell(c,Ls){
     if(hg>=70){const ah=Math.min(24,hg*.12),hs=.45/k;for(const yy of[cy,cy+ah])for(const[qx,qz]of[[-1,-1],[1,-1],[1,1],[-1,1]]){BP.push(cx+qx*hs,yy,cz+qz*hs);BC.push(.55,.56,.58);BU.push(.03,.03)}for(const f of[[0,1,5,0,5,4],[1,2,6,1,6,5],[2,3,7,2,7,6],[3,0,4,3,4,7],[4,5,6,4,6,7]])BI.push(...f.map(v=>b+v));b+=8}
    }
   }
+  /* 3D window surrounds: sill, head and jambs stand out from the wall */
+  const WR={0:[.2,.8,.23,.83],1:[.3,.71,.26,.77],4:[.375,.625,.28,.61],5:[.22,.78,.2,.85]}[vr];
+  if(!roof&&!ov&&!blank&&WR&&n<=30&&DETAIL()>0&&WDN<2500){
+   const tc=vr===1?[.55,.5,.42]:[.82,.8,.74],dk=tc.map(v=>v*.6);
+   for(let i=0;i<n&&WDN<2500;i++){const a=pts[i],d=pts[(i+1)%n],l=Math.hypot(d.x-a.x,d.z-a.z)*k;if(l<3)continue;
+    const ux=(d.x-a.x)/(l/k),uz=(d.z-a.z)/(l/k),nx=sa*uz,nz=-sa*ux,wn=Math.min(200,Math.max(1,Math.round(l/3.5))),bay=l/wn,g0=gs[i],g1=gs[(i+1)%n];
+    const box=(x0,x1,y0,y1,dp,cc)=>{const o=BP.length/3;for(const yy of[y0,y1])for(const[x,z]of[[x0,.02],[x1,.02],[x1,dp],[x0,dp]]){BP.push(a.x+(ux*x+nx*z)/k,yy,a.z+(uz*x+nz*z)/k);BC.push(cc[0],cc[1],cc[2]);BU.push(.03,.03)}for(const q of[[3,2,6,3,6,7],[4,5,6,4,6,7],[0,1,2,0,2,3],[1,2,6,1,6,5],[3,0,4,3,4,7]])BI.push(...q.map(v=>o+v))};
+    for(let j=0;j<wn&&WDN<2500;j++){const gg=g0+(g1-g0)*(j+.5)/wn,x0=(j+WR[0])*bay,x1=(j+WR[1])*bay;
+     for(let fl=shop?1:0;fl<60;fl++){const y0=gmin+(fl+WR[2])*fh,y1=gmin+(fl+WR[3])*fh;if(y1>top-.3)break;if(y0<gg+.5)continue;
+      box(x0-.12,x1+.12,y0-.1,y0,.22,tc);box(x0-.08,x1+.08,y1,y1+.14,.16,tc);box(x0-.08,x0,y0,y1,.13,dk);box(x1,x1+.08,y0,y1,.13,dk);WDN++}}}
+   b=BP.length/3}
   /* doors: entrance on the longest wall(s) */
   if(!roof&&!ov&&hg>=3&&n>=3&&n<=60){
    const es=[];for(let i=0;i<n;i++){const a=pts[i],d=pts[(i+1)%n];es.push([Math.hypot(d.x-a.x,d.z-a.z)*k,i])}es.sort((p,q)=>q[0]-p[0]);
@@ -6389,7 +6415,7 @@ async function buildCell(c,Ls){
    b=BP.length/3}
   if(!roof&&n<=12&&(om['roof:shape']?om['roof:shape']!=='flat'&&ar<2500:hg<16&&ar<700&&!ARID.has(country))){
    let cx=0,cz=0;for(const p of pts){cx+=p.x/n;cz+=p.z/n}
-   const ap=top+Math.min(4.5,Math.max(1.6,Math.sqrt(ar)*.2)),rc=rf||pal.r[id%pal.r.length],ef=1+Math.min(.4,.7/Math.max(2,Math.sqrt(ar)*.5));
+   const ap=top+Math.min(4.5,Math.max(1.6,Math.sqrt(ar)*.2)),rc=rf||(cz?osmCol(['#a9452f','#b5533a','#8f3b2a','#9c4a35'][id%4]):pal.r[id%pal.r.length]),ef=1+Math.min(.4,.7/Math.max(2,Math.sqrt(ar)*.5));
    if(n===4&&ar>25&&!/pyramidal|dome|onion/.test(om['roof:shape']||'')){const L0=Math.hypot(pts[1].x-pts[0].x,pts[1].z-pts[0].z),L1=Math.hypot(pts[2].x-pts[1].x,pts[2].z-pts[1].z),o=L0>=L1?0:1,E=1.05,
     q=[0,1,2,3].map(i=>{const p=pts[(i+o)%4];return{x:cx+(p.x-cx)*E,z:cz+(p.z-cz)*E}}),hr2=Math.min(4.2,Math.max(1.6,Math.min(L0,L1)*k*.3)),ry=top+hr2,
     m1={x:(q[1].x+q[2].x)/2,z:(q[1].z+q[2].z)/2},m3={x:(q[3].x+q[0].x)/2,z:(q[3].z+q[0].z)/2},
